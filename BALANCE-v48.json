@@ -1,0 +1,40 @@
+{
+  "checks": [
+    [
+      "normalized all roles",
+      true
+    ],
+    [
+      "fair matches",
+      100
+    ],
+    [
+      "links activated",
+      true
+    ],
+    [
+      "normal stats unchanged",
+      true
+    ],
+    [
+      "localized detail",
+      true
+    ]
+  ],
+  "raw": {
+    "Guardian": 3.36,
+    "Striker": 3.13,
+    "Mystic": 3.46,
+    "Healer": 4.74,
+    "Controller": 3.28
+  },
+  "fair": {
+    "Guardian": 1.06,
+    "Striker": 1.04,
+    "Mystic": 1.03,
+    "Healer": 1.05,
+    "Controller": 1.05
+  },
+  "rounds": 233,
+  "links": 454
+}
