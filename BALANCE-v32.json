@@ -1,0 +1,26 @@
+{
+  "method": "300 mirrored-team rounds per pair, random roster and target, alternating sides, no manual spells, deterministic RNG",
+  "results": [
+    {
+      "left": "fury",
+      "right": "ward",
+      "win": 155,
+      "loss": 144,
+      "draw": 1
+    },
+    {
+      "left": "fury",
+      "right": "echo",
+      "win": 182,
+      "loss": 118,
+      "draw": 0
+    },
+    {
+      "left": "ward",
+      "right": "echo",
+      "win": 181,
+      "loss": 119,
+      "draw": 0
+    }
+  ]
+}
