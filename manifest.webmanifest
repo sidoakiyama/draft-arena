@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Draft Arena",
+  "short_name": "Draft Arena",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#172331",
+  "theme_color": "#172331",
+  "icons": [
+    {
+      "src": "arena-icon.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
