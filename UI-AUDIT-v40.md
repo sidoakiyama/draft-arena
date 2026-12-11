@@ -1,0 +1,2 @@
+# v4.0
+Previous browser CI failed before any page loaded: Ubuntu 26.04 unsupported by Playwright 1.51.1. Pin Ubuntu 24.04 and wait for server; report element-level overflow and capture mode and inspection screens too. Source audit: overlapping absolute-position information controls in draft cards caused irregular alignment and undersized touch targets; use separate explicit action row. Remove decorative inner art border. 50 simulated matches passed. Real browser test pending.
