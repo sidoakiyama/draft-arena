@@ -13,6 +13,17 @@ for (const width of [320,375,390,430,768,1280]) {
  await page.evaluate(()=>go17('deck'));await snap('deck');await page.locator('.slots46 button').first().click();await snap('deck-picker');await page.locator('.deck-picker46 .deck-choice46').first().click();await snap('deck-updated');
  await page.evaluate(()=>go17('lab'));await snap('lab');
  await page.evaluate(()=>openPicker36(0,0));await snap('picker');
+ await page.evaluate(()=>go17('events'));await snap('legend-banner');
+ const recruit=await page.evaluate(()=>{const id=feature().id,before=p.gems,cost=price(1,true),wasOwned=p.owned.includes(id),rand=Math.random;try{Math.random=()=>0;roll(1,true)}finally{Math.random=rand}return {id,before,cost,wasOwned,after:p.gems,owned:p.owned.includes(id),newUnit:lastAcquisitions56[0]?.newUnit}});
+ if(recruit.wasOwned||!recruit.owned||!recruit.newUnit||recruit.before-recruit.after!==recruit.cost)failures.push({width,name:'legend-accounting',recruit});
+ if(await page.locator('.legend-new71.new-recruit89 .reveal-arch56').count()!==1)failures.push(width+' legend stage missing');
+ await page.locator('#summonNext').waitFor();await snap('legend-reveal');await page.locator('#summonNext').click();await snap('legend-results');await page.locator('#revealClose').click();
+ const duplicate=await page.evaluate(()=>{const coins=p.coins,rand=Math.random;try{Math.random=()=>0;roll(1,true)}finally{Math.random=rand}return {newUnit:lastAcquisitions56[0]?.newUnit,coins:p.coins-coins}});
+ if(duplicate.newUnit||duplicate.coins!==1800)failures.push({width,name:'duplicate-accounting',duplicate});
+ if(await page.locator('.duplicate89').count()!==1)failures.push(width+' duplicate stage missing');
+ await snap('duplicate-reveal');await page.locator('#summonNext').click();await page.locator('#revealClose').click();
+ await page.evaluate(()=>go17('rolls'));await page.locator('.summon-choices19 button').nth(1).click();await page.locator('#summonSkip').click();if(await page.locator('.reveal-tile56').count()!==10)failures.push(width+' ten-pull result missing');await snap('ten-pull-results');await page.locator('#revealClose').click();
+ if(!await page.evaluate(()=>!revealBusy&&!document.querySelector('main').inert))failures.push(width+' reveal dialog did not restore navigation');
  await page.evaluate(()=>go17('home'));await page.locator('.mode85 > button').click();await page.locator('.mode-group37 button').nth(1).click();await page.locator('.fight85').click();await snap('draft');await page.locator('.draft-pick27').first().click();await snap('inspect');await page.locator('.draft-pick27').first().click();
  for(let i=0;i<6;i++)await page.locator('.draft-select27:not(:disabled)').first().click();await snap('ready');
  await page.locator('.asc-ready33>.play-button18').click();await page.locator('.pause46').click();const before=await page.evaluate(()=>s.turn);await page.waitForTimeout(700);if(await page.evaluate(()=>s.turn)!==before)failures.push(width+' pause advanced');await snap('battle');await page.locator('.pause46').click();
