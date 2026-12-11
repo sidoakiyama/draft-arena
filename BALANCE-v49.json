@@ -1,0 +1,102 @@
+{
+  "compare": [
+    {
+      "rate": 0.15,
+      "out": {
+        "double": [
+          77,
+          523,
+          0
+        ],
+        "triple": [
+          49,
+          551,
+          0
+        ]
+      }
+    },
+    {
+      "rate": 0.35,
+      "out": {
+        "double": [
+          243,
+          352,
+          5
+        ],
+        "triple": [
+          223,
+          377,
+          0
+        ]
+      }
+    },
+    {
+      "rate": 0.4,
+      "out": {
+        "double": [
+          298,
+          301,
+          1
+        ],
+        "triple": [
+          282,
+          318,
+          0
+        ]
+      }
+    },
+    {
+      "rate": 0.5,
+      "out": {
+        "double": [
+          422,
+          178,
+          0
+        ],
+        "triple": [
+          444,
+          156,
+          0
+        ]
+      }
+    },
+    {
+      "rate": 0.65,
+      "out": {
+        "double": [
+          510,
+          90,
+          0
+        ],
+        "triple": [
+          556,
+          44,
+          0
+        ]
+      }
+    }
+  ],
+  "checks": [
+    [
+      "draft count starts at zero",
+      true
+    ],
+    [
+      "40% scale",
+      true
+    ],
+    [
+      "draft progress",
+      true
+    ],
+    [
+      "matches",
+      100
+    ],
+    [
+      "collection unchanged",
+      true
+    ]
+  ],
+  "merges": 269
+}
