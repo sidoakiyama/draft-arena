@@ -16,7 +16,13 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save playwright@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
+      - name: Verify browser dependencies
+        run: |
+          if ! node --input-type=module -e "import {chromium} from 'playwright'; const b=await chromium.launch(); await b.close()"; then
+            sudo find /etc/apt/sources.list.d -maxdepth 1 -type f -name '*microsoft*' -print -delete
+            npx playwright install-deps chromium
+          fi
       - run: |
           python3 -m http.server 4173 &
           for i in {1..20}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
