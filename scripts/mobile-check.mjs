@@ -33,7 +33,23 @@ for (const width of [320,375,390,430,768,1280]) {
  await page.evaluate(()=>go17('rolls'));await page.locator('.summon-choices19 button').nth(1).click();await page.locator('#summonSkip').click();if(await page.locator('.reveal-tile56').count()!==10)failures.push(width+' ten-pull result missing');await snap('ten-pull-results');await page.locator('#revealClose').click();
  if(!await page.evaluate(()=>!revealBusy&&!document.querySelector('main').inert))failures.push(width+' reveal dialog did not restore navigation');
  await page.evaluate(()=>go17('home'));await page.locator('.mode85 > button').click();await page.locator('.mode-group37 button').nth(1).click();await page.locator('.fight85').click();await snap('draft');await page.locator('.draft-pick27').first().click();await snap('inspect');await page.locator('.draft-pick27').first().click();
- for(let i=0;i<6;i++)await page.locator('.draft-select27:not(:disabled)').first().click();await snap('ready');
+ for(let i=0;i<6;i++)await page.locator('.draft-select27:not(:disabled)').first().click();
+ const ready=await page.evaluate(()=>({height:document.querySelector('.ready98').getBoundingClientRect().height,visible:document.querySelector('.ready98>.play-button18').getBoundingClientRect().bottom,viewport:innerHeight,panels:document.querySelectorAll('.formation-edit66').length}));
+ if(ready.panels!==0||ready.height>innerHeight*1.35)failures.push({width,name:'compact-ready',ready});
+ await snap('ready');
+ const order=page.locator('[data-ready-toggle="order0"]');
+ if(await order.count()){
+  await order.click();if(await order.getAttribute('aria-expanded')!=='true'||await page.locator('.formation-edit66').count()!==1)failures.push(width+' formation disclosure');
+  const beforeKeys=await page.evaluate(()=>s.teams[0].map(u=>u.key));
+  await page.locator('.formation-edit66 .formation-row66 button:not(:disabled)').first().click();
+  const afterKeys=await page.evaluate(()=>s.teams[0].map(u=>u.key));
+  if(beforeKeys.join()===afterKeys.join()||await order.getAttribute('aria-expanded')!=='true')failures.push(width+' formation reorder or persistent disclosure');
+  await order.click();
+ }
+ const bonus=page.locator('.asc-panel33 .asc-choices33 button').first();await bonus.click();
+ if(await bonus.getAttribute('aria-pressed')!=='true')failures.push(width+' bonus selection');
+ const info=page.locator('[data-ready-toggle="info"]');await info.click();if(await page.locator('.ready-info98 .res-hud32').count()!==1)failures.push(width+' resonance disclosure');await info.click();
+ await snap('ready-selected');
  await page.locator('.asc-ready33>.play-button18').click();await page.locator('.pause46').click();const before=await page.evaluate(()=>s.turn);await page.waitForTimeout(700);if(await page.evaluate(()=>s.turn)!==before)failures.push(width+' pause advanced');await snap('battle');
  const originalArena=await page.evaluate(()=>s.arena34);
  for(const id of ['royal','grove','forge','crystal','veil']){
