@@ -1,0 +1,285 @@
+{
+  "comparison": [
+    {
+      "base": {
+        "Guardian": [
+          145,
+          16
+        ],
+        "Striker": [
+          90,
+          28
+        ],
+        "Mystic": [
+          90,
+          23
+        ],
+        "Healer": [
+          90,
+          15
+        ],
+        "Controller": [
+          100,
+          20
+        ]
+      },
+      "stats": {
+        "Guardian": [
+          1418,
+          950,
+          1
+        ],
+        "Striker": [
+          1207,
+          1205,
+          2
+        ],
+        "Mystic": [
+          1306,
+          1099,
+          2
+        ],
+        "Healer": [
+          1096,
+          1337,
+          4
+        ],
+        "Controller": [
+          967,
+          1403,
+          3
+        ]
+      },
+      "spread": 0.19106374175351415
+    },
+    {
+      "base": {
+        "Guardian": [
+          130,
+          15
+        ],
+        "Striker": [
+          90,
+          28
+        ],
+        "Mystic": [
+          88,
+          22
+        ],
+        "Healer": [
+          96,
+          17
+        ],
+        "Controller": [
+          110,
+          23
+        ]
+      },
+      "stats": {
+        "Guardian": [
+          1358,
+          1027,
+          0
+        ],
+        "Striker": [
+          1150,
+          1252,
+          0
+        ],
+        "Mystic": [
+          1157,
+          1216,
+          0
+        ],
+        "Healer": [
+          1214,
+          1224,
+          0
+        ],
+        "Controller": [
+          1121,
+          1281,
+          0
+        ]
+      },
+      "spread": 0.10269761222740659
+    },
+    {
+      "base": {
+        "Guardian": [
+          125,
+          15
+        ],
+        "Striker": [
+          90,
+          28
+        ],
+        "Mystic": [
+          85,
+          21
+        ],
+        "Healer": [
+          98,
+          18
+        ],
+        "Controller": [
+          112,
+          24
+        ]
+      },
+      "stats": {
+        "Guardian": [
+          1337,
+          1048,
+          0
+        ],
+        "Striker": [
+          1141,
+          1252,
+          0
+        ],
+        "Mystic": [
+          1099,
+          1300,
+          0
+        ],
+        "Healer": [
+          1211,
+          1214,
+          0
+        ],
+        "Controller": [
+          1212,
+          1186,
+          0
+        ]
+      },
+      "spread": 0.10247945728609842
+    },
+    {
+      "base": {
+        "Guardian": [
+          128,
+          15
+        ],
+        "Striker": [
+          90,
+          28
+        ],
+        "Mystic": [
+          87,
+          22
+        ],
+        "Healer": [
+          96,
+          17
+        ],
+        "Controller": [
+          108,
+          24
+        ]
+      },
+      "stats": {
+        "Guardian": [
+          1372,
+          1066,
+          0
+        ],
+        "Striker": [
+          1197,
+          1231,
+          0
+        ],
+        "Mystic": [
+          1155,
+          1217,
+          0
+        ],
+        "Healer": [
+          1114,
+          1259,
+          0
+        ],
+        "Controller": [
+          1162,
+          1227,
+          0
+        ]
+      },
+      "spread": 0.09330840149660158
+    }
+  ],
+  "selected": {
+    "base": {
+      "Guardian": [
+        128,
+        15
+      ],
+      "Striker": [
+        90,
+        28
+      ],
+      "Mystic": [
+        87,
+        22
+      ],
+      "Healer": [
+        96,
+        17
+      ],
+      "Controller": [
+        108,
+        24
+      ]
+    },
+    "stats": {
+      "Guardian": [
+        1372,
+        1066,
+        0
+      ],
+      "Striker": [
+        1197,
+        1231,
+        0
+      ],
+      "Mystic": [
+        1155,
+        1217,
+        0
+      ],
+      "Healer": [
+        1114,
+        1259,
+        0
+      ],
+      "Controller": [
+        1162,
+        1227,
+        0
+      ]
+    },
+    "spread": 0.09330840149660158
+  },
+  "out": {
+    "checks": [
+      [
+        "empty lineup",
+        true
+      ],
+      [
+        "role visible",
+        true
+      ],
+      [
+        "matches",
+        100
+      ],
+      [
+        "original stats retained",
+        true
+      ]
+    ],
+    "rounds": 240
+  }
+}

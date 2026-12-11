@@ -1,0 +1,2 @@
+# v5.0
+v4.9 browser CI and deployment succeeded. Role balance audit: 4 sets of 2000 randomized 3-distinct-role vs 3-distinct-role rounds, 5 arenas, fixed Fury on first unit, no manual spells. Select candidate minimizing observed role inclusion win-rate spread. Not causal or independent validation; skill and merge balance require further tests. Draft roster displays roles and currently established combo, removes duplicate card role label in fair mode (keep label in collection mode). Actual new rendering pending; no character art changes.
