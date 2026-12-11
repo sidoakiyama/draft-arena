@@ -1185,7 +1185,30 @@ body[data-phase="draft"] .draft99 .merge-card99 .draft-select27{background:#9b74
 .draft99 .draft-res99 summary{cursor:pointer}
 @media(max-width:360px){body[data-phase="draft"] .draft99 .draft-art27{height:83px}.draft99 .draft-cardtop27{padding:4px 3px}.draft99 .draft-values27{font-size:10px}.draft99 .draft-name27{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.draft-arrival99{animation:none!important}}
-</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V9.9</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
+
+/* v10.0: ceremonial match results, aligned with the Red Banner world. */
+.result28{background:#29282c;padding:8px 8px 16px;gap:9px}
+.result-hero100{width:100%;position:relative;overflow:hidden;display:flex;align-items:center;flex-direction:column;gap:4px;min-height:192px;padding:15px 8px;background:linear-gradient(150deg,#74513d,#3c3030 65%);border:1px solid #a17d57;isolation:isolate}
+.result-hero100:before,.result-hero100:after{content:"";position:absolute;top:0;width:18%;height:72%;background:#b44c3d;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);opacity:.65;z-index:-1}
+.result-hero100:before{left:4%}.result-hero100:after{right:4%}
+.result-hero100.loss100{background:linear-gradient(150deg,#5b4b49,#332f32 65%);border-color:#8b7771}.result-hero100.loss100:before,.result-hero100.loss100:after{background:#6b5755}
+.result-hero100.draw100{background:#3d3e40;border-color:#8d938b}.result-hero100.draw100:before,.result-hero100.draw100:after{background:#6b7472}
+.result-crest100{width:64px;height:64px;animation:crest100 .45s ease-out both}
+.result-hero100>small{font-size:10px;letter-spacing:.14em;color:#d9c3a7}
+.result28 .result-hero100 h2{font-size:clamp(30px,8vw,49px);color:#ffe4b7;text-shadow:0 2px #392b2a;margin:0}
+.result28 .result-hero100.loss100 h2{color:#dfc4b8}.result28 .result-hero100.draw100 h2{color:#dcded5}
+.result-hero100 .result-score28{font-size:38px;color:#fff0d4;line-height:1}
+.result-hero100 .result-score28 span{color:#c4a68b}
+.result28 .play-button18{background:#ae4939!important;color:#fff1d5!important;border:1px solid #dd8a63;border-bottom:3px solid #71352a;border-radius:0}
+.result28 .return47{background:#443a37;color:#f3dfbf;border:1px solid #80634e;border-radius:0}
+.result28 .score-trail47>span{border-radius:0;background:#423936}
+.result28 .score-trail47 .trail-win47{background:#495a48}.result28 .score-trail47 .trail-loss47{background:#65413d}
+.result-detail100{width:100%;background:#393234;border:1px solid #735d4e;padding:8px;color:#ead6bb}
+.result-detail100 summary{cursor:pointer;font-size:12px;font-weight:700}
+.result-detail100 .recap39{margin-top:7px;background:#302b2e}
+@keyframes crest100{from{transform:translateY(-10px) scale(.9);opacity:.3}to{transform:translateY(0) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.result-crest100{animation:none!important}}
+</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V10.0</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
 const data=[['Verdant Titan','🗿',0,142,13,'R'],['Cinder Jackal','🦊',1,76,29,'R'],['Petal Wisp','🌱',3,85,10,'R'],['Ancient Tortoise','🐢',0,160,9,'R'],['Amber Moth','🐝',3,72,14,'R'],['Meteor Lynx','🐈',1,79,27,'R'],['Lunar Rook','🦉',2,82,21,'SR'],['Glacier Wyrm','🐉',4,95,22,'SSR'],['Spark Sentinel','🤖',1,88,24,'SR'],['Solar Phantom','🌟',2,65,32,'SR'],['Storm Veil','☁️',4,110,16,'SR'],['Reef Defender','🦀',0,125,17,'R'],['Crystal Stag','🦌',0,145,20,'SSR'],['Night Raven','🐦‍⬛',2,90,29,'SSR'],['Thunder Lynx','🐆',1,98,34,'EXR'],['Aurora Sylph','🧚',3,112,19,'EXR'],['Tidal Leviathan','🐋',4,138,26,'EXR'],['Eclipse Phoenix','🔥',2,120,38,'LEXR'],['Celestial Kirin','🦄',3,150,25,'LEXR'],['Obsidian Colossus','🪨',0,210,19,'LEXR']];
@@ -1800,11 +1823,19 @@ function patchSpellDock53(dest,src){
  }
  }
 }
+// Results use a dedicated engraved standard rather than generic menu icons.
+let lastResult100='';
+function resultHero100(winner,localSide,title,final){
+ const win=winner===localSide,draw=winner===null,kind=draw?'draw':win?'win':'loss',key=s.round+':'+s.phase+':'+s.teams.flat().map(u=>u.key).join(',')+':'+winner;
+ if(lastResult100!==key){lastResult100=key;combatSound42(draw?'draw100':final?win?'matchWin100':'matchLoss100':win?'roundWin100':'roundLoss100')}
+ const crest=win?'<path d="M21 26 40 37 59 26l-5 30H26z" fill="#e2c18b"/><path d="M25 19 40 7l15 12-15 12z" fill="#d9a568"/><path d="M31 44h18v8H31z" fill="#8c4d38"/>':draw?'<path d="M18 26h44v8H18zm0 18h44v8H18z" fill="#c6c7ba"/>':'<path d="M24 19h9l27 39-7 5L19 26zM55 19h-9L19 58l7 5 35-37z" fill="#ad9990"/>';
+ return `<header class="result-hero100 ${kind}100"><svg class="result-crest100" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 7h64v45L40 76 8 52z" fill="#403433" stroke="#b99b77" stroke-width="2"/><path d="M13 12h54v38L40 70 13 50z" fill="none" stroke="#94785f"/>${crest}</svg><small>${final?t18('MATCH COMPLETE','試合終了'):t18('ROUND','ラウンド')+' '+s.round}</small><h2>${title}</h2><div class="result-score28"><b>${s.score[localSide]}</b><span>:</span><b>${s.score[1-localSide]}</b></div></header>`
+}
 function result28(winner,localSide,title){
  const final=s.phase==='end',win=winner===localSide,draw=winner===null,kind=draw?'draw28':win?'win28':'loss28';
  const rewardG=!s.fair37&&final&&win&&s.mode==='ai'?reward(s.difficulty):!s.fair37&&final&&win&&s.mode==='online'?20:0;
  const rewardC=!s.fair37&&final&&win&&s.mode==='ai'?500:!s.fair37&&final&&win&&s.mode==='online'?1000:0;
- return `<div class="action18 result28 ${kind}"><div class="result-emblem28">${gameIcon26(draw?'deck':win?'home':'pass')}</div><h2>${title}</h2><div class="result-score28"><b>${s.score[localSide]}</b><span>:</span><b>${s.score[1-localSide]}</b></div>${s.mode!=='online'?scoreTrail47(localSide):''}${recap39(localSide)}${masteryResult38()}${counterPanel39()}${final?trialResult64():''}${rewardG?`<div class="reward28"><span>${icon17('gem')} +${rewardG}</span><span>${icon17('coin')} +${rewardC.toLocaleString()}</span></div>`:''}${matchActions47(final)}</div>`;
+ return `<div class="action18 result28 ${kind}">${resultHero100(winner,localSide,title,final)}${s.mode!=='online'?scoreTrail47(localSide):''}${rewardG?`<div class="reward28"><span>${icon17('gem')} +${rewardG}</span><span>${icon17('coin')} +${rewardC.toLocaleString()}</span></div>`:''}${matchActions47(final)}<details class="result-detail100"><summary>${t18('Battle recap & tactics','戦闘結果・戦術の詳細')}</summary>${recap39(localSide)}${masteryResult38()}${counterPanel39()}${final?trialResult64():''}</details></div>`;
 }
 function formation29(side,localSide){
  const team=s.teams[side],draft=s.phase==='draft',positions=draft?[0,1,2]:team.length===1?[null,0,null]:team.length===2?[0,null,1]:[0,1,2];
@@ -2052,6 +2083,13 @@ let seenCue42=0,cueRound42=0,cueState42=null;
 let audioMix63=null,musicOn63=false,musicTimer63=null,musicStep63=0,musicNext63=0,musicScene63='',lastSound63=new Map();
 try{musicOn63=localStorage.getItem('arena-music')==='on'}catch{}
 const SOUND63={
+ merge100:{tones:[[196,220,0,.11,'triangle',.20],[392,392,.05,.17,'sine',.19],[587,587,.13,.23,'triangle',.14]],noise:[1400,.07,.08]},
+ recruit100:{tones:[[330,330,0,.09,'triangle',.18],[440,440,.05,.12,'sine',.15],[660,660,.11,.20,'sine',.14]]},
+ roundWin100:{tones:[[294,294,0,.20,'triangle',.19],[440,440,.10,.24,'sine',.18],[587,587,.20,.33,'triangle',.18]]},
+ roundLoss100:{tones:[[349,330,0,.20,'sine',.17],[262,220,.14,.29,'triangle',.15]]},
+ draw100:{tones:[[392,392,0,.20,'sine',.16],[330,330,.12,.26,'triangle',.13]]},
+ matchWin100:{tones:[[147,147,0,.54,'triangle',.22],[294,294,0,.20,'triangle',.16],[440,440,.11,.20,'triangle',.19],[587,587,.22,.24,'triangle',.18],[740,740,.36,.64,'sine',.19],[440,440,.36,.55,'triangle',.13],[294,294,.36,.55,'triangle',.13]]},
+ matchLoss100:{tones:[[440,392,0,.28,'sine',.15],[349,294,.18,.33,'triangle',.14],[220,196,.36,.45,'sine',.16]]},
  contactHeavy80:{tones:[[92,42,0,.11,'triangle',.35],[165,85,0,.08,'sine',.16]],noise:[430,.09,.21]},
  contactSlash80:{tones:[[410,155,0,.075,'triangle',.18]],noise:[2450,.065,.24]},
  contactIce80:{tones:[[1120,660,0,.075,'sine',.17],[1700,1000,.02,.065,'triangle',.09]],noise:[3700,.06,.11]},
@@ -2075,12 +2113,22 @@ const SOUND63={
 const CHORDS63=[[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59]];
 const MELODY63=[72,null,67,64,67,null,69,null,72,null,69,64,60,null,64,null,69,null,65,60,65,null,67,null,71,null,67,62,67,null,71,null];
 function noteFreq63(n){return 440*2**((n-69)/12)}
-function musicPlan63(step,scene){const i=step%32,ch=CHORDS63[Math.floor(i/8)],battle=scene==='battle',beat=battle?.30:.43,out=[];
- if(i%4===0)out.push([ch[0],0,beat*3.7,'triangle',.045],[ch[1],0,beat*3.5,'sine',.026]);
- if(i%2===0)out.push([ch[2+(i/2)%2],0,beat*1.6,'sine',.029]);
- if(MELODY63[i]!==null)out.push([MELODY63[i],0,beat*1.6,'sine',battle?.026:.045]);
- if(battle&&i%2===1)out.push([ch[0]-12,0,beat*.55,'triangle',.035]);
- return {beat,notes:out}
+// v10.0: original motifs, changing orchestration with the match phase.
+const MUSIC100={
+ lobby:{beat:.44,chords:[[50,57,62,65],[46,53,58,62],[48,55,60,64],[45,52,57,61]],melody:[69,null,65,62,64,null,65,null,65,null,62,58,60,null,62,null,67,null,64,60,62,null,64,null,69,null,64,61,64,null,67,null]},
+ draft:{beat:.38,chords:[[50,57,62,65],[48,55,60,63],[46,53,58,62],[45,52,57,61]],melody:[62,null,null,65,64,null,62,null,60,null,63,null,67,null,63,null,58,null,62,null,65,null,62,null,61,null,64,null,67,null,64,null]},
+ battle:{beat:.27,chords:[[50,57,62,65],[46,53,58,62],[43,50,55,58],[45,52,57,61]],melody:[62,65,69,null,67,65,62,null,65,70,69,null,65,62,58,null,67,70,74,null,70,67,65,null,64,69,73,null,69,64,61,null]},
+ ready:{beat:.42,chords:[[50,57,62,65],[46,53,58,62],[48,55,60,64],[45,52,57,61]],melody:[62,null,65,null,69,null,null,null,65,null,62,null,58,null,null,null,64,null,67,null,72,null,null,null,69,null,64,null,61,null,null,null]},
+ result:{beat:.52,chords:[[50,57,62,65],[46,53,58,62],[43,50,55,58],[45,52,57,61]],melody:[69,null,null,null,65,null,62,null,65,null,null,null,62,null,58,null,67,null,null,null,62,null,58,null,64,null,null,null,61,null,57,null]}
+};
+function musicPlan63(step,scene){
+ const spec=MUSIC100[scene]||MUSIC100.lobby,i=step%32,j=i%8,ch=spec.chords[Math.floor(i/8)],beat=spec.beat,notes=[],battle=scene==='battle',quiet=scene==='result';
+ if(j===0)notes.push([ch[0],0,beat*7.2,'triangle',.038],[ch[1],0,beat*6.7,'sine',.024]);
+ if(!quiet&&j%2===0)notes.push([ch[2+(j===4?1:0)],0,beat*1.6,'triangle',.032]);
+ if(battle){if(j===0||j===4)notes.push([ch[0]-12,0,beat*.7,'sine',.095]);if(j===2||j===6)notes.push([ch[1]-12,0,beat*.42,'triangle',.045]);}
+ if(scene==='draft'&&j%4===2)notes.push([ch[1]+12,0,beat*.9,'sine',.021]);
+ if(spec.melody[i]!==null)notes.push([spec.melody[i],0,beat*(battle?.85:quiet?2.8:1.6),'sine',battle?.041:.049]);
+ return {beat,notes}
 }
 function audioReady63(){
  const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;audioCtx??=new C();
@@ -2100,7 +2148,7 @@ function combatSound42(kind){
  if(spec.noise)noise63(mix,mix.sfx,now,...spec.noise);
  }catch{}
 }
-function currentMusicScene63(){return s?.phase==='battle'?'battle':'lobby'}
+function currentMusicScene63(){return s?.phase==='end'?'result':MUSIC100[s?.phase]?s.phase:'lobby'}
 function stopMusic63(){if(musicTimer63!==null)clearInterval(musicTimer63);musicTimer63=null;musicNext63=0;if(audioMix63){const n=audioMix63.ctx.currentTime;audioMix63.music.gain.cancelScheduledValues(n);audioMix63.music.gain.setTargetAtTime(0,n,.025)}}
 function pumpMusic63(){if(!musicOn63||document.hidden){stopMusic63();return}if(!audioMix63||audioMix63.ctx.state!=='running')return;const mix=audioMix63,now=mix.ctx.currentTime,scene=currentMusicScene63();if(scene!==musicScene63||musicNext63<now-.10){musicStep63=0;musicNext63=now+.035;musicScene63=scene}let count=0;while(musicNext63<now+.15&&count++<4){const plan=musicPlan63(musicStep63++,scene);for(const [note,delay,duration,type,vol] of plan.notes)tone63(mix,mix.music,noteFreq63(note),noteFreq63(note),musicNext63+delay,duration,type,vol,.035);musicNext63+=plan.beat}}
 function startMusic63(){if(!musicOn63||document.hidden)return;try{const mix=audioReady63();if(!mix)return;const start=()=>{if(!musicOn63||document.hidden||mix.ctx.state!=='running'||musicTimer63!==null)return;const now=mix.ctx.currentTime;mix.music.gain.cancelScheduledValues(now);mix.music.gain.setTargetAtTime(.34,now,.04);musicNext63=now+.035;musicStep63=0;musicScene63=currentMusicScene63();pumpMusic63();musicTimer63=setInterval(pumpMusic63,90)};if(mix.ctx.state==='running')start();else mix.ctx.resume().then(start).catch(()=>{})}catch{}}
@@ -2130,7 +2178,7 @@ function draftSnapshot99(){
  let changed=null;
  if(draftSnap99&&draftSnap99.round===s.round&&step>draftSnap99.step){
   for(let side=0;side<2;side++)for(const u of teams[side]){const previous=draftSnap99.teams[side].find(x=>x.key===u.key);if(!previous||previous.lv!==u.lv)changed={...u,side,merge:!!previous};}
-  if(changed)draftEvent99=changed;
+  if(changed){draftEvent99=changed;combatSound42(changed.merge?'merge100':'recruit100')}
  }else if(!draftSnap99||draftSnap99.round!==s.round||step<draftSnap99.step||step===0)draftEvent99=null;
  draftSnap99={round:s.round,step,teams};return changed;
 }
