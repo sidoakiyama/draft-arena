@@ -35,7 +35,7 @@ for (const width of [320,375,390,430,768,1280]) {
  await page.evaluate(()=>go17('home'));await page.locator('.mode85 > button').click();await page.locator('.mode-group37 button').nth(1).click();await page.locator('.fight85').click();await snap('draft');await page.locator('.draft-pick27').first().click();await snap('inspect');await page.locator('.draft-pick27').first().click();
  for(let i=0;i<6;i++)await page.locator('.draft-select27:not(:disabled)').first().click();
  const ready=await page.evaluate(()=>({height:document.querySelector('.ready98').getBoundingClientRect().height,visible:document.querySelector('.ready98>.play-button18').getBoundingClientRect().bottom,viewport:innerHeight,panels:document.querySelectorAll('.formation-edit66').length}));
- if(ready.panels!==0||ready.height>innerHeight*1.35)failures.push({width,name:'compact-ready',ready});
+ if(ready.panels!==0||ready.height>ready.viewport*1.35)failures.push({width,name:'compact-ready',ready});
  await snap('ready');
  const order=page.locator('[data-ready-toggle="order0"]');
  if(await order.count()){
