@@ -34,7 +34,14 @@ for (const width of [320,375,390,430,768,1280]) {
  if(!await page.evaluate(()=>!revealBusy&&!document.querySelector('main').inert))failures.push(width+' reveal dialog did not restore navigation');
  await page.evaluate(()=>go17('home'));await page.locator('.mode85 > button').click();await page.locator('.mode-group37 button').nth(1).click();await page.locator('.fight85').click();await snap('draft');await page.locator('.draft-pick27').first().click();await snap('inspect');await page.locator('.draft-pick27').first().click();
  for(let i=0;i<6;i++)await page.locator('.draft-select27:not(:disabled)').first().click();await snap('ready');
- await page.locator('.asc-ready33>.play-button18').click();await page.locator('.pause46').click();const before=await page.evaluate(()=>s.turn);await page.waitForTimeout(700);if(await page.evaluate(()=>s.turn)!==before)failures.push(width+' pause advanced');await snap('battle');await page.locator('.pause46').click();
+ await page.locator('.asc-ready33>.play-button18').click();await page.locator('.pause46').click();const before=await page.evaluate(()=>s.turn);await page.waitForTimeout(700);if(await page.evaluate(()=>s.turn)!==before)failures.push(width+' pause advanced');await snap('battle');
+ const originalArena=await page.evaluate(()=>s.arena34);
+ for(const id of ['royal','grove','forge','crystal','veil']){
+  const result=await page.evaluate(id=>{s.arena34=id;paintKey28='';battleRender();const field=document.querySelector('.field29'),label=field.querySelector('.arena-name97');return {height:field.getBoundingClientRect().height,background:getComputedStyle(field).backgroundImage.includes('data:image/svg+xml'),correct:label?.textContent===t18(arena34().en,arena34().ja)}},id);
+  if(result.height<290||!result.background||!result.correct)failures.push({width,name:'battle-arena-'+id,result});if(width===390||width===1280)await snap('battle-'+id);
+ }
+ await page.evaluate(id=>{s.arena34=id;paintKey28='';battleRender()},originalArena);
+ await page.locator('.pause46').click();
  await page.evaluate(()=>{let limit=0;while(s.phase==='battle'&&limit++<81)tick()});await snap('round-result');
  await page.close();
  const normal=await browser.newPage({viewport:{width,height:width<600?844:900},deviceScaleFactor:1});await normal.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await normal.locator('.redhall85').waitFor({timeout:10000});const normalSize=await normal.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));if(normalSize.scroll>width+1)failures.push({width,name:'normal-home',overflow:normalSize});await normal.screenshot({path:'ui-results/'+width+'-normal-home.png',fullPage:true,timeout:15000});await normal.close();
