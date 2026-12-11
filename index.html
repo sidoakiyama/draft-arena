@@ -720,7 +720,17 @@ body[data-phase=battle]:has(.pause46[aria-pressed=true]) .fighter23 .art .portra
 .lobby55 .hero-unit26 .rig-wing-left61,.lobby55 .hero-unit26 .rig-wing-right61,body[data-phase=battle] .fighter23:not(.dead):not(.motion-frozen60) :is(.rig-wing-left61,.rig-wing-right61){animation:wingBeat61 1.1s ease-in-out infinite}
 body[data-phase=battle]:has(.pause46[aria-pressed=true]) .fighter23 .rig61{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.rig61{animation:none!important}}
-</style></head><body><main><header><div class="brand"><div class="mark crest25"><img src="arena-icon.png?v=25" alt="" width="32" height="32"></div><div>DRAFT ARENA<br><small>V6.1</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
+
+/* v6.2 signature skill accents, anchored to the actual fighter */
+.signature62{position:absolute;inset:0 7%;z-index:3;pointer-events:none;display:grid;place-items:center;animation:sig62 var(--sig-time) ease-out both}
+.signature62 svg{width:100%;height:100%;max-width:100px;max-height:100px;overflow:visible;filter:drop-shadow(0 1px 1px #172a35)}
+.signature62.sig-crit,.signature62.sig-execute{animation:sigStrike62 var(--sig-time) ease-out both}
+.signature62.sig-shield,.signature62.sig-armor{animation:sigGuard62 var(--sig-time) ease-out both}
+@keyframes sig62{0%{opacity:0;transform:scale(.65) translateY(5px)}25%{opacity:1;transform:scale(.92) translateY(0)}75%{opacity:.75}100%{opacity:0;transform:scale(1.08) translateY(-5px)}}
+@keyframes sigStrike62{0%{opacity:0;transform:scale(.65)}35%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes sigGuard62{0%{opacity:0;transform:scale(.9)}15%{opacity:.95;transform:scale(1.04)}60%{opacity:.6}100%{opacity:0;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.signature62{display:none!important}}
+</style></head><body><main><header><div class="brand"><div class="mark crest25"><img src="arena-icon.png?v=25" alt="" width="32" height="32"></div><div>DRAFT ARENA<br><small>V6.2</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
 const data=[['Verdant Titan','🗿',0,142,13,'R'],['Cinder Jackal','🦊',1,76,29,'R'],['Petal Wisp','🌱',3,85,10,'R'],['Ancient Tortoise','🐢',0,160,9,'R'],['Amber Moth','🐝',3,72,14,'R'],['Meteor Lynx','🐈',1,79,27,'R'],['Lunar Rook','🦉',2,82,21,'SR'],['Glacier Wyrm','🐉',4,95,22,'SSR'],['Spark Sentinel','🤖',1,88,24,'SR'],['Solar Phantom','🌟',2,65,32,'SR'],['Storm Veil','☁️',4,110,16,'SR'],['Reef Defender','🦀',0,125,17,'R'],['Crystal Stag','🦌',0,145,20,'SSR'],['Night Raven','🐦‍⬛',2,90,29,'SSR'],['Thunder Lynx','🐆',1,98,34,'EXR'],['Aurora Sylph','🧚',3,112,19,'EXR'],['Tidal Leviathan','🐋',4,138,26,'EXR'],['Eclipse Phoenix','🔥',2,120,38,'LEXR'],['Celestial Kirin','🦄',3,150,25,'LEXR'],['Obsidian Colossus','🪨',0,210,19,'LEXR']];
@@ -844,7 +854,7 @@ function syncSound(){let b=$('soundToggle');if(b){b.textContent=soundOn?'♪':'�
 function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('arena-sound',soundOn?'on':'off')}catch{}syncSound();if(soundOn)sfx('pick')}
 function sfx(kind){return combatSound42(kind)}function legacySfx42(kind){if(!soundOn)return;try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});let now=audioCtx.currentTime;let notes=kind==='win'?[392,523,659]:kind==='hit'?[155]:kind==='pick'?[330,440]:[260];notes.forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=now+i*.055;o.type=kind==='hit'?'triangle':'sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(kind==='hit'?.5:1.1),t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.13);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.14)})}catch{}}
 document.addEventListener('click',e=>{if(e.target.closest('button:not(:disabled)')&&!e.target.closest('#soundToggle'))sfx('pick')});
-const animation16=animateCombat;animateCombat=function(){let k=s?.round+':'+s?.turn;if(s?.phase==='battle'&&s.strikes?.length&&k!==lastAnimation)sfx('hit');animateCombat28();animateCues42()};
+const animation16=animateCombat;animateCombat=function(){let k=s?.round+':'+s?.turn;if(s?.phase==='battle'&&s.strikes?.length&&k!==lastAnimation)sfx('hit');animateCombat28();animateCues42();animateSignatures62()};
 const finish16=finish;finish=function(w){finish16(w);if(s?.phase==='end')sfx(s.score[0]>s.score[1]?'win':s.score[0]<s.score[1]?'loss':'pick')};
 let modeOpen18=false,deckSlot18=-1;
 function t18(en,ja){return p.lang==='ja'?ja:en}
@@ -980,6 +990,36 @@ const JOINT61={
 };
 function jointMotion61(name){const p=JOINT61[name];if(!p)return null;return [{transform:'rotate(0deg)'},{transform:'rotate('+p[0]+'deg)',offset:.20},{transform:'rotate('+p[1]+'deg)',offset:.52},{transform:'rotate('+p[2]+'deg)',offset:.78},{transform:'rotate(0deg)'}]}
 function animateJoints61(art,timing){if(!art?.querySelectorAll)return 0;let n=0;for(const joint of art.querySelectorAll('.rig61')){const frames=jointMotion61(joint.dataset.joint);if(!frames||typeof joint.animate!=='function')continue;joint.animate(frames,{...timing,easing:'ease-in-out'});n++}return n}
+// v6.2: starter signature effects, driven by real combat events.
+const SIGNATURE62=[
+ {label:'Shield',kind:'shield',anchor:'source',color:'#c5d49a',art:'<g fill="none" stroke="#d6e9a9" stroke-width="2.5"><path d="M32 5 55 15v22L44 52 32 59 20 52 9 37V15z"/><path stroke="#86ac77" d="M32 12 48 21v15L39 48 32 52 25 48 16 36V21z"/><path stroke="#eff4bd" d="m24 30 7 7 13-14"/></g>'},
+ {label:'Cinder Bite',kind:'crit',anchor:'target',color:'#f0ac72',art:'<g fill="#d77c49" stroke="#f5cf91" stroke-width="1.5"><path d="M8 21 27 4l-5 18-8 10zM18 43 47 8 37 34 24 49zM37 50 57 21 55 44 45 57z"/><path fill="#fff0bd" stroke="none" d="M20 44 40 18 33 32zM39 51l14-17-5 14z"/></g>'},
+ {label:'Petal Remedy',kind:'heal',anchor:'source',color:'#f2b5b1',art:'<g fill="#d99b9b" stroke="#f9dfbc" stroke-width="1.5"><path d="M32 29Q13 20 20 11q9-8 12 11 3-19 12-11 7 9-12 18zM32 29Q14 30 10 40q-2 11 17 3-7 17 5 17 12 0 5-17 19 8 17-3-4-10-22-11z"/><circle cx="32" cy="32" r="8" fill="#e8dca2"/></g><path fill="none" stroke="#b1d5a4" stroke-width="2" d="M9 49Q1 29 15 18M55 49q8-20-6-31"/>'},
+ {label:'Ancient Armor',kind:'armor',anchor:'source',color:'#b6c49e',art:'<g fill="#758d75" fill-opacity=".35" stroke="#cbd4aa" stroke-width="2"><path d="M32 6 53 18v27L32 58 11 45V18z"/><path d="M32 6v17M11 18l14 9m28-9-14 9M11 45l14-8m28 8-14-8M32 58V41"/><path d="M25 27 32 23l7 4v10l-7 4-7-4z"/></g>'},
+ {label:'Amber Nectar',kind:'regen',anchor:'source',color:'#efd18b',art:'<g fill="#d4ab62" stroke="#fff0b5" stroke-width="1.4"><path d="M32 8 44 28q7 15-12 19-19-4-12-19z"/><path fill="#fbe2a4" stroke="none" d="m32 15 7 14-6-5-6 5z"/><path d="M8 27 14 16l6 11-6 10zM45 47l6-12 6 12-6 9z"/></g><path fill="none" stroke="#f6e1a7" d="M14 51q18 9 36-3"/>'},
+ {label:'Meteor Dash',kind:'execute',anchor:'target',color:'#e9d59c',art:'<g fill="#c7d4ec" stroke="#f3e2b8" stroke-width="1.3"><path d="m8 49 28-35 20-8-8 20-35 28z"/><path fill="#f3e2ad" d="m44 10 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path fill="#829aba" stroke="none" d="m6 32 18-12-9 15zm19 25 18-17-6 15z"/></g>'}
+];
+function signatureEvents62(state,getAbility){
+ if(!state||!['battle','result','end'].includes(state.phase))return [];
+ const roster=state.teams.flat(),byKey=new Map(roster.map(u=>[u.key,u])),out=new Map();
+ function add(u,target,def){const key=u.key+':'+def.kind;if(!out.has(key))out.set(key,{key,source:u.key,target:target.key,id:u.id,kind:def.kind,label:u.id===0?'Moss Aegis':def.label})}
+ for(const p of state.procs||[]){const u=byKey.get(p.key),def=u&&SIGNATURE62[u.id];if(!def||def.label!==p.label||def.kind==='armor')continue;const target=def.anchor==='target'?byKey.get((state.strikes||[]).find(x=>x[0]===u.key)?.[1]):u;if(target)add(u,target,def)}
+ // Armor is passive and does not emit a skillProc; only indicate confirmed direct non-piercing hits.
+ for(const [from,to] of state.strikes||[]){const source=byKey.get(from),target=byKey.get(to);if(source&&target?.id===3&&getAbility(source)[1]!=='pierce')add(target,target,SIGNATURE62[3])}
+ return [...out.values()];
+}
+let signatureStamp62='',signatureSeen62=new Set();
+function animateSignatures62(){
+ if(!s||!['battle','result','end'].includes(s.phase)){signatureStamp62='';signatureSeen62.clear();return}
+ const stamp=s.round+':'+s.turn;if(stamp!==signatureStamp62){signatureStamp62=stamp;signatureSeen62.clear()}
+ if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(const ev of signatureEvents62(s,ability)){
+  if(signatureSeen62.has(ev.key))continue;const target=document.querySelector('[data-key="'+ev.target+'"] .art');if(!target)continue;
+  signatureSeen62.add(ev.key);const def=SIGNATURE62[ev.id],fx=document.createElement('i'),ms=Math.max(140,Math.round(420/Math.max(1,speed)));
+  fx.className='signature62 sig-'+def.kind;fx.innerHTML=effectSVG54(def.art);fx.style.setProperty('--sig-time',ms+'ms');fx.style.setProperty('--sig-color',def.color);
+  mountEffect54(fx,target,ms);
+ }
+}
 function animateCombat28(){
  if(!s||!['battle','result','end'].includes(s.phase)||!s.strikes?.length)return;
  const k=s.round+':'+s.turn;if(k===lastAnimation)return;lastAnimation=k;
