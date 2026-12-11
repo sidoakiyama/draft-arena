@@ -1,0 +1,2 @@
+# v4.3
+Previous v4.2 browser UI checks and Pages deployment passed. Art source audit: reused creature sprites undermine distinct identity. Six new 64px-grid SVG silhouettes with flat palettes and shared outlines, faction lore in EN/JA, no changes to stats or IDs. Removed detail-stage radial gradient in favor of existing citadel backdrop. Existing 54 portraits remain credited Tuxemon assets. Tests: 50 simulated matches and six distinct original portraits; no visual comparison or aesthetic approval yet.

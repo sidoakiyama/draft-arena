@@ -1,5 +1,9 @@
 # Character artwork credits
 
+## Draft Arena original starters (v4.3)
+
+Unit IDs 0–5 now use independently authored 64×64 inline SVG pixel-style sprites in index.html, not the Tuxemon sheets. The original upstream sheets remain in the asset catalog for compatibility and their attribution is retained below. The other 54 active portraits still use Tuxemon assets.
+
 This edition uses the front regions of original pixel-art sprite sheets of the Tuxemon open-source project. The monster artwork is made available under the licenses identified in the upstream attribution file; Tuxemon's monster artwork collection is distributed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). No exclusive ownership of these images is claimed. The starter sheets are reproduced unchanged in art21.js; remaining sheets are linked to the pinned upstream revision. The game displays the 64 × 64 front region. This project's unit names and statistics are independent; the mapping is illustrative and some creatures are visual analogues rather than exact species.
 
 Source revision: https://github.com/Tuxemon/Tuxemon/tree/30b0514c9d451343e23980ba5baef4fd4d7545e9/mods/tuxemon/gfx/sprites/battle
