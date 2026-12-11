@@ -1,0 +1,51 @@
+{
+  "method": "150 randomized local matches; 3 unique terrains drawn per match; randomized draft and alternating evolution paths; no manual spells",
+  "checks": [
+    [
+      "atlas",
+      true
+    ],
+    [
+      "3 unique maps",
+      true
+    ],
+    [
+      "terrain revealed",
+      true
+    ],
+    [
+      "forge",
+      true
+    ],
+    [
+      "crystal + echo",
+      true
+    ],
+    [
+      "veil",
+      true
+    ],
+    [
+      "grove symmetric no revive",
+      true
+    ],
+    [
+      "matches",
+      150
+    ]
+  ],
+  "counts": {
+    "royal": 85,
+    "grove": 63,
+    "forge": 69,
+    "crystal": 79,
+    "veil": 72
+  },
+  "averageTurns": {
+    "royal": 43.4,
+    "grove": 49.5,
+    "forge": 32.7,
+    "crystal": 41.1,
+    "veil": 37.3
+  }
+}
