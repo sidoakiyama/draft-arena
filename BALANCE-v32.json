@@ -22,5 +22,29 @@
       "loss": 119,
       "draw": 0
     }
-  ]
+  ],
+  "retest": [
+    {
+      "left": "fury",
+      "right": "ward",
+      "win": 155,
+      "loss": 144,
+      "draw": 1
+    },
+    {
+      "left": "fury",
+      "right": "echo",
+      "win": 160,
+      "loss": 139,
+      "draw": 1
+    },
+    {
+      "left": "ward",
+      "right": "echo",
+      "win": 158,
+      "loss": 141,
+      "draw": 1
+    }
+  ],
+  "change": "Echo attack 5%→12%; no-link fallback attack 8%→10%, shield 8%→12%"
 }
