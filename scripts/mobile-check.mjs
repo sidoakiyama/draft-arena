@@ -13,7 +13,7 @@ for (const width of [320,375,390,430,768,1280]) {
  await page.evaluate(()=>go17('deck'));await snap('deck');
  await page.evaluate(()=>go17('lab'));await snap('lab');
  await page.evaluate(()=>openPicker36(0,0));await snap('picker');
- await page.evaluate(()=>go17('home'));await page.evaluate(()=>begin('fair-local'));await snap('draft');await page.locator('.info27').first().click();await snap('inspect');await page.locator('.info27').first().click();
+ await page.evaluate(()=>go17('home'));await page.evaluate(()=>begin('fair-local'));await snap('draft');await page.locator('.draft-pick27').first().click();await snap('inspect');await page.locator('.draft-pick27').first().click();
  await page.evaluate(()=>{while(s.phase==='draft')pick(0)});await snap('ready');
  await page.evaluate(()=>start());await page.waitForTimeout(900);await snap('battle');
  await page.close();
