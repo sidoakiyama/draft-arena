@@ -1,0 +1,27 @@
+name: Browser UI checks
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'art21.js', 'assets/**', 'scripts/mobile-check.mjs', '.github/workflows/mobile-ui.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 4173 &
+          node scripts/mobile-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-ui-screenshots
+          path: ui-results/
