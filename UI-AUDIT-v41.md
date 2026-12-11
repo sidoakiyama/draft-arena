@@ -1,0 +1,2 @@
+# v4.1
+Previous v4.0 browser CI passed 54 screenshots, six viewports, zero reported document overflow or uncaught page errors. Images not visually inspected in this change. Source audit: first-time lobby lacks a clear learning action; replace reward strip for first-time users with a dismissible practice invitation. Three inline hints, no modal tutorial or forced clicks. One round, no economic rewards. Fix fair-mode play button incorrectly disabled for incomplete decks. 40 regular matches and tutorial isolation tested.
