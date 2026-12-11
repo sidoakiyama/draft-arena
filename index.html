@@ -546,7 +546,8 @@ body[data-phase=battle] .battle-details52{background:#192c37;color:#cfddd9;borde
 .battle-details52>summary{cursor:pointer;padding:9px 12px;font-size:12px;line-height:1.35}
 body[data-phase=battle] .battle-details52 .battle-log18{display:block;text-align:left;padding:8px 12px;font-size:11px;overflow-wrap:anywhere}
 body[data-phase=battle] .battle-help45{display:none}
-body[data-phase=battle] .res-hud32 .res-desc32{display:none}
+body[data-phase=battle] .res-hud32 .res-desc32{display:block;font-size:10px;line-height:1.2}
+.combo-details52{background:#192c37;border-top:1px solid #4a6269}.combo-details52>summary{cursor:pointer;padding:5px 9px;font-size:11px;color:#d6e2db}.combo-details52>summary:focus-visible{outline:2px solid #fff1b0;outline-offset:-2px}
 body[data-phase=battle] .res-side32{min-height:36px;padding:4px 6px;gap:5px}
 body[data-phase=battle] .res-side32 b{font-size:11px;line-height:1.2}
 body[data-phase=battle] .res-side32 small{line-height:1.15}
@@ -682,7 +683,7 @@ function battle18(){
  }else if(s.phase==='ready'){
  h+=ready33();
  }else if(s.phase==='battle'){
- h+=battleControls29()+linksHUD32()+`<details class="battle-details52"><summary>${t18('Arena rules & battle log','闘技場ルール・戦闘ログ')}</summary>${fairStrip37()}${terrainCompact35()}<div class="battle-log18" aria-live="off">${s.log}</div></details>`;
+ h+=battleControls29()+`<details class="combo-details52" open><summary>${t18('Team combos','チーム連携')}</summary>${linksHUD32()}</details>`+`<details class="battle-details52"><summary>${t18('Arena rules & battle log','闘技場ルール・戦闘ログ')}</summary>${fairStrip37()}${terrainCompact35()}<div class="battle-log18" aria-live="off">${s.log}</div></details>`;
  }else{
  const winner=s.phase==='end'?(s.score[0]===s.score[1]?null:s.score[0]>s.score[1]?0:1):s.winner;
  const title=winner===null?t18('DRAW','引き分け'):s.mode==='local'?name(winner)+' '+t18('WINS','勝利'):winner===localSide?t18('VICTORY','勝利'):t18('DEFEAT','敗北');
