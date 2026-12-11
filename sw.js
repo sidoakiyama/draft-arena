@@ -1,5 +1,5 @@
 const CACHE='draft-arena-shell-v39';
-const CORE=['./','./index.html','./art21.js','./arena-icon.png','./apple-touch-icon.png','./arena-icon-192.png','./arena-icon-512.png','./manifest.webmanifest','./test.webmanifest'];
+const CORE=['./','./index.html','./art21.js','./arena-icon.png','./apple-touch-icon.png','./arena-icon-192.png','./arena-icon-512.png','./manifest.webmanifest','./test.webmanifest','./assets/LilitaOne-Regular.ttf','./assets/citadel.svg','./assets/arena-royal.svg','./assets/arena-grove.svg','./assets/arena-forge.svg','./assets/arena-crystal.svg','./assets/arena-veil.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('draft-arena-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const req=e.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;
