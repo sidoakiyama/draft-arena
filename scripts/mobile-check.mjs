@@ -41,9 +41,9 @@ for (const width of [320,375,390,430,768,1280]) {
  if(await order.count()){
   await order.click();if(await order.getAttribute('aria-expanded')!=='true'||await page.locator('.formation-edit66').count()!==1)failures.push(width+' formation disclosure');
   const beforeKeys=await page.evaluate(()=>s.teams[0].map(u=>u.key));
-  await page.locator('.formation-edit66 .formation-row66 button:not(:disabled)').first().click();
+  if(beforeKeys.length>1){await page.locator('.formation-edit66 .formation-row66 button:not(:disabled)').first().click();
   const afterKeys=await page.evaluate(()=>s.teams[0].map(u=>u.key));
-  if(beforeKeys.join()===afterKeys.join()||await order.getAttribute('aria-expanded')!=='true')failures.push(width+' formation reorder or persistent disclosure');
+  if(beforeKeys.join()===afterKeys.join()||await order.getAttribute('aria-expanded')!=='true')failures.push(width+' formation reorder or persistent disclosure');}else if(await page.locator('.formation-edit66 .formation-row66 button:not(:disabled)').count()!==0)failures.push(width+' single fighter reorder');
   await order.click();
  }
  const bonus=page.locator('.asc-panel33 .asc-choices33 button').first();await bonus.click();
@@ -59,6 +59,8 @@ for (const width of [320,375,390,430,768,1280]) {
  await page.evaluate(id=>{s.arena34=id;paintKey28='';battleRender()},originalArena);
  await page.locator('.pause46').click();
  await page.evaluate(()=>{let limit=0;while(s.phase==='battle'&&limit++<81)tick()});await snap('round-result');
+ const result=await page.evaluate(()=>({hero:!!document.querySelector('.result-hero100'),details:document.querySelector('.result-detail100')?.open,action:!!document.querySelector('.result28 .play-button18'),music:['lobby','draft','ready','battle','result'].map(scene=>({scene,beats:musicPlan63(0,scene).beat,valid:Array.from({length:32},(_,i)=>musicPlan63(i,scene)).every(p=>p.beat>0&&p.notes.every(n=>n[0]>0&&n[2]>0&&n[4]>0))}))}));if(!result.hero||result.details!==false||!result.action||result.music.some(m=>!m.valid)||new Set(result.music.map(m=>m.beats)).size!==5)failures.push({width,name:'result-and-music',result});
+ await page.locator('.result-detail100 summary').click();if(!await page.locator('.result-detail100 .recap39').isVisible())failures.push(width+' recap inaccessible');await page.locator('.result-detail100 summary').click();
  await page.close();
  const normal=await browser.newPage({viewport:{width,height:width<600?844:900},deviceScaleFactor:1});await normal.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await normal.locator('.redhall85').waitFor({timeout:10000});const normalSize=await normal.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));if(normalSize.scroll>width+1)failures.push({width,name:'normal-home',overflow:normalSize});await normal.screenshot({path:'ui-results/'+width+'-normal-home.png',fullPage:true,timeout:15000});await normal.close();
 }
