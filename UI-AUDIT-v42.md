@@ -1,0 +1,2 @@
+# v4.2
+Previous browser CI v4.1 passed. Source audit: spell feedback was indistinguishable from ordinary attacks; add per-effect sound signatures and restrained team labels/lighting, preserve reduced motion and opt-in audio. Event serials prevent repeat playback; online protocol incremented. 80 simulated matches, all four cue types triggered. No actual audio listening or device visual review performed. No changes to combat balance.
