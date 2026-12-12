@@ -1776,7 +1776,33 @@ body[data-scene="home"] .mode85 .mode-dialog129{width:min(510px,calc(100vw - 24p
  body[data-phase="battle"] .match18:has(>.command83):not(:has(>.coach41))>.field29{grid-row:2/7}
 }
 
-</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V13.0</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
+
+/* v13.1: result hierarchy, portrait spotlight and short-lived role-specific contact debris. */
+.result28 .result-hero100{background:#394b48;border:1px solid #879b82;border-bottom:3px solid #d5bf8b;padding:13px 12px;gap:5px}
+.result28 .result-hero100.loss100{background:#40383f;border-color:#87767e}
+.result28 .result-hero100.draw100{background:#3c4a4c;border-color:#829695}
+.result28 .result-hero100:before,.result28 .result-hero100:after{width:11%;background:#c1a16d;opacity:.34}
+.result28 .result-hero100.loss100:before,.result28 .result-hero100.loss100:after{background:#9a8281}
+.result28 .result-hero100 h2{font-size:clamp(27px,6vw,45px);color:#f5e5c3}
+.result28 .result-hero100 .result-score28{font-size:44px}
+.result-survivor131{display:flex;align-items:center;gap:9px;text-align:left;padding:5px 10px;width:min(100%,330px);background:#24353bd9;border:1px solid #7f958c;margin-top:5px;min-height:67px}
+.result-survivor131 .portrait{width:64px;height:64px;flex:none}
+.result-survivor131>div{display:grid;gap:2px;min-width:0}
+.result-survivor131 small{font-size:10px;color:#cddbc9;line-height:1.2}
+.result-survivor131 b{font-size:15px;color:#f7e5bf;line-height:1.2}
+.result-survivor131 span{font-size:11px;color:#e2d7c5}
+.result28 .round-decision130{width:100%;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px}
+.result28 .result-lineup117{border-color:#667b7c}
+.result28 .counter39{background:#343f43;border-color:#6f8382}
+.result28 .counter-options39 button{background:#3a4d50;border-color:#748a84}
+.result28 .counter-options39 button.chosen39{background:#526759;border-color:#e2c58d}
+.contact-fragments131{position:fixed;pointer-events:none;z-index:13;width:76px;height:76px;opacity:0;animation:fragment131 var(--duration,170ms) ease-out both}
+.contact-fragments131 svg{width:100%;height:100%;overflow:visible}
+@keyframes fragment131{0%{transform:translate(-50%,-50%) scale(.5);opacity:.92}100%{transform:translate(-50%,-50%) scale(1.32);opacity:0}}
+@media(prefers-reduced-motion:reduce){.contact-fragments131{display:none!important}}
+@media(max-width:600px){.result28 .result-hero100{padding:8px;gap:3px}.result28 .result-hero100 .result-crest100{width:42px;height:42px}.result-survivor131 .portrait{width:48px;height:48px}.result-survivor131{min-height:54px;padding:4px 8px}.result28 .result-hero100 .result-score28{font-size:35px}}
+
+</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V13.1</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
 const data=[['Verdant Titan','🗿',0,142,13,'R'],['Cinder Jackal','🦊',1,76,29,'R'],['Petal Wisp','🌱',3,85,10,'R'],['Ancient Tortoise','🐢',0,160,9,'R'],['Amber Moth','🐝',3,72,14,'R'],['Meteor Lynx','🐈',1,79,27,'R'],['Lunar Rook','🦉',2,82,21,'SR'],['Glacier Wyrm','🐉',4,95,22,'SSR'],['Spark Sentinel','🤖',1,88,24,'SR'],['Solar Phantom','🌟',2,65,32,'SR'],['Storm Veil','☁️',4,110,16,'SR'],['Reef Defender','🦀',0,125,17,'R'],['Crystal Stag','🦌',0,145,20,'SSR'],['Night Raven','🐦‍⬛',2,90,29,'SSR'],['Thunder Lynx','🐆',1,98,34,'EXR'],['Aurora Sylph','🧚',3,112,19,'EXR'],['Tidal Leviathan','🐋',4,138,26,'EXR'],['Eclipse Phoenix','🔥',2,120,38,'LEXR'],['Celestial Kirin','🦄',3,150,25,'LEXR'],['Obsidian Colossus','🪨',0,210,19,'LEXR']];
@@ -2643,6 +2669,16 @@ function strikeArt125(id,role){
  pulse:'<path fill="none" stroke="'+color+'" stroke-width="3" d="M5 27Q40 1 75 5M18 31Q42 13 72 13"/><path fill="#fff0ce" d="m67 2 12 4-12 8Z"/>'
  };return {style,svg:'<svg viewBox="0 0 80 32" aria-hidden="true">'+shapes[style]+'</svg>'};
 }
+function contactFragments131(kind){
+ const colors={guardian:'#efcb90',striker:'#ffe0af',frost:'#bce5f2',nature:'#cde9a2',arcane:'#e4c5ef'},c=colors[kind]||'#f3e2c0';
+ const shapes={
+ guardian:'<path d="M10 27l10-7 6 10-11 5zm53-14 10-4 6 8-8 9zM61 67l11-4 6 8-10 6zM14 60l7-6 6 10-9 5z" fill="'+c+'"/>',
+ striker:'<path d="M9 33 28 25 19 37ZM55 15 69 3 64 21ZM70 48 89 41 74 54ZM35 66 29 87 44 71Z" fill="'+c+'"/>',
+ frost:'<path d="M14 14 25 25 17 30 8 22ZM66 6l4 18-10-2zM72 55l17 8-10 9zM22 69l-3 16-8-10z" fill="'+c+'"/>',
+ nature:'<path d="M9 18Q31 12 25 34 14 33 9 18ZM74 12Q82 33 61 28 62 16 74 12ZM68 60Q89 54 84 76 70 77 68 60ZM18 62Q31 69 18 83 7 72 18 62Z" fill="'+c+'"/>',
+ arcane:'<path d="m16 12 9 10-9 10-9-10zm57 1 8 8-8 8-8-8zM72 58l9 9-9 9-9-9ZM16 58l8 9-8 9-8-9Z" fill="'+c+'"/>'
+ };return '<svg viewBox="0 0 90 90" aria-hidden="true">'+(shapes[kind]||shapes.arcane)+'</svg>';
+}
 function groundImpact125(kind){
  const col=({guardian:'#e8c791',striker:'#f4d8a2',frost:'#b6e5ef',nature:'#d2e9a8',arcane:'#dec6ec'})[kind]||'#f1dcb1';
  return '<svg viewBox="0 0 90 34" aria-hidden="true"><ellipse cx="45" cy="17" rx="36" ry="10" fill="none" stroke="'+col+'" stroke-width="2.2"/><path d="m12 16-9-7m73 7 9-7M29 7l-5-5m36 5 5-5m-37 25-5 5m38-5 5 5" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linecap="round"/></svg>';
@@ -2672,6 +2708,7 @@ function animateCombat28(){
  el.style.cssText=`left:${cx}px;top:${cy}px;--dx:${dx}px;--dy:${dy}px;--angle:${angle}deg;--duration:${clock.flight}ms;animation-delay:${plan.delay}ms`;
  mountEffect54(el,document.body,clock.flight+plan.delay);}
  const hit=document.createElement('i');hit.className='impact54 contact79 contact-'+kind;hit.innerHTML=effectSVG54(CONTACT_ART79[kind]);hit.style.cssText=`left:${cx+dx}px;top:${cy+dy}px;--angle:${angle}deg;--duration:${clock.impact}ms;animation-delay:${clock.delay}ms`;mountEffect54(hit,document.body,clock.impact+clock.delay);
+ const fragments=document.createElement('i');fragments.className='contact-fragments131 fragments-'+kind;fragments.innerHTML=contactFragments131(kind);fragments.style.cssText='left:'+(cx+dx)+'px;top:'+(cy+dy)+'px;--duration:'+clock.impact+'ms;animation-delay:'+clock.delay+'ms';mountEffect54(fragments,document.body,clock.impact+clock.delay);
  const ground=document.createElement('i');ground.className='ground-impact125 ground-'+kind;ground.innerHTML=groundImpact125(kind);ground.style.cssText='--duration:'+clock.impact+'ms;animation-delay:'+clock.delay+'ms';mountEffect54(ground,bbArt,clock.impact+clock.delay);
  }
 }
@@ -2732,11 +2769,21 @@ function patchSpellDock53(dest,src){
 }
 // Results use a dedicated engraved standard rather than generic menu icons.
 let lastResult100='';
+function survivor131(state,side){
+ const list=(state.teams[side]||[]).filter(u=>u.hp>0);
+ return list.sort((a,b)=>b.hp-a.hp||a.key-b.key)[0]||null;
+}
+function resultSurvivor131(localSide){
+ const side=s.winner;
+ if(side!==0&&side!==1)return '';
+ const u=survivor131(s,side);if(!u)return '';
+ return '<div class="result-survivor131" data-side="'+side+'">'+portrait(u)+'<div><small>'+t18('Round survivor · highest remaining HP','ラウンド生存者・残存HP最多')+'</small><b>'+u.name+'</b><span>'+name(side)+' · '+u.hp+' / '+u.max+' HP</span></div></div>';
+}
 function resultHero100(winner,localSide,title,final){
  const win=winner===localSide,draw=winner===null,kind=draw?'draw':win?'win':'loss',key=s.round+':'+s.phase+':'+s.teams.flat().map(u=>u.key).join(',')+':'+winner;
  if(lastResult100!==key){lastResult100=key;combatSound42(draw?'draw100':final?win?'matchWin100':'matchLoss100':win?'roundWin100':'roundLoss100')}
  const crest=win?'<path d="M21 26 40 37 59 26l-5 30H26z" fill="#e2c18b"/><path d="M25 19 40 7l15 12-15 12z" fill="#d9a568"/><path d="M31 44h18v8H31z" fill="#8c4d38"/>':draw?'<path d="M18 26h44v8H18zm0 18h44v8H18z" fill="#c6c7ba"/>':'<path d="M24 19h9l27 39-7 5L19 26zM55 19h-9L19 58l7 5 35-37z" fill="#ad9990"/>';
- return `<div class="result-hero100 ${kind}100"><svg class="result-crest100" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 7h64v45L40 76 8 52z" fill="#403433" stroke="#b99b77" stroke-width="2"/><path d="M13 12h54v38L40 70 13 50z" fill="none" stroke="#94785f"/>${crest}</svg><small>${final?t18('MATCH COMPLETE','試合終了'):t18('ROUND','ラウンド')+' '+s.round}</small><h2>${title}</h2><div class="result-score28"><b>${s.score[localSide]}</b><span>:</span><b>${s.score[1-localSide]}</b></div></div>`
+ return `<div class="result-hero100 ${kind}100"><svg class="result-crest100" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 7h64v45L40 76 8 52z" fill="#403433" stroke="#b99b77" stroke-width="2"/><path d="M13 12h54v38L40 70 13 50z" fill="none" stroke="#94785f"/>${crest}</svg><small>${final?t18('MATCH COMPLETE','試合終了'):t18('ROUND','ラウンド')+' '+s.round}</small><h2>${title}</h2><div class="result-score28"><b>${s.score[localSide]}</b><span>:</span><b>${s.score[1-localSide]}</b></div>${resultSurvivor131(localSide)}</div>`
 }
 function roundSnapshot117(state,side){
  const team=state.teams[side]||[],hp=team.reduce((n,u)=>n+Math.max(0,u.hp),0),max=team.reduce((n,u)=>n+Math.max(0,u.max),0);
@@ -2759,7 +2806,7 @@ function result28(winner,localSide,title){
  const final=s.phase==='end',win=winner===localSide,draw=winner===null,kind=draw?'draw28':win?'win28':'loss28';
  const rewardG=!s.fair37&&final&&win&&s.mode==='ai'?reward(s.difficulty):!s.fair37&&final&&win&&s.mode==='online'?20:0;
  const rewardC=!s.fair37&&final&&win&&s.mode==='ai'?500:!s.fair37&&final&&win&&s.mode==='online'?1000:0;
- return `<div class="action18 result28 ${kind}">${resultHero100(winner,localSide,title,final)}${s.mode!=='online'?scoreTrail47(localSide):''}${rewardG?`<div class="reward28"><span>${icon17('gem')} +${rewardG}</span><span>${icon17('coin')} +${rewardC.toLocaleString()}</span></div>`:''}${!final?counterPanel39():''}${matchActions47(final)}${resultSnapshot117(localSide)}${roundDecision130(localSide)}<details class="result-detail100"><summary>${t18('Battle recap & tactics','戦闘結果・戦術の詳細')}</summary>${recap39(localSide)}${masteryResult38()}${final?trialResult64():''}</details></div>`;
+ return `<div class="action18 result28 ${kind}">${resultHero100(winner,localSide,title,final)}${s.mode!=='online'?scoreTrail47(localSide):''}${rewardG?`<div class="reward28"><span>${icon17('gem')} +${rewardG}</span><span>${icon17('coin')} +${rewardC.toLocaleString()}</span></div>`:''}${roundDecision130(localSide)}${!final?counterPanel39():''}${matchActions47(final)}${resultSnapshot117(localSide)}<details class="result-detail100"><summary>${t18('Battle recap & tactics','戦闘結果・戦術の詳細')}</summary>${recap39(localSide)}${masteryResult38()}${final?trialResult64():''}</details></div>`;
 }
 function formation29(side,localSide){
  const team=s.teams[side],draft=s.phase==='draft',positions=draft?[0,1,2]:team.length===1?[null,0,null]:team.length===2?[0,null,1]:[0,1,2];
