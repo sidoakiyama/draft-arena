@@ -25,8 +25,8 @@ for (const width of [320,375,390,430,768,1280]) {
  const dex=page.locator('.dex-tools119 input');await dex.fill('Magma Salamander');
  const dexSearch=await page.evaluate(()=>({count:document.querySelectorAll('.collection19 .tile19').length,name:document.querySelector('.tile-caption19 strong')?.textContent,focused:document.activeElement===document.querySelector('.dex-tools119 input')}));
  if(dexSearch.count!==1||dexSearch.name!=='Magma Salamander'||!dexSearch.focused)failures.push({width,name:'dex-search-119',dexSearch});
- await page.locator('.dex-tools119 select').selectOption('Guardian');if(await page.locator('.collection19 .tile19').count()!==0||!await page.locator('.dex-empty119').isVisible())failures.push({width,name:'dex-role-combination-119'});
- await page.locator('.dex-tools119 select').selectOption('ALL');await dex.fill('#41');if(await page.locator('.collection19 .tile19').count()!==1||await page.locator('.tile-caption19 strong').innerText()!=='Magma Salamander')failures.push({width,name:'dex-number-119'});
+ await page.locator('.dex-tools119 select:not(.dex-sort126)').selectOption('Guardian');if(await page.locator('.collection19 .tile19').count()!==0||!await page.locator('.dex-empty119').isVisible())failures.push({width,name:'dex-role-combination-119'});
+ await page.locator('.dex-tools119 select:not(.dex-sort126)').selectOption('ALL');await dex.fill('#41');if(await page.locator('.collection19 .tile19').count()!==1||await page.locator('.tile-caption19 strong').innerText()!=='Magma Salamander')failures.push({width,name:'dex-number-119'});
  await dex.fill('');if(await page.locator('.collection19 .tile19').count()!==60)failures.push({width,name:'dex-reset-119'});
  await page.locator('.dex-sort126').selectOption('number');const order126=await page.locator('.dex-number126').allTextContents();if(order126.length!==60||order126[0]!=='#01'||order126.at(-1)!=='#60')failures.push({width,name:'dex-sort-number-126',order126:order126.slice(0,4)});
  await page.locator('.dex-sort126').selectOption('attack');if(await page.locator('.tile-caption19 strong').first().innerText()!=='Crimson Dragon')failures.push({width,name:'dex-sort-attack-126'});
