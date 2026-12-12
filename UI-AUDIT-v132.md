@@ -1,0 +1,2 @@
+# v13.2 arena illustration
+Reviewed v13.0 PC/mobile contact sheets. Preserved v13.1 combat fragments, survivor spotlight and 32/60 refreshed portraits. Replaced five embedded arena backgrounds with distinct authored architectural scenes, perspective floor lines, restrained contrast and central arena symbols. No runtime scene nodes, game balance, or reward changes. Added browser check for five distinct backgrounds while retaining previous arena and animation assertions. Post-change visual review pending.
