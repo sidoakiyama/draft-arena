@@ -10,3 +10,6 @@ Original 64x64 RGBA sprites, separately authored pixel polygons and clusters, di
 
 ## v14.2 matched comparison UI
 v14.1 artifact 290 files, zero failures. Actual 1280px comparison is 1636px tall; 390px 4374px. A/B preserve the same silhouette; B improves materials but is still icon-like. C reads as a distinct retro art direction, notably expressive Wisp, but coarse at 256px. New size selector (48/96/256), three backgrounds (light/dark/simplified arena), three columns at 48/96 on mobile; 256 stacks. No production asset change. Browser tests cover narrow/short screens and all nine control combinations. Scene is a simplified test backdrop, not a gameplay capture.
+
+## v14.3 motion vertical slice
+New isolated motion-lab.html links from art lab. Identical A/B/C assets on three matching simplified fields; fixed strike -25, heal +20, KO and reset. Select any of three attackers. Same whole-body keyframes per fighter across styles, shared synchronous HP and contact feedback, explicit reduced motion (default follows OS). No production battle rules changed. Tests cover 320/390/1280 short viewports, HP equality, KO, reset, asset decoding, reduced-motion and active animation. It is not yet a comparison of rigged versus frame-based animation; damage numbers and timing are prototyping only.

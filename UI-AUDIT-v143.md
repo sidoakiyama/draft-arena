@@ -1,0 +1,2 @@
+# v14.3 motion comparison
+Read current AGENTS.md, preserved concurrent docs, checked open issues (none). v14.2 browser and Pages succeeded, including summon boundary and art-lab control tests. Added motion-lab vertical slice, linked from art-lab. No changes to production sprites, gameplay, or save. New browser run pending; actual motion screenshots and user preference not yet verified. Same whole-body animation deliberately isolates visual medium; no frame animation or joint animation added to B/C.
