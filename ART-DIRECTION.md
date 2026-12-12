@@ -7,3 +7,6 @@ Three representative starter designs (Verdant Titan, Cinder Jackal, Petal Wisp).
 
 ## v14.1 raster experiment C
 Original 64x64 RGBA sprites, separately authored pixel polygons and clusters, different silhouettes/poses; no SVG rasterization. Three PNGs, source in scripts/art-lab-pixels.mjs. Nearest-neighbor display at 48/96/256px; same background, static only. C is intentionally a pixel-art style experiment, not a painted high-resolution concept. No production replacement. Compare at actual sizes before adopting. No third-party assets.
+
+## v14.2 matched comparison UI
+v14.1 artifact 290 files, zero failures. Actual 1280px comparison is 1636px tall; 390px 4374px. A/B preserve the same silhouette; B improves materials but is still icon-like. C reads as a distinct retro art direction, notably expressive Wisp, but coarse at 256px. New size selector (48/96/256), three backgrounds (light/dark/simplified arena), three columns at 48/96 on mobile; 256 stacks. No production asset change. Browser tests cover narrow/short screens and all nine control combinations. Scene is a simplified test backdrop, not a gameplay capture.
