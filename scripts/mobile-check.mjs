@@ -69,7 +69,7 @@ for (const width of [320,375,390,430,768,1280]) {
  if(await bonus.getAttribute('aria-pressed')!=='true')failures.push(width+' bonus selection');
  const info=page.locator('[data-ready-toggle="info"]');await info.click();if(await page.locator('.ready-info98 .res-hud32').count()!==1)failures.push(width+' resonance disclosure');await info.click();
  await snap('ready-selected');
- await page.locator('.asc-ready33>.play-button18').click();await page.locator('.pause46').click();const before=await page.evaluate(()=>s.turn);await page.waitForTimeout(700);if(await page.evaluate(()=>s.turn)!==before)failures.push(width+' pause advanced');await snap('battle');
+ await page.locator('.asc-ready33>.play-button18').click();await page.locator('.pause46').click();const before=await page.evaluate(()=>s.turn);await page.waitForTimeout(700);if(await page.evaluate(()=>s.turn)!==before)failures.push(width+' pause advanced');await snap('battle');if(width===1280){const stage=await page.evaluate(()=>{const field=document.querySelector('.field29'),rows=[...field.querySelectorAll('.formation29')].map(e=>e.getBoundingClientRect()),r=field.getBoundingClientRect();return {layout:getComputedStyle(field).display,bottomGap:r.bottom-rows[1].bottom,rows:rows.map(x=>x.height)}});if(stage.layout!=='grid'||stage.bottomGap>40||stage.rows.some(x=>x<150))failures.push({width,name:'arena-fill-121',stage});}
  const originalArena=await page.evaluate(()=>s.arena34);
  for(const id of ['royal','grove','forge','crystal','veil']){
   const result=await page.evaluate(id=>{s.arena34=id;paintKey28='';battleRender();const field=document.querySelector('.field29'),label=field.querySelector('.arena-name97');return {height:field.getBoundingClientRect().height,background:getComputedStyle(field).backgroundImage.includes('data:image/svg+xml'),correct:label?.textContent===t18(arena34().en,arena34().ja)}},id);
@@ -78,6 +78,7 @@ for (const width of [320,375,390,430,768,1280]) {
  await page.evaluate(id=>{s.arena34=id;paintKey28='';battleRender()},originalArena);
  await page.locator('.pause46').click();
  await page.evaluate(()=>{let limit=0;while(s.phase==='battle'&&limit++<81)tick()});await snap('round-result');
+ if(!await page.locator('.result-hero100 h2').isVisible()||!await page.locator('.result-team-head121').first().isVisible())failures.push({width,name:'visible-result-121'});
  const result=await page.evaluate(()=>({hero:!!document.querySelector('.result-hero100'),details:document.querySelector('.result-detail100')?.open,action:!!document.querySelector('.result28 .play-button18'),music:['lobby','draft','ready','battle','result'].map(scene=>({scene,beats:musicPlan63(0,scene).beat,valid:Array.from({length:32},(_,i)=>musicPlan63(i,scene)).every(p=>p.beat>0&&p.notes.every(n=>n[0]>0&&n[2]>0&&n[4]>0))}))}));if(!result.hero||result.details!==false||!result.action||result.music.some(m=>!m.valid)||new Set(result.music.map(m=>m.beats)).size!==5)failures.push({width,name:'result-and-music',result});
  await page.locator('.result-detail100 summary').click();if(!await page.locator('.result-detail100 .recap39').isVisible())failures.push(width+' recap inaccessible');await page.locator('.result-detail100 summary').click();
  await page.close();
