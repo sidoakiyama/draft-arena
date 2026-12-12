@@ -1,0 +1,3 @@
+# v12.6 collection and dossier visual audit
+
+Observed 270 files from v12.5 CI run 48961413076. Mobile collection screenshot 390x3897; desktop collection 1280x2126; desktop dossiers leave large blank area under portrait. Added four-column mobile and seven-column desktop roster, dex numbers, missing-only filter, five sort modes (base stats explicitly level 1), six faction-specific landscape stages using established lore, moved lore into left visual column on desktop. Redrew Lunar Rook, Obsidian Colossus, Magma Salamander and Crimson Dragon. Second pass 12/60. Existing combat values and rewards unchanged. Tests cover sort, filter, six faction scenes and dossier dimensions. New visual review pending.
