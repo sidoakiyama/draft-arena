@@ -1,0 +1,3 @@
+# v12.5 visual audit
+
+Reviewed 270 v12.4 browser artifacts (run 48960520117), including actual PC and mobile home/draft/battle/result and expanded tactical command. The draft is clearer but the visual identity remains weak: Spark Sentinel, Copper Imp, Iron Beetle and Clover Finch read as similar front-facing blocky figures. Redrew those four as a visor robot, low six-legged beetle, profile songbird, and crouched horned imp. Total second-pass portraits: 8/60. Five species-specific melee trail silhouettes and role-colored ground impact rings use the existing contact clock; no stats or combat timing changed. Tests check all 60 effect mappings, mounted effect cleanup and reduced-motion behavior. New screenshots require visual review; this is not artistic acceptance.
