@@ -1410,8 +1410,9 @@ function plan106(team,enemy,arena,getLink,getAbility,hard=true){
 }
 function draftScore106(team,enemy,arena,getLink,getAbility){
  if(!team.length)return 0;
+ team=team.map(u=>({...u,hp:u.max}));enemy=enemy.map(u=>({...u,hp:u.max}));
  const hp=team.reduce((n,u)=>n+u.max,0),foe=enemy.length?enemy:team;
- const avg=team.reduce((n,u)=>n+actionValue106({...u,hp:u.max},team,foe.map(v=>({...v,hp:v.max})),3,arena,getAbility),0)/team.length;
+ const avg=team.reduce((n,u)=>n+actionValue106(u,team,foe,3,arena,getAbility),0)/team.length;
  const roles=new Set(team.map(u=>u.role));
  const links=Math.max(...permutations66(team).map(t=>linkValue106(t,foe,arena,getLink,getAbility)));
  return hp*.28+avg*2.7+links*.6+roles.size*5+(team.some(u=>u.role==='Guardian')?8:0)+(team.some(u=>u.role==='Healer')&&team.length>1?8:0);
