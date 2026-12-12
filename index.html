@@ -1394,14 +1394,16 @@ function plan106(team,enemy,arena,getLink,getAbility,hard=true){
  if(!team.length)return {order:team,code:null,score:0};
  let best={order:team,code:0,score:-Infinity};
  const foe=enemy.length?enemy:team,mean=foe.reduce((n,u)=>n+u.power,0)/foe.length;
- const horizon=Math.max(4,Math.min(22,foe.reduce((n,u)=>n+u.max,0)/Math.max(12,team.reduce((n,u)=>n+u.power,0)/team.length)));
+ const horizon=Math.max(5,Math.min(26,foe.reduce((n,u)=>n+u.max,0)/Math.max(12,team.reduce((n,u)=>n+u.power,0)/team.length)*(arena==='grove'?1.65:arena==='forge'?1.15:1.42)));
  for(const order of permutations66(team)){
   const link=linkValue106(order,foe,arena,getLink,getAbility);
   const opening=order.reduce((n,u,i)=>n+actionValue106({...u,hp:u.max},order.map(v=>({...v,hp:i===0?v.max:Math.max(1,v.max-mean*.5)})),foe.map(v=>({...v,hp:v.max})),i+1,arena,getAbility)*(i===0?.52:i===1?.30:.18),0);
   for(let i=0;i<order.length;i++)for(let path=0;path<3;path++){
-   const u=order[i],actions=Math.max(1,(horizon-i)/order.length),guard=u.role==='Guardian'?1.1:.80;
-   const attack=u.power*actions,ward=u.max*.25*guard;
-   const bonus=path===0?attack*.15:path===1?ward:getLink(order)?attack*.12+linkValue106(order,foe,arena,getLink,getAbility,true)-link:attack*.10+u.max*.12*guard;
+   const u=order[i],actions=Math.max(1,(horizon-i)/order.length),guard=u.role==='Guardian'?1:order.some(v=>v.role==='Guardian')?(arena==='veil'?.78:.62):.88;
+   const attack=u.power*actions*.85,ward=u.max*.25*guard,l=getLink(order);
+   const earlier=l&&Math.max(1,linkTurn104(l,true)-(arena==='crystal'?1:0))>1;
+   const tempo=earlier?link*(['watch','ambush','storm','flare'].includes(l.id)?.24:.13):0;
+   const bonus=path===0?attack*.15:path===1?ward:l?attack*.12+linkValue106(order,foe,arena,getLink,getAbility,true)-link+tempo:attack*.10+u.max*.12*guard;
    const score=opening+link*.75+bonus*.85;
    if(score>best.score)best={order,code:i*3+path,score};
   }
