@@ -1904,7 +1904,10 @@ body[data-scene="home"] .squad85[data-fair="true"] .squad-head85 button{font-siz
 /* v13.9: action stays available when reading the detailed ability. */
 body[data-phase="draft"] .draft99 .detail-pick139{display:block;width:100%;min-height:44px;margin:8px 0 0;padding:5px 8px;background:#ae4939;color:#fff0d2;border:1px solid #dc8861;border-bottom:3px solid #713329;border-radius:3px;font-size:12px;font-weight:800;line-height:1.2;overflow-wrap:anywhere;text-align:center}
 body[data-phase="draft"] .draft99 .detail-pick139:focus-visible{outline:2px solid #f3d09a;outline-offset:2px}
-</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V14.3</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
+/* v14.4: a defeated fighter remains visible until its delayed contact. */
+body[data-phase="battle"] .fighter23.pending-ko144 .art .portrait,body[data-phase="battle"] .fighter23.pending-ko144 .rig61,body[data-phase="battle"] .fighter23.pending-ko144 .blink90{animation-play-state:paused!important}
+body[data-phase="battle"] .fighter23.pending-ko144 .art{opacity:1}
+</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V14.4</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
 const data=[['Verdant Titan','🗿',0,142,13,'R'],['Cinder Jackal','🦊',1,76,29,'R'],['Petal Wisp','🌱',3,85,10,'R'],['Ancient Tortoise','🐢',0,160,9,'R'],['Amber Moth','🐝',3,72,14,'R'],['Meteor Lynx','🐈',1,79,27,'R'],['Lunar Rook','🦉',2,82,21,'SR'],['Glacier Wyrm','🐉',4,95,22,'SSR'],['Spark Sentinel','🤖',1,88,24,'SR'],['Solar Phantom','🌟',2,65,32,'SR'],['Storm Veil','☁️',4,110,16,'SR'],['Reef Defender','🦀',0,125,17,'R'],['Crystal Stag','🦌',0,145,20,'SSR'],['Night Raven','🐦‍⬛',2,90,29,'SSR'],['Thunder Lynx','🐆',1,98,34,'EXR'],['Aurora Sylph','🧚',3,112,19,'EXR'],['Tidal Leviathan','🐋',4,138,26,'EXR'],['Eclipse Phoenix','🔥',2,120,38,'LEXR'],['Celestial Kirin','🦄',3,150,25,'LEXR'],['Obsidian Colossus','🪨',0,210,19,'LEXR']];
@@ -2325,7 +2328,7 @@ let lastAnimation='', previousHP=new Map(),previousShield115=new Map();function 
   const ms=Math.max(220,Math.round(480/Math.max(1,speed))),delay=old>u.hp||blocked?(contactTimes79.get(u.key)||0):0;
   num.style.setProperty('--float54',ms+'ms');num.style.animationDelay=delay+'ms';
   if(old!==u.hp)syncHP80(el,old,u,delay,speed);
-  if(s.phase==='battle'&&(blocked||ko)){const state=s,turn=s.turn,round=s.round,kind=blocked?'shield115':'knockout115',play=()=>{if(s===state&&s.round===round&&s.turn===turn)combatSound42(kind)};if(delay>0)setTimeout(play,delay);else play()}
+  if(s.phase==='battle'&&(blocked||ko)){const state=s,turn=s.turn,round=s.round,kind=blocked?'shield115':'knockout115',play=()=>{if(s===state&&s.round===round&&s.turn===turn&&s.phase==='battle')combatSound42(kind)};if(delay>0)setTimeout(play,delay);else play()}
   for(const prev of el.querySelectorAll('.damage-number'))prev.remove();mountEffect54(num,el,ms+delay)
  }
  previousHP=next;previousShield115=nextShield;
@@ -2724,6 +2727,7 @@ function hpPercent80(hp,max){return Math.max(0,Math.min(100,max>0?hp/max*100:0))
 function syncHP80(el,old,u,delay,rate){
  const bar=el.querySelector('.unit-hp23 i'),label=el.querySelector('.unit-hp23 span');if(!bar||!label)return;
  const prior=pendingHP80.get(label);if(prior){clearTimeout(prior.timer);prior.animation?.cancel();pendingHP80.delete(label)}
+ el.classList.remove('pending-ko144');el.classList.toggle('dead',u.hp===0);
  const from=hpPercent80(old,u.max),to=hpPercent80(u.hp,u.max),target=String(u.hp),duration=Math.max(55,Math.round(155/Math.max(1,rate)));
  bar.style.width=to;label.textContent=target;
  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2731,20 +2735,21 @@ function syncHP80(el,old,u,delay,rate){
  const animation=typeof bar.animate==='function'?bar.animate([{width:from},{width:to}],{duration,delay,fill:'backwards',easing:'ease-out'}):null;
  if(!delay)return;
  label.textContent=String(old);if(!animation)bar.style.width=from;
+ if(u.hp===0&&old>0){el.classList.remove('dead');el.classList.add('pending-ko144')}
  const record={target,animation,timer:null};pendingHP80.set(label,record);
- record.timer=setTimeout(()=>{if(pendingHP80.get(label)!==record)return;pendingHP80.delete(label);if(!label.isConnected)return;label.textContent=target;bar.style.width=to},delay);
+ record.timer=setTimeout(()=>{if(pendingHP80.get(label)!==record)return;pendingHP80.delete(label);if(!label.isConnected)return;label.textContent=target;bar.style.width=to;el.classList.remove('pending-ko144');el.classList.toggle('dead',u.hp===0)},delay);
 }
 function patchHP80(dest,src){
  const bar=dest.querySelector('i'),next=src.querySelector('i'),label=dest.querySelector('span'),nextLabel=src.querySelector('span');
  const pending=label&&pendingHP80.get(label);
  if(pending&&pending.target===nextLabel?.textContent){dest.title=src.title;return}
- if(pending){clearTimeout(pending.timer);pending.animation?.cancel();pendingHP80.delete(label)}
+ if(pending){clearTimeout(pending.timer);pending.animation?.cancel();pendingHP80.delete(label);dest.closest('.fighter23')?.classList.remove('pending-ko144')}
  if(bar&&next)bar.style.width=next.style.width;if(label&&nextLabel)label.textContent=nextLabel.textContent;dest.title=src.title;
 }
 const CONTACT_SOUND80={guardian:'contactHeavy80',striker:'contactSlash80',frost:'contactIce80',nature:'contactLeaf80',arcane:'contactMagic80'};
 function playContact80(kind,delay,state){
  const round=state.round,turn=state.turn;
- const play=()=>{if(s===state&&s.round===round&&s.turn===turn&&['battle','result','end'].includes(s.phase))combatSound42(CONTACT_SOUND80[kind]||'hit')};
+ const play=()=>{if(s===state&&s.round===round&&s.turn===turn&&s.phase==='battle')combatSound42(CONTACT_SOUND80[kind]||'hit')};
  if(delay>0)setTimeout(play,delay);else play();
 }
 // v9.0: contact-locked, character-specific joint choreography.
@@ -2836,7 +2841,7 @@ function paintBattle28(h){
  const incoming=template.content,oldUnits=Array.from(screen.querySelectorAll('.fighter23')),newUnits=Array.from(incoming.querySelectorAll('.fighter23'));
  if(oldUnits.length===newUnits.length&&oldUnits.every((u,i)=>u.dataset.key===newUnits[i].dataset.key)){
  for(let i=0;i<oldUnits.length;i++){
- const old=oldUnits[i],fresh=newUnits[i];old.className=fresh.className;old.setAttribute('style',fresh.getAttribute('style')||'');
+ const old=oldUnits[i],fresh=newUnits[i];old.className=fresh.className;old.setAttribute('style',fresh.getAttribute('style')||'');const pending=old.querySelector('.unit-hp23 span');if(pending&&pendingHP80.get(pending)?.target==='0'&&fresh.querySelector('.unit-hp23 span')?.textContent==='0'){old.classList.remove('dead');old.classList.add('pending-ko144');}
  for(const selector of ['.unit-hp23','.fighter-label23','.statusline']){
  const dest=old.querySelector(selector),src=fresh.querySelector(selector);
  if(dest&&src&&selector==='.unit-hp23'){patchHP80(dest,src);}else if(dest&&src&&dest.innerHTML!==src.innerHTML)dest.innerHTML=src.innerHTML;
