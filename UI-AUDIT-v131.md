@@ -1,2 +1,3 @@
 # v13.1 audit
 Inspected 288 actual v13.0 screenshots. 390px battle 1072px tall, down from 1116px; open command 1150px down from 1194px. Result screen was 995px mobile and 1068px desktop. Added accurate round-survivor spotlight (highest remaining absolute HP, not MVP), moved decision explanation before terrain selection, adjusted result color hierarchy. Added five different contact fragment shapes synchronized to existing impact clock, removed automatically, no reduced-motion rendering. Tests verify fragments mount/cleanup/reduced motion, actual survivor selection, five fragment variants. No combat balance changes. New visual acceptance pending.
+Refreshed Storm Veil, Pebble Spirit, Lotus Nymph and Winter Wolf. Second-pass art 32/60. New art retains eye and rig markers.
