@@ -1,0 +1,3 @@
+# v12.3 visual direction
+
+Evidence: v12.2 browser run 48956274415, 264 artifact files. Inspected desktop and mobile home/draft/ready/battle/result and 60-unit contact sheet. The contact sheet exposes bird similarity, oversimplified backgrounds, and the desktop home gap. Five battle environments were redrawn with perspective floor seams, scene-specific architectural/organic details and muted tonal depth. Home scene reworked with layered scenery, larger desktop composition, and a stronger play panel. Night Raven, Tempest Falcon and Storm Roc silhouettes revised (perched side profile, narrow dive, large spread-wing raptor). No combat statistics changed. Added desktop home composition check. New screenshots require review before visual acceptance.
