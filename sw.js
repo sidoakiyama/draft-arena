@@ -1,4 +1,4 @@
-const CACHE='draft-arena-shell-v128';
+const CACHE='draft-arena-shell-v129';
 const CORE=['./','./index.html','./art21.js','./arena-icon.png','./apple-touch-icon.png','./arena-icon-192.png','./arena-icon-512.png','./manifest.webmanifest','./test.webmanifest','./assets/LilitaOne-Regular.ttf','./assets/citadel.svg','./assets/arena-royal.svg','./assets/arena-grove.svg','./assets/arena-forge.svg','./assets/arena-crystal.svg','./assets/arena-veil.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('draft-arena-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

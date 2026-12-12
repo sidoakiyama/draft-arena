@@ -1,0 +1,2 @@
+# v12.9 mode selection and starter motion
+v12.8 latest CI failed only starter blink assertions for redrawn IDs 3 and 4 at six widths. Restored blink90 on the actual eye circles. Replaced mode picker with two clearly distinguished rule groups, explicit rewards and all-unit eligibility, direct CPU difficulty controls, accessible keyboard dismissal and focus restoration. Local mode hides irrelevant CPU difficulty. No change to game rules or rewards. The second art pass remains 20/60 in this commit. New CI pending.
