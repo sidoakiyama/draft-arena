@@ -4,3 +4,6 @@ Compare three prototypes before replacement: (A) existing SVG control, (B) hand-
 
 ## v14.0 isolated A/B prototype
 Three representative starter designs (Verdant Titan, Cinder Jackal, Petal Wisp). Six standalone original SVG assets: A preserves the v13.9 paths; B introduces gradient-based material shading, selective thinner internal lines and expression detail. art-lab.html compares at 48, 96 and 256 CSS px on matching backgrounds. Static only; no production art replacement or motion claims. C (independent raster) remains unmade. Screenshot checks added at 390/1280 widths. Review actual results before choosing.
+
+## v14.1 raster experiment C
+Original 64x64 RGBA sprites, separately authored pixel polygons and clusters, different silhouettes/poses; no SVG rasterization. Three PNGs, source in scripts/art-lab-pixels.mjs. Nearest-neighbor display at 48/96/256px; same background, static only. C is intentionally a pixel-art style experiment, not a painted high-resolution concept. No production replacement. Compare at actual sizes before adopting. No third-party assets.

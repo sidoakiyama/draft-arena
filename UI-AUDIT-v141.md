@@ -1,0 +1,2 @@
+# v14.1 independent raster experiment
+v14.0 Pages confirmed; browser run was in progress at first check. Added three 64x64 independent pixel sprites and reproducible source. Expanded art-lab to 27 size/asset combinations and decode/dimension tests. Current sprites inspected at native size through tool output; full comparison screenshot and motion tests pending. No production combat art or game rules changed.
