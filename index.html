@@ -1240,7 +1240,9 @@ body[data-scene="home"] .dock26{width:min(100%,860px)}
 .hall-links85{grid-area:links;padding:3px 16px 12px}
 .hall-links85 button{color:#e2d6c3;min-height:44px;border-color:#484349}
 .ink110{overflow:visible;filter:none}
-.fighter23 .ink110 .rig61{transform-box:fill-box}
+/* Rig origins are authored in the 100 x 100 sprite coordinate system, not the limb's bounding box. */
+.ink110 .rig61,.fighter23 .ink110 .rig61{transform-box:view-box}
+body[data-phase=battle] .fighter23 .rig61.acting147{animation-play-state:paused!important}
 body[data-scene="match"] .match18{font-family:Arial,"Hiragino Sans","Yu Gothic",sans-serif}
 body[data-scene="match"] .draft-card27{box-shadow:none;border-radius:0}
 body[data-scene="match"] .draft-role45{display:none}
@@ -1909,7 +1911,7 @@ body[data-phase="draft"] .draft99 .detail-pick139:focus-visible{outline:2px soli
 /* v14.4: a defeated fighter remains visible until its delayed contact. */
 body[data-phase="battle"] .fighter23.pending-ko144 .art .portrait,body[data-phase="battle"] .fighter23.pending-ko144 .rig61,body[data-phase="battle"] .fighter23.pending-ko144 .blink90{animation-play-state:paused!important}
 body[data-phase="battle"] .fighter23.pending-ko144 .art{opacity:1}
-</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V14.6</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
+</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V14.7</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
 const data=[['Verdant Titan','🗿',0,142,13,'R'],['Cinder Jackal','🦊',1,76,29,'R'],['Petal Wisp','🌱',3,85,10,'R'],['Ancient Tortoise','🐢',0,160,9,'R'],['Amber Moth','🐝',3,72,14,'R'],['Meteor Lynx','🐈',1,79,27,'R'],['Lunar Rook','🦉',2,82,21,'SR'],['Glacier Wyrm','🐉',4,95,22,'SSR'],['Spark Sentinel','🤖',1,88,24,'SR'],['Solar Phantom','🌟',2,65,32,'SR'],['Storm Veil','☁️',4,110,16,'SR'],['Reef Defender','🦀',0,125,17,'R'],['Crystal Stag','🦌',0,145,20,'SSR'],['Night Raven','🐦‍⬛',2,90,29,'SSR'],['Thunder Lynx','🐆',1,98,34,'EXR'],['Aurora Sylph','🧚',3,112,19,'EXR'],['Tidal Leviathan','🐋',4,138,26,'EXR'],['Eclipse Phoenix','🔥',2,120,38,'LEXR'],['Celestial Kirin','🦄',3,150,25,'LEXR'],['Obsidian Colossus','🪨',0,210,19,'LEXR']];
@@ -2803,16 +2805,38 @@ const STARTER_JOINT90=[
  {head:[-9,16,-4],tail:[-15,21,-7]}
 ];
 const LEGEND_JOINT94={"6":{"wing-left":[-14,25,-8],"wing-right":[14,-25,8],"head":[-3,8,-2]},"7":{"tail":[-14,23,-8],"head":[-9,17,-4],"wing-left":[-12,23,-7]},"8":{"arm-left":[-8,22,-5],"arm-right":[10,-26,6],"head":[-3,8,-2]},"9":{"head":[-4,10,-2],"tail":[-10,18,-5],"arm-left":[-9,18,-5],"arm-right":[9,-18,5]},"10":{"arm-left":[-9,18,-4],"arm-right":[9,-18,4],"tail":[-10,16,-5]},"11":{"arm-left":[-13,25,-7],"arm-right":[13,-25,7],"head":[-3,8,-2]},"12":{"neck":[-7,14,-4],"head":[-4,10,-3]},"13":{"wing-left":[-17,29,-9],"wing-right":[17,-29,9],"tail":[-8,14,-4],"head":[-4,10,-2]},"20":{"head":[-6,14,-4]},"21":{"head":[-9,17,-5],"tail":[-10,19,-5]},"22":{"head":[-4,10,-2],"tail":[-7,13,-4],"wing-left":[-13,23,-7],"wing-right":[13,-23,7]},"23":{"head":[-7,15,-4],"tail":[-15,25,-8],"arm-left":[-10,23,-6],"arm-right":[11,-25,7]},"24":{"arm-left":[-8,19,-5],"arm-right":[8,-19,5],"head":[-3,8,-2]},"25":{"tail":[-14,30,-9],"arm-left":[-12,25,-6],"arm-right":[12,-25,6],"head":[-3,8,-2]},"26":{"arm-left":[-18,32,-9],"arm-right":[18,-32,9],"head":[-5,10,-2]},"27":{"leaves":[-7,15,-4],"petals":[-5,12,3]},"28":{"tail":[-13,23,-7],"head":[-7,15,-4]},"29":{"arm-left":[-13,23,-8],"arm-right":[13,-23,8],"tail":[-11,19,-6]},"30":{"head":[-5,12,-3],"neck":[-7,15,-4]},"31":{"tail":[-7,14,-4],"wing-left":[-14,25,-8],"wing-right":[14,-25,8],"head":[-5,12,-3]},"32":{"wing-left":[-12,25,-8],"wing-right":[12,-25,8],"arm-left":[-8,15,-4],"arm-right":[8,-15,4],"head":[-3,8,-2]},"33":{"head":[-7,18,-5]},"34":{"tail":[-11,20,-5],"wing-left":[-14,24,-8],"wing-right":[14,-24,8],"head":[-7,14,-4]},"35":{"head":[-8,16,-5],"tail":[-14,25,-7]},"36":{"head":[-4,9,-2],"arm-left":[-9,18,-5],"arm-right":[10,-24,6]},"37":{"petals":[-5,12,3],"leaves":[-9,17,-4]},"38":{"arm-left":[-10,30,-8],"arm-right":[11,-30,8],"head":[-3,7,-1]},"39":{"wing-left":[-19,30,-10],"wing-right":[20,-31,11],"head":[-4,11,-3],"tail":[-9,16,-4]},"40":{"head":[-8,15,-4],"tail":[-17,27,-8]},"41":{"head":[-4,9,-3],"neck":[-11,23,-7],"tail":[-5,9,-2]},"42":{"tail":[-10,17,-5],"wing-left":[-14,27,-9],"wing-right":[15,-26,9]},"43":{"leaves":[-8,15,-4],"petals":[-6,13,3]},"44":{"head":[-4,10,-2],"wing-left":[-12,23,-8],"wing-right":[12,-23,8]},"45":{"arm-left":[-18,29,-10],"arm-right":[17,-28,10]},"46":{"head":[-8,15,-4],"tail":[-13,24,-6]},"47":{"arm-left":[-7,23,-6],"arm-right":[9,-27,5],"head":[-3,8,-2]},"48":{"arm-left":[-8,19,-4],"arm-right":[9,-20,4],"head":[-3,6,-1]},"49":{"wing-left":[-19,30,-12],"wing-right":[18,-28,10],"tail":[-8,14,-4],"head":[-4,10,-2]},"50":{"tail":[-12,23,-8],"wing-left":[-11,19,-6],"wing-right":[9,-16,4]},"51":{"arm-left":[-11,24,-8],"arm-right":[12,-25,8],"head":[-4,9,-2]},"52":{"neck":[-8,17,-5],"head":[-4,10,-2],"wing-left":[-12,23,-7],"wing-right":[12,-23,7]},"53":{"head":[-5,13,-4],"tail":[-8,17,-5]},"54":{"tail":[-16,28,-8],"head":[-9,18,-5]},"55":{"wing-left":[-18,30,-9],"wing-right":[18,-30,9],"head":[-4,10,-2]},"56":{"head":[-5,11,-3],"arm-left":[-8,26,-7],"arm-right":[9,-27,7]},"57":{"neck":[-10,19,-6],"head":[-5,11,-3],"wing-left":[-12,24,-8],"wing-right":[12,-23,7]},"58":{"arm-left":[-10,24,-7],"arm-right":[10,-26,7],"head":[-2,7,-1]},"59":{"head":[-8,17,-5],"tail":[-15,23,-7],"wing-left":[-14,26,-9],"wing-right":[14,-24,8]}};
-function jointFrames90(name,id,plan){
+function baseJointFrames147(name,id,plan){
  const flagship={14:{head:[-8,16,-5],tail:[-18,28,-8]},15:{'wing-left':[-14,24,-8],'wing-right':[14,-24,8],'arm-left':[-6,17,-4],'arm-right':[6,-18,4],head:[-2,6,-1]},16:{tail:[-14,25,-7],'wing-left':[-10,21,-6],'wing-right':[10,-18,5]},17:{'wing-left':[-18,30,-10],'wing-right':[20,-28,12],head:[-4,11,-2],tail:[-10,18,-5]},18:{neck:[-7,14,-3],tail:[-8,15,-5]},19:{'arm-left':[-12,29,-8],'arm-right':[9,-32,6],head:[-2,6,-1]}};const custom=STARTER_JOINT90[id]?.[name]||flagship[id]?.[name]||LEGEND_JOINT94[id]?.[name];if(!custom){const frames=jointMotion61(name);return frames?frames.map((f,i)=>i===1?{...f,offset:plan.attack[1].offset}:i===2?{...f,offset:plan.attack[2].offset}:f):null}
  const prep=plan.attack[1].offset,hit=plan.attack[2].offset;
  return [{transform:'rotate(0deg)'},{transform:'rotate('+custom[0]+'deg)',offset:prep},{transform:'rotate('+custom[1]+'deg)',offset:hit},{transform:'rotate('+custom[2]+'deg)',offset:.82},{transform:'rotate(0deg)'}]
 }
+// v14.7: retain authored joints, vary follow-through by anatomy and preserve the idle pose.
+function jointFrames90(name,id,plan){
+ const base=baseJointFrames147(name,id,plan);if(!base)return null;
+ const follow=plan.attack[3].offset??.80,kind=species78(id);
+ const angle=f=>Number(f.transform.match(/rotate\(([-.\d]+)deg\)/)?.[1]||0);
+ const secondary=['tail','antennae','leaves','sprout','petals'].includes(name);
+ const wing=name.startsWith('wing-'),head=name==='head'||name==='neck';
+ const factor=secondary?(kind==='coil'||kind==='pounce'?1.15:1):head?.86:1;
+ const pose=v=>'rotate('+Number(v.toFixed(2))+'deg)';
+ const hit=angle(base[2])*factor,wind=angle(base[1]),recovery=secondary?angle(base[3])*.75:angle(base[3])*.55;
+ return [{transform:pose(0),easing:'ease-out'},{transform:pose(wind),offset:plan.attack[1].offset,easing:'cubic-bezier(.35,0,.82,.25)'},{transform:pose(hit),offset:plan.attack[2].offset,easing:'cubic-bezier(.08,.65,.25,1)'},{transform:pose(wing?recovery*.5:recovery),offset:follow,easing:'ease-in-out'},{transform:pose(0)}];
+}
+const activeJoint147=new WeakMap();
 function animateJoints90(art,timing,id,plan){
  if(!art?.querySelectorAll)return 0;let n=0;
  for(const joint of art.querySelectorAll('.rig61')){
  const frames=jointFrames90(joint.dataset.joint,id,plan);if(!frames||typeof joint.animate!=='function')continue;
- joint.animate(frames,{...timing,easing:'ease-in-out'});n++;
+ const prior=activeJoint147.get(joint);
+ if(prior){activeJoint147.delete(joint);prior.cancel()}
+ joint.classList.add('acting147');
+ const idle=getComputedStyle(joint).transform;
+ const matrix=idle==='none'?'rotate(0deg)':idle;
+ // Same base matrix at both ends: no snap to a neutral pose when the attack begins or finishes.
+ const composed=frames.map((f,i)=>({...f,transform:i===0||i===frames.length-1?matrix:matrix+' '+f.transform}));
+ const animation=joint.animate(composed,{...timing,fill:'backwards',easing:'linear'});activeJoint147.set(joint,animation);
+ const done=()=>{if(activeJoint147.get(joint)!==animation)return;activeJoint147.delete(joint);joint.classList.remove('acting147')};
+ animation.finished.then(done,done);n++;
  }return n
 }
 
