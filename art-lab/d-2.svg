@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><g stroke-linejoin="round" stroke-linecap="round">
+<!-- Lantern-bearing flower spirit: floating, curved gesture and small attentive face. -->
+<path fill="#355c4e" d="M78 68Q60 85 34 95L16 126Q38 126 55 110L82 94Z"/>
+<path fill="#8ab58a" d="M75 76Q51 94 35 100L24 115Q50 110 68 94Z"/>
+<path fill="#557e66" d="M91 66Q106 76 115 98L144 116Q135 121 118 117 95 106 88 86Z"/>
+<path fill="#bfd3a0" d="M99 79Q113 95 129 106L135 114Q109 108 99 90Z"/>
+<path fill="#436c5b" d="M68 66Q84 57 99 70L103 100Q91 122 66 143 74 121 59 108L46 123Q49 98 60 83Z"/>
+<path fill="#99b98d" d="M66 73 86 68 97 79 90 99 73 118 64 105 58 99Z"/>
+<path fill="#dee1af" d="M73 76 86 74 91 86 80 101 70 95 66 86Z"/>
+<path fill="#a85f6b" d="M68 50Q40 38 40 18 56 20 65 36 65 12 82 5 94 14 90 32 107 8 124 14 128 29 110 45 135 38 142 53 126 69 106 64Z"/>
+<path fill="#e5aaa9" d="M69 38Q47 31 46 22 59 26 69 42ZM74 33Q71 17 82 11 89 21 84 35ZM95 36Q106 17 119 18 118 31 104 42ZM114 50Q128 43 136 53 124 60 110 57Z"/>
+<path fill="#6f8e60" d="M51 40Q46 28 30 29 31 47 52 56L65 50Z"/>
+<path fill="#f2d2a9" d="M57 45Q69 33 87 37 105 40 110 56 110 69 96 77 80 79 67 69 56 62 57 45Z"/>
+<path fill="#e6ab86" d="M59 56Q63 72 81 75 96 76 105 65 97 70 81 67Z"/>
+<path fill="#34483d" d="M73 49Q77 46 81 50L80 55 75 55ZM96 51Q100 48 103 52L102 57 97 57Z"/>
+<circle cx="77" cy="50" r="1.1" fill="#fff5d1"/><circle cx="99" cy="52" r="1.1" fill="#fff5d1"/>
+<path fill="none" stroke="#ae756e" stroke-width="1.7" d="M85 61q4 4 8 0"/>
+<path fill="none" stroke="#dfb96b" stroke-width="2.5" d="M120 94Q126 83 132 92"/>
+<path fill="#8b634c" d="M117 94 135 94 140 110 133 126 120 125 114 110Z"/>
+<path fill="#f5df9b" d="M121 98 131 98 135 109 130 121 123 120 118 109Z"/>
+<path fill="#fff3c4" d="M127 102 131 109 127 116 123 109Z"/>
+<path fill="none" stroke="#517d63" stroke-width="1.5" d="m33 111 17-13m72 14-13-9m-39 13 5-9"/>
+</g></svg>
