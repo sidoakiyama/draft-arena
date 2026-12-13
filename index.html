@@ -1931,10 +1931,27 @@ body[data-phase="battle"] .field29 .rival29 .fighter-label23{border-left-color:#
 body[data-phase="battle"] .team-total23{height:19px}
 body[data-phase="battle"] .team-total23 small{font-size:11px;line-height:15px;font-variant-numeric:tabular-nums;inset:0 auto;left:50%;transform:translateX(-50%);min-width:42px;padding:0 5px;background:#1d2730e8;white-space:nowrap}
 @media(max-width:360px){body[data-phase="battle"] .field29 .formation29[data-count="2"] .lanes29{width:82%;gap:8px}body[data-phase="battle"] .team-total23 small{font-size:10px;padding:0 3px}}
+/* v15.3: frame combatants, not empty floor. Adapt to actual field width, including side-panel layouts. */
+body[data-phase="battle"] .field29{container-type:inline-size}
+@container (min-width:640px){
+ body[data-phase="battle"] .field29 .formation29[data-count="2"] .lanes29{width:72%;max-width:620px;gap:clamp(22px,5cqw,48px)}
+ body[data-phase="battle"] .field29 .formation29[data-count="3"] .lanes29{width:90%;max-width:780px;gap:clamp(12px,2.5cqw,30px)}
+ body[data-phase="battle"] .field29 .lane29 .fighter23{max-width:190px}
+ body[data-phase="battle"] .field29 .fighter23 .art{height:clamp(118px,17dvh,152px)}
+ body[data-phase="battle"] .field29 .fighter-label23 b{font-size:13px}
+ body[data-phase="battle"] .field29 .fighter-label23 small{font-size:11px}
+}
+@media(min-width:1000px) and (min-height:680px){
+ body[data-phase="battle"] .match18:not(:has(>.command83))>.field29 .formation29{min-height:clamp(188px,24dvh,218px)}
+}
+body[data-phase="battle"] .field29 .fighter23 .art:before{background:radial-gradient(ellipse at center,#1d292b85 0%,#26302c4d 44%,transparent 74%);height:13%;bottom:0;filter:none;width:84%;left:8%}
+body[data-phase="battle"] .field29 .fighter23 .art .ink110{filter:drop-shadow(0 2px 1px #202b3355)}
+body[data-phase="battle"] .field29 .fighter23.motion-frozen60 .art .ink110{filter:saturate(.55) drop-shadow(0 0 2px #92c4d5)}
+
 /* v14.4: a defeated fighter remains visible until its delayed contact. */
 body[data-phase="battle"] .fighter23.pending-ko144 .art .portrait,body[data-phase="battle"] .fighter23.pending-ko144 .rig61,body[data-phase="battle"] .fighter23.pending-ko144 .blink90{animation-play-state:paused!important}
 body[data-phase="battle"] .fighter23.pending-ko144 .art{opacity:1}
-</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V15.2</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
+</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V15.3</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
 const data=[['Verdant Titan','🗿',0,142,13,'R'],['Cinder Jackal','🦊',1,76,29,'R'],['Petal Wisp','🌱',3,85,10,'R'],['Ancient Tortoise','🐢',0,160,9,'R'],['Amber Moth','🐝',3,72,14,'R'],['Meteor Lynx','🐈',1,79,27,'R'],['Lunar Rook','🦉',2,82,21,'SR'],['Glacier Wyrm','🐉',4,95,22,'SSR'],['Spark Sentinel','🤖',1,88,24,'SR'],['Solar Phantom','🌟',2,65,32,'SR'],['Storm Veil','☁️',4,110,16,'SR'],['Reef Defender','🦀',0,125,17,'R'],['Crystal Stag','🦌',0,145,20,'SSR'],['Night Raven','🐦‍⬛',2,90,29,'SSR'],['Thunder Lynx','🐆',1,98,34,'EXR'],['Aurora Sylph','🧚',3,112,19,'EXR'],['Tidal Leviathan','🐋',4,138,26,'EXR'],['Eclipse Phoenix','🔥',2,120,38,'LEXR'],['Celestial Kirin','🦄',3,150,25,'LEXR'],['Obsidian Colossus','🪨',0,210,19,'LEXR']];
