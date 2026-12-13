@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><g stroke-linejoin="round" stroke-linecap="round">
+<!-- Long, low sprinter, directional mane and visible asymmetrical four-legged stance. -->
+<path fill="#523832" d="M96 84 119 89 126 113 149 132 144 138 126 137 112 121 102 108ZM50 88 64 95 49 121 30 132 18 131 17 124 34 116Z"/>
+<g data-part="tail" data-pivot="114 71"><path fill="#a34d36" d="M109 62Q127 66 137 48L133 31 145 37 152 17Q157 49 145 65 133 81 113 81Z"/>
+<path fill="#eab066" d="M137 53 143 40 151 26 149 46 141 59Z"/></g>
+<path fill="#864733" d="M39 64Q69 50 102 55L124 72 119 93 95 107 76 92 49 101 28 85Z"/>
+<path fill="#c87747" d="M48 64Q76 54 102 62L116 75 103 82 80 76 57 85Z"/>
+<path fill="#eaaf72" d="M47 71 58 66 73 67 62 79 49 85Z"/>
+<g data-part="near-front-leg" data-pivot="60 93"><path fill="#bd653d" d="M56 88 74 90 63 108 35 136 20 139 12 134 21 127 35 119 45 103Z"/>
+<path fill="#673f34" d="M35 120 26 136 17 138 12 134 19 129Z"/></g>
+<g data-part="near-rear-leg" data-pivot="105 98"><path fill="#b46642" d="M105 91 120 101 111 122 119 142 108 147 99 136 94 116 99 102Z"/>
+<path fill="#664038" d="M100 132 107 142 119 142 117 149 105 150 99 141Z"/></g>
+<g data-part="head" data-pivot="43 59"><path fill="#673a30" d="M37 44 49 32 60 43 65 58 81 68 66 69 73 81 54 78 45 96 33 85 27 69Z"/>
+<path fill="#db8a4a" d="M34 40 25 13 39 22 48 35 60 16 63 37 59 55 43 67 26 65 9 57 7 49 18 41Z"/>
+<path fill="#74443a" d="M29 20 39 35 31 36ZM57 24 57 39 50 35Z"/>
+<path fill="#f0c58c" d="M11 50 26 42 39 43 48 52 38 61 23 60 13 56Z"/>
+<path fill="#523b32" d="M12 49 7 49 7 55 15 58 20 53Z"/>
+<path fill="#392f2f" d="m25 40 14 0-4 7-9-1Z"/>
+<path fill="#ffe4a2" d="M28 41 35 41 32 44 28 44Z"/>
+<path fill="#f1dab0" d="m21 59 5 2-3 4Z"/></g>
+<path fill="none" stroke="#704332" stroke-width="2" d="m80 78 11-3m-34 20 7 2m-29 33 4-5m68 12 4 2"/>
+<path fill="#ecab61" d="m49 35 5 8-7 2Z"/></g></svg>
