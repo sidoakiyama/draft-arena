@@ -1909,7 +1909,7 @@ body[data-phase="draft"] .draft99 .detail-pick139:focus-visible{outline:2px soli
 /* v14.4: a defeated fighter remains visible until its delayed contact. */
 body[data-phase="battle"] .fighter23.pending-ko144 .art .portrait,body[data-phase="battle"] .fighter23.pending-ko144 .rig61,body[data-phase="battle"] .fighter23.pending-ko144 .blink90{animation-play-state:paused!important}
 body[data-phase="battle"] .fighter23.pending-ko144 .art{opacity:1}
-</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V14.5</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
+</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V14.6</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
 const data=[['Verdant Titan','🗿',0,142,13,'R'],['Cinder Jackal','🦊',1,76,29,'R'],['Petal Wisp','🌱',3,85,10,'R'],['Ancient Tortoise','🐢',0,160,9,'R'],['Amber Moth','🐝',3,72,14,'R'],['Meteor Lynx','🐈',1,79,27,'R'],['Lunar Rook','🦉',2,82,21,'SR'],['Glacier Wyrm','🐉',4,95,22,'SSR'],['Spark Sentinel','🤖',1,88,24,'SR'],['Solar Phantom','🌟',2,65,32,'SR'],['Storm Veil','☁️',4,110,16,'SR'],['Reef Defender','🦀',0,125,17,'R'],['Crystal Stag','🦌',0,145,20,'SSR'],['Night Raven','🐦‍⬛',2,90,29,'SSR'],['Thunder Lynx','🐆',1,98,34,'EXR'],['Aurora Sylph','🧚',3,112,19,'EXR'],['Tidal Leviathan','🐋',4,138,26,'EXR'],['Eclipse Phoenix','🔥',2,120,38,'LEXR'],['Celestial Kirin','🦄',3,150,25,'LEXR'],['Obsidian Colossus','🪨',0,210,19,'LEXR']];
@@ -2480,7 +2480,7 @@ function battle18(){
  const title=winner===null?t18('DRAW','引き分け'):s.mode==='local'?name(winner)+' '+t18('WINS','勝利'):winner===localSide?t18('VICTORY','勝利'):t18('DEFEAT','敗北');
  h+=result28(winner,localSide,title);
  }
- paintBattle28(h+'</section>');contactTimes79.clear();animateCombat();showDamageNumbers();
+ paintBattle28(h+'</section>');contactTimes79.clear();animateCombat();showDamageNumbers();syncTeamHUD146();
 }
 
 let selected19=null;
@@ -2564,7 +2564,7 @@ function progress19(isPass){
 function refill22(){if(!TEST22||s||revealBusy)return;p.gems=100000;save();render()}
 function testBar22(){return `<div class="testbar22"><div><strong>${t18('TEST BUILD','テストモード')}</strong><small>${t18('Separate save · offline only','専用セーブ・オフライン限定')}</small></div><button onclick="refill22()">${t18('Refill 100k','10万ジェム補充')}</button><a href="./">${t18('Exit','終了')}</a></div>`}
 function summonStats22(){if(!lastSummon22)return '';let x=lastSummon22;return `<div class="summon-stats22"><div><small>${t18('New units','新規獲得')}</small><b>${x.newUnits}</b></div><div><small>${t18('Duplicates','重複')}</small><b>${x.duplicates}</b></div><div><small>${t18('Coins gained','獲得コイン')}</small><b>${x.coins.toLocaleString()}</b></div></div>`}
-function hud23(side,enemy){const team=s.teams[side],hp=team.reduce((n,u)=>n+u.hp,0),max=team.reduce((n,u)=>n+u.max,0);return `<div class="combatant23 ${enemy?'rival23':''}"><div class="combatant-name23"><b>${name(side)}</b><span>${Array.from({length:2},(_,i)=>`<i class="${i<s.score[side]?'earned23':''}"></i>`).join('')}</span></div><div class="team-total23"><i style="width:${max?100*hp/max:0}%"></i><small>${max?hp+'/'+max:'—'}</small></div></div>`}
+function hud23(side,enemy){const team=s.teams[side],hp=team.reduce((n,u)=>n+u.hp,0),max=team.reduce((n,u)=>n+u.max,0);return `<div class="combatant23 ${enemy?'rival23':''}"><div class="combatant-name23"><b>${name(side)}</b><span>${Array.from({length:2},(_,i)=>`<i class="${i<s.score[side]?'earned23':''}"></i>`).join('')}</span></div><div class="team-total23" data-hp-side="${side}"><i style="width:${max?100*hp/max:0}%"></i><small>${max?hp+'/'+max:'—'}</small></div></div>`}
 function install25(){return `<section class="install25"><img src="arena-icon.png?v=25" alt=""><div><h3>${t18('Home screen app','ホーム画面アプリ')}</h3><p>${typeof navigator!=='undefined'&&navigator.standalone||typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches?t18('Running as an app.','アプリとして起動中。'):t18('Safari: Share → Add to Home Screen.','Safariの共有 → ホーム画面に追加。')}</p></div></section>`}
 if(typeof location!=='undefined'&&TEST22){document.title='Draft Arena Test';const manifest=document.getElementById('manifest25');if(manifest)manifest.setAttribute('href','test.webmanifest');document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content','Arena Test')}
 if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&typeof location!=='undefined'&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
@@ -2668,10 +2668,11 @@ function species78(id){return SPECIES_BY_ID78[id]||'heavy'}
 function idlePhase78(id,key){let h=Number(id)||0;for(const c of String(key??''))h=(h*31+c.charCodeAt(0))>>>0;return -(h%2100)/1000}
 function speciesAttack78(plan,id,dx,dy){
  const type=species78(id),sign=dx>=0?1:-1;
- const [reach,stretch,squash,angle,prep,hit]={heavy:[.72,.98,1.035,2,.25,.58],pounce:[1.12,1.12,.95,5,.16,.46],wing:[.82,1.06,1.02,3,.17,.47],float:[.65,.98,1.04,1,.20,.49],coil:[.91,1.08,.93,4,.22,.52]}[type];
+ const [reach,stretch,squash,angle,prep,hit,wind,lift,recover,returnAt]={heavy:[.76,1.02,.96,2,.31,.62,.13,0,.30,.84],pounce:[1.15,1.10,.93,6,.19,.43,.32,9,.14,.76],wing:[.86,1.04,.98,4,.20,.47,.18,12,.26,.82],float:[.60,.99,1.02,1,.25,.50,.07,4,.13,.84],coil:[.96,1.12,.91,5,.28,.51,.25,2,.28,.80]}[type];
  const m=plan.attack[2].transform.match(/translate\(([-\d.e+]+)px,([-\d.e+]+)px\)/i),x=m?Number(m[1]):0,y=m?Number(m[2]):0;
  const pose=(a,b,sx,sy,r)=>'translate('+a+'px,'+b+'px) rotate('+r+'deg) scale('+sx+','+sy+')';
- return {...plan,attack:[{transform:pose(0,0,1,1,0)},{transform:pose(-x*.18,-y*.18,1.035,.96,-sign*angle),offset:prep},{transform:pose(x*reach,y*reach,stretch,squash,sign*angle),offset:hit},{transform:pose(x*.15,y*.15,1,.99,0),offset:.80},{transform:pose(0,0,1,1,0)}]};
+ const grounded=type==='heavy'||type==='coil',air=type==='wing'||type==='float';
+ return {...plan,attack:[{transform:pose(0,0,1,1,0),easing:'ease-out'},{transform:pose(-x*wind,-y*wind+(grounded?2:-lift*.45),grounded?1.05:1.025,grounded?.92:.97,-sign*angle),offset:prep,easing:'cubic-bezier(.35,0,.82,.25)'},{transform:pose(x*reach,y*reach-lift,stretch,squash,sign*angle),offset:hit,easing:'cubic-bezier(.08,.65,.25,1)'},{transform:pose(x*recover,y*recover-(air?lift*.25:0),grounded?1.025:1,.99,sign*angle*.25),offset:returnAt,easing:'ease-in-out'},{transform:pose(0,0,1,1,0)}]};
 }
 function motionPlan60(role,dx,dy,rate,index,count){
  const base=combatPlan28(role,dx,dy,rate),slot=550/Math.max(1,rate),stagger=count>1?Math.min(76/Math.max(1,rate),slot*.14):0;
@@ -2739,11 +2740,30 @@ const CONTACT_ART79={
  arcane:'<g fill="#c8b6e2" stroke="#f0e5f8" stroke-width="1.2"><path d="m32 6 5 15-5 7-5-7zm26 25-13 5-7-5 7-5zM31 58l-5-13 5-7 5 7zM6 32l15-5 7 5-7 5z"/><path fill="none" stroke-width="2" d="m32 23 9 9-9 9-9-9z"/></g>'
 };
 function contactRecoil79(dx,dy,kind){
- const dist=Math.hypot(dx,dy)||1,force=kind==='guardian'?11:kind==='striker'?8:kind==='frost'?3:kind==='nature'?4:6,rx=dx/dist*force,ry=dy/dist*force;
- return [{translate:'0px 0px',filter:'brightness(1)'},{translate:rx+'px '+ry+'px',filter:'brightness(1.14)',offset:.20},{translate:(-rx*.12)+'px '+(-ry*.12)+'px',filter:'brightness(1)',offset:.68},{translate:'0px 0px',filter:'brightness(1)'}];
+ const dist=Math.hypot(dx,dy)||1,force=kind==='guardian'?13:kind==='striker'?10:kind==='frost'?3:kind==='nature'?4:6,rx=dx/dist*force,ry=dy/dist*force,physical=kind==='guardian'||kind==='striker';
+ return [{translate:'0px 0px',filter:'brightness(1)',easing:'ease-out'},{translate:rx+'px '+ry+'px',filter:'brightness(1.14)',offset:physical?.14:.24,easing:'ease-out'},{translate:(rx*.22)+'px '+(ry*.22)+'px',filter:'brightness(1)',offset:.52,easing:'ease-in-out'},{translate:'0px 0px',filter:'brightness(1)'}];
 }
 // v8.0: keep the visual HP counter and contact sound on the contact clock.
 const pendingHP80=new WeakMap();
+// v14.6: derive the aggregate HUD from the same displayed HP values as the fighters.
+function refreshTeamHP146(){if(s?.phase==='battle'||resultHold145?.state===s)syncTeamHUD146(true)}
+function syncTeamHUD146(allowHold=false){
+ if(!s||s.phase!=='battle'&&!(allowHold&&resultHold145?.state===s))return;
+ const screen=$('screen'),state=s,round=s.round;
+ const totals=[...screen.querySelectorAll('.team-total23[data-hp-side]')];
+ const update=()=>{
+  if(s!==state||s.round!==round||!contactVisible145(state,round,s.turn))return;
+  for(const total of totals){
+   if(!total.isConnected)continue;
+   const team=state.teams[Number(total.dataset.hpSide)]||[],max=team.reduce((n,u)=>n+u.max,0);
+   const hp=team.reduce((n,u)=>{const label=screen.querySelector('[data-key="'+u.key+'"] .unit-hp23 span');const value=Number(label?.textContent??u.hp);return n+(Number.isFinite(value)?value:u.hp)},0);
+   const bar=total.querySelector('i'),label=total.querySelector('small');
+   if(bar)bar.style.width=hpPercent80(hp,max);if(label)label.textContent=max?hp+'/'+max:'—';
+  }
+ };
+ update();
+ // Pending individual HP callbacks refresh totals at their exact contact, including repeated renders.
+}
 function hpPercent80(hp,max){return Math.max(0,Math.min(100,max>0?hp/max*100:0))+'%'}
 function syncHP80(el,old,u,delay,rate){
  const bar=el.querySelector('.unit-hp23 i'),label=el.querySelector('.unit-hp23 span');if(!bar||!label)return;
@@ -2758,7 +2778,7 @@ function syncHP80(el,old,u,delay,rate){
  label.textContent=String(old);if(!animation)bar.style.width=from;
  if(u.hp===0&&old>0){el.classList.remove('dead');el.classList.add('pending-ko144')}
  const record={target,animation,timer:null};pendingHP80.set(label,record);
- record.timer=setTimeout(()=>{if(pendingHP80.get(label)!==record)return;pendingHP80.delete(label);if(!label.isConnected)return;label.textContent=target;bar.style.width=to;el.classList.remove('pending-ko144');el.classList.toggle('dead',u.hp===0)},delay);
+ record.timer=setTimeout(()=>{if(pendingHP80.get(label)!==record)return;pendingHP80.delete(label);if(!label.isConnected)return;label.textContent=target;bar.style.width=to;el.classList.remove('pending-ko144');el.classList.toggle('dead',u.hp===0);refreshTeamHP146()},delay);
 }
 function patchHP80(dest,src){
  const bar=dest.querySelector('i'),next=src.querySelector('i'),label=dest.querySelector('span'),nextLabel=src.querySelector('span');
@@ -2838,7 +2858,7 @@ function animateCombat28(){
  if(reduced){playContact80(kind,0,s);continue}
  contactTimes79.set(to,Math.max(contactTimes79.get(to)||0,clock.delay));
  playContact80(kind,clock.delay,s);
- if(typeof aaArt.animate==='function')aaArt.animate(plan.attack.map((f,i)=>({...f,...(i<4?{easing:i===1?'ease-in':'ease-out'}:{})})),{...timing,easing:'linear'});
+ if(typeof aaArt.animate==='function')aaArt.animate(plan.attack,{...timing,easing:'linear'});
  animateJoints90(aaArt,timing,attacker?.id,plan);
  if(typeof bbPortrait?.animate==='function')bbPortrait.animate(contactRecoil79(dx,dy,kind),{duration:clock.remaining,delay:clock.delay,fill:'none',easing:'linear'});
  const melee=plan.kind==='melee';
@@ -2872,7 +2892,12 @@ function paintBattle28(h){
  patchSpellDock53(screen.querySelector('.power-dock'),incoming.querySelector('.power-dock'));
  patchCommands84(screen.querySelector('.command83'),incoming.querySelector('.command83'));
  const stepOld=screen.querySelector('.step-controls65'),stepNew=incoming.querySelector('.step-controls65');if(stepOld&&!stepNew)stepOld.remove();else if(!stepOld&&stepNew)screen.querySelector('.power-dock')?.before(stepNew.cloneNode(true));
- for(const selector of ['.score23','.res-hud32','.battle-log18','.battle-report130','.report-history-wrap130','.combat-controls','.coach41','.step-controls65']){
+ // Do not replace the live team totals on every simulation tick.
+ for(const selector of ['.combatant-name23','.round-crest23']){
+ const old=screen.querySelectorAll(selector),fresh=incoming.querySelectorAll(selector);
+ old.forEach((el,i)=>{if(fresh[i]&&el.innerHTML!==fresh[i].innerHTML)el.innerHTML=fresh[i].innerHTML});
+ }
+ for(const selector of ['.res-hud32','.battle-log18','.battle-report130','.report-history-wrap130','.combat-controls','.coach41','.step-controls65']){
  const dest=screen.querySelector(selector),src=incoming.querySelector(selector);
  if(dest&&src&&dest.innerHTML!==src.innerHTML){
  // Keep focus on an existing speed/power button where possible.
