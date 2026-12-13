@@ -2,6 +2,8 @@
 (function(){
 "use strict";
 function paint(canvas,id){
+ // Reset the complete context (including line caps, joins, clipping and transforms).
+ canvas.width=canvas.width;
  const c=canvas.getContext('2d'),S=canvas.width/160;c.setTransform(S,0,0,S,0,0);c.clearRect(0,0,160,160);
  let seed=1031+id*57;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
  function path(d,colors,light=[30,10,125,145],edge=null){
