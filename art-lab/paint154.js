@@ -1,7 +1,7 @@
 /* Original Canvas 2D art experiment. Geometry is independently authored, not an SVG rasterization. */
 (function(){
 "use strict";
-function paint(canvas,id){
+function paint(canvas,id,layer=null){
  // Reset the complete context (including line caps, joins, clipping and transforms).
  canvas.width=canvas.width;
  const c=canvas.getContext('2d'),S=canvas.width/160;c.setTransform(S,0,0,S,0,0);c.clearRect(0,0,160,160);
@@ -42,19 +42,29 @@ function paint(canvas,id){
   fill('M28 18 39 34 30 35ZM58 22 58 37 50 34Z','#814d44');path('M9 48Q25 42 38 43L49 51 39 62 25 60 15 56Z',['#ffe1a7','#d6a072'],[16,43,40,63]);fill('M7 47 16 47 20 53 13 58 6 54Z','#3e3332');fill('M25 39 39 38 34 46 26 45Z','#402d30');fill('M28 40 35 40 32 43 28 43Z','#fff0b4');mark('M17 57q7 4 13 0','#8b5944',.9);
  }else{
   // Small luminous flower spirit with leaf mantle and warm lantern.
+  // Render the same ordered strokes and RNG stream for every isolated layer.
+  const select=name=>{c.globalAlpha=layer===null||layer===name?1:0};select('mantle');
   const cloak=path('M76 60Q58 75 37 91L15 126Q41 125 56 108L52 129 76 143Q91 122 103 105L143 116Q126 91 103 75L94 61Z',['#d1deb0','#8fae8a','#406f60'],[62,62,102,135],'#507963');grain(cloak,420,'leaf');
   path('M74 70Q54 90 27 113L20 121Q49 110 70 90Z',['#c9dbae','#65977d'],[26,87,67,117]);path('M101 76Q115 93 137 111L134 116Q112 107 98 94Z',['#c2d4a5','#6a9c81'],[102,78,134,116]);mark('M31 114 58 92M104 90 126 108','#d4dfb3',1.1);
-  path('M68 76Q85 64 96 78L92 102 79 118 67 102 61 89Z',['#fff0c6','#b3bd87','#6e9b73'],[68,74,89,116]);
-  const petals=[['M66 48Q39 46 37 18 58 18 70 40Z',[-0,0]],['M66 40Q59 16 79 5 94 14 87 38Z'],['M88 39Q100 10 121 12 134 27 106 47Z'],['M105 46Q128 29 145 52 132 70 109 61Z']];
+  select('body');path('M68 76Q85 64 96 78L92 102 79 118 67 102 61 89Z',['#fff0c6','#b3bd87','#6e9b73'],[68,74,89,116]);
+  select('petals');const petals=[['M66 48Q39 46 37 18 58 18 70 40Z',[-0,0]],['M66 40Q59 16 79 5 94 14 87 38Z'],['M88 39Q100 10 121 12 134 27 106 47Z'],['M105 46Q128 29 145 52 132 70 109 61Z']];
   for(const [d] of petals){const p=path(d,['#f5d0b7','#da9aa2','#9b627d'],[63,12,110,62],'#9f7080');grain(p,145,'leaf')}
   path('M56 44Q45 29 29 28 28 46 50 57L65 51Z',['#c4d29b','#6f9e78','#496e60'],[31,29,63,57]);
-  const face=path('M57 46Q70 34 87 36 109 39 111 57 110 72 93 78 73 81 59 65Z',['#fff1c7','#eac49e','#b97873'],[63,40,108,79],'#ad8676');grain(face,110,'leaf');
+  select('face');const face=path('M57 46Q70 34 87 36 109 39 111 57 110 72 93 78 73 81 59 65Z',['#fff1c7','#eac49e','#b97873'],[63,40,108,79],'#ad8676');grain(face,110,'leaf');
   c.fillStyle='#3d4a41';c.beginPath();c.ellipse(76,53,3.7,5.2,-.14,0,Math.PI*2);c.ellipse(99,54,3.5,5,-.14,0,Math.PI*2);c.fill();c.fillStyle='#fff8d8';c.fillRect(75,50,1.5,1.7);c.fillRect(98,51,1.5,1.7);mark('M85 65q4 3 8-1','#a87470',1.3);
-  mark('M120 94q8-17 15 0','#9c7855',2);
+  select('lantern');mark('M120 94q8-17 15 0','#9c7855',2);
   path('M117 94h19l6 16-8 18h-14l-8-18Z',['#d8b980','#85634d','#684c43'],[120,94,139,128],'#765941');
   path('M121 98h10l6 12-7 13h-7l-6-13Z',['#fff4c5','#f3d385','#d9a457'],[126,98,130,124]);fill('M128 102 132 110 127 118 123 110Z','#fff9dc');
  }
- c.setTransform(1,0,0,1,0,0);
+ c.globalAlpha=1;c.setTransform(1,0,0,1,0,0);
 }
-window.PAINT154={paint};
+const wispLayers=[
+ {name:'mantle',pivot:[81,70],angles:[-4,7,-3]},
+ {name:'body'},
+ {name:'petals',pivot:[85,48],angles:[-5,11,-6]},
+ {name:'face',pivot:[83,69],angles:[-3,5,-2]},
+ {name:'lantern',pivot:[126,93],angles:[-10,19,-8]}
+];
+function layers(canvasFactory){return wispLayers.map(layer=>{const canvas=canvasFactory();canvas.width=canvas.height=320;paint(canvas,2,layer.name);return {...layer,canvas}})}
+window.PAINT154={paint,layers};
 })();
