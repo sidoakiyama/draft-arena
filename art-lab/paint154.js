@@ -40,6 +40,32 @@ function paint(canvas,id,layer=null){
   const mane=path('M35 44 46 26 57 34 69 54 83 64 71 67 78 79 64 76 56 96 47 87 36 101 26 83 23 65Z',['#b66c46','#814235','#5a3434'],[40,32,66,94],'#663b33');grain(mane,330,'fur');
   const head=path('M32 37 24 10Q38 17 47 34L59 13Q67 29 62 42 59 57 43 66L25 64 8 57 5 48 16 42Z',['#efbf82','#d88b50','#97513b'],[25,19,54,64],'#754638');grain(head,240,'fur');
   fill('M28 18 39 34 30 35ZM58 22 58 37 50 34Z','#814d44');path('M9 48Q25 42 38 43L49 51 39 62 25 60 15 56Z',['#ffe1a7','#d6a072'],[16,43,40,63]);fill('M7 47 16 47 20 53 13 58 6 54Z','#3e3332');fill('M25 39 39 38 34 46 26 45Z','#402d30');fill('M28 40 35 40 32 43 28 43Z','#fff0b4');mark('M17 57q7 4 13 0','#8b5944',.9);
+ }else if(id===3){
+  // F: revised jackal. Bent joints, raised chest, low waist and canine paws.
+  const select=name=>{c.globalAlpha=layer===null||layer===name?1:0};
+  select('far-front');
+  path('M48 78Q57 77 62 88L53 105 37 116 29 131Q19 135 13 130L17 123 25 120 34 104 43 91Z',['#b47c5e','#65483e','#47383a'],[43,80,26,132],'#503a37');
+  select('far-rear');
+  path('M104 77Q118 73 125 88L119 105 133 117 144 125Q147 132 138 134L123 130 112 116 104 107 99 91Z',['#b47c5e','#714a40','#49373a'],[112,79,132,133],'#503a37');
+  select('tail');
+  const tail=path('M112 68Q135 70 143 52Q150 37 145 25Q159 37 155 55Q151 74 136 83L118 84Z',['#f2c68a','#ca7547','#81433b'],[151,28,119,82],'#8b4d3a');
+  grain(tail,250,'fur');fill('M145 31Q154 43 149 55L144 62 146 49Z','#f8dda5');mark('M127 77Q139 71 145 64','#b55c3e',1.6);
+  select('trunk');
+  const trunk=path('M38 58Q59 48 78 57Q89 64 111 58Q126 60 129 78Q128 91 117 99Q105 106 91 95Q78 91 65 97Q52 114 38 98Q28 87 32 72Z',['#e9b37e','#ba724b','#74433a'],[46,54,111,103],'#74473b');grain(trunk,540,'fur');
+  path('M52 65Q65 61 79 69Q91 72 108 66Q101 80 83 82Q68 79 56 88Z',['#efc28e','#b87953'],[50,64,104,88]);
+  mark('M76 92Q88 88 99 91','#90533f',1.5);
+  select('near-front');
+  const shoulder=path('M42 70Q57 65 66 77Q69 85 60 98L47 112 36 126 35 137Q27 143 16 139L14 135Q17 129 25 129L31 111 40 99Q34 83 42 70Z',['#efb67c','#b5754d','#654039'],[49,71,25,141],'#704536');grain(shoulder,200,'fur');
+  path('M37 116 31 131Q22 132 19 137L31 138 35 134Z',['#d39766','#8d5948'],[29,116,23,140]);mark('M23 137l-1 2m6-2-1 2','#624137',.9);
+  select('near-rear');
+  const hip=path('M107 67Q124 65 131 82Q135 91 123 105L112 115 119 131 122 141Q117 148 105 145L99 140 104 134 103 120 97 108Q94 94 101 82Z',['#eab17a','#ad694a','#643f3b'],[109,68,113,145],'#704536');grain(hip,210,'fur');
+  path('M112 105 106 116 112 131 110 139 118 142 115 130Z',['#d49a69','#95604a'],[111,106,115,142]);mark('M106 142l1 2m5-2 1 2','#5c413c',.9);
+  select('head');
+  const mane=path('M38 45Q43 31 56 33L63 44 75 48 71 57 85 68 71 70 75 80 62 79 57 94 48 87 40 101 29 87 25 69Z',['#c17d4e','#96503b','#62403a'],[39,38,66,94],'#754636');grain(mane,350,'fur');
+  const head=path('M30 40 23 15Q38 18 45 35L57 15Q64 28 61 43Q60 55 51 62L37 70 21 64 8 57 6 49 17 44Z',['#f1c587','#dc9757','#a26144'],[24,21,53,67],'#80513c');grain(head,260,'fur');
+  fill('M27 23 37 35 30 37ZM56 23 57 37 50 35Z','#98624e');
+  path('M10 49Q22 43 35 45L47 52Q40 64 30 64L18 58Z',['#ffe1aa','#d7a16e'],[13,46,41,65]);
+  fill('M7 48 14 47 19 52 14 57 7 55Z','#403635');fill('M26 40 40 38 35 46 27 46Z','#4c3533');fill('M28 41 35 40 32 44 28 44Z','#fff0ac');mark('M17 58q8 5 16 1','#905b44',.9);
  }else{
   // Small luminous flower spirit with leaf mantle and warm lantern.
   // Render the same ordered strokes and RNG stream for every isolated layer.
@@ -65,6 +91,15 @@ const wispLayers=[
  {name:'face',pivot:[83,69],angles:[-3,5,-2]},
  {name:'lantern',pivot:[126,93],angles:[-10,19,-8]}
 ];
-function layers(canvasFactory){return wispLayers.map(layer=>{const canvas=canvasFactory();canvas.width=canvas.height=320;paint(canvas,2,layer.name);return {...layer,canvas}})}
+const jackalLayers=[
+ {name:'far-front',pivot:[49,83],angles:[10,-15,6]},
+ {name:'far-rear',pivot:[111,85],angles:[-12,16,-5]},
+ {name:'tail',pivot:[117,75],angles:[-11,17,-8]},
+ {name:'trunk'},
+ {name:'near-front',pivot:[49,83],angles:[19,-23,10]},
+ {name:'near-rear',pivot:[113,83],angles:[-20,24,-9]},
+ {name:'head',pivot:[45,60],angles:[-7,12,-4]}
+];
+function layers(canvasFactory,id=2){return (id===3?jackalLayers:wispLayers).map(layer=>{const canvas=canvasFactory();canvas.width=canvas.height=320;paint(canvas,id,layer.name);return {...layer,canvas}})}
 window.PAINT154={paint,layers};
 })();

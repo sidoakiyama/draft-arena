@@ -1248,6 +1248,9 @@ body[data-scene="home"] .dock26{width:min(100%,860px)}
 .raster155 [data-part="petals"]{--angle61:-3deg;--time61:2.7s}
 .raster155 [data-part="face"]{--angle61:1deg;--time61:3.8s}
 .raster155 [data-part="lantern"]{--angle61:5deg;--time61:2.2s}
+.jackal157 [data-part="tail"]{--angle61:4deg;--time61:2.6s}
+.jackal157 [data-part="head"]{--angle61:1.5deg;--time61:3.1s}
+.jackal157 .jackal-joint157:not([data-part="tail"]):not([data-part="head"]){--angle61:0deg}
 .concept150 [data-part="tail"],.concept150 [data-part$="leaf"],.concept150 [data-part="lantern"]{--angle61:5deg;--time61:2.2s}
 .concept-settings150 p{font-size:12px;line-height:1.45;margin:6px 0 8px}
 .concept-settings150 a{font-size:12px;color:var(--gold)}
@@ -1956,7 +1959,7 @@ body[data-phase="battle"] .field29 .fighter23.motion-frozen60 .art .ink110{filte
 /* v14.4: a defeated fighter remains visible until its delayed contact. */
 body[data-phase="battle"] .fighter23.pending-ko144 .art .portrait,body[data-phase="battle"] .fighter23.pending-ko144 .rig61,body[data-phase="battle"] .fighter23.pending-ko144 .blink90{animation-play-state:paused!important}
 body[data-phase="battle"] .fighter23.pending-ko144 .art{opacity:1}
-</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V15.6</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script src="art-lab/paint154.js"></script><script>
+</style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V15.7</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script src="art-lab/paint154.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
 const data=[['Verdant Titan','🗿',0,142,13,'R'],['Cinder Jackal','🦊',1,76,29,'R'],['Petal Wisp','🌱',3,85,10,'R'],['Ancient Tortoise','🐢',0,160,9,'R'],['Amber Moth','🐝',3,72,14,'R'],['Meteor Lynx','🐈',1,79,27,'R'],['Lunar Rook','🦉',2,82,21,'SR'],['Glacier Wyrm','🐉',4,95,22,'SSR'],['Spark Sentinel','🤖',1,88,24,'SR'],['Solar Phantom','🌟',2,65,32,'SR'],['Storm Veil','☁️',4,110,16,'SR'],['Reef Defender','🦀',0,125,17,'R'],['Crystal Stag','🦌',0,145,20,'SSR'],['Night Raven','🐦‍⬛',2,90,29,'SSR'],['Thunder Lynx','🐆',1,98,34,'EXR'],['Aurora Sylph','🧚',3,112,19,'EXR'],['Tidal Leviathan','🐋',4,138,26,'EXR'],['Eclipse Phoenix','🔥',2,120,38,'LEXR'],['Celestial Kirin','🦄',3,150,25,'LEXR'],['Obsidian Colossus','🪨',0,210,19,'LEXR']];
@@ -2092,6 +2095,17 @@ let concept150=false;try{concept150=localStorage.getItem(CONCEPT_KEY150)==='on'}
 const RASTER_KEY155=TEST22?'arena-raster-test155':'arena-raster155';let raster155=false,rasterCache155=null;
 try{raster155=localStorage.getItem(RASTER_KEY155)==='on'}catch{}
 function setRaster155(enabled){if(s||!concept150)return;raster155=!!enabled;try{localStorage.setItem(RASTER_KEY155,raster155?'on':'off')}catch{}render()}
+const JACKAL_KEY157=TEST22?'arena-jackal-test157':'arena-jackal157';let jackal157=false,jackalCache157=null;
+try{jackal157=localStorage.getItem(JACKAL_KEY157)==='on'}catch{}
+function setJackal157(enabled){if(s||!concept150)return;jackal157=!!enabled;try{localStorage.setItem(JACKAL_KEY157,jackal157?'on':'off')}catch{}render()}
+const JACKAL_ANGLES157=Object.freeze({'jackal-far-front':[10,-15,6],'jackal-far-rear':[-12,16,-5],'jackal-tail':[-11,17,-8],'jackal-near-front':[19,-23,10],'jackal-near-rear':[-20,24,-9],'jackal-head':[-7,12,-4]});
+function jackalPortrait157(){
+ if(jackalCache157)return jackalCache157;
+ try{if(!window.PAINT154?.layers)return null;const layers=PAINT154.layers(()=>document.createElement('canvas'),3);
+ if(layers.length!==7)return null;
+ const content=layers.map(l=>{const uri=l.canvas.toDataURL('image/png');if(!uri.startsWith('data:image/png'))throw Error('raster encoding');const img='<image href="'+uri+'" width="160" height="160"/>';return l.pivot?'<g class="rig61 concept-joint150 jackal-joint157" data-joint="jackal-'+l.name+'" data-part="'+l.name+'" style="transform-origin:'+l.pivot[0]+'px '+l.pivot[1]+'px">'+img+'</g>':img}).join('');
+ jackalCache157='<svg class="portrait ink110 starter86 concept150 jackal157 creature90-1" data-concept-id="1" viewBox="0 0 160 160" aria-hidden="true" focusable="false">'+content+'</svg>';return jackalCache157}catch{return null}
+}
 const RASTER_ANGLES156=Object.freeze({'raster-mantle':[-4,7,-3],'raster-petals':[-5,11,-6],'raster-face':[-3,5,-2],'raster-lantern':[-10,19,-8]});
 function rasterPortrait155(){
  if(rasterCache155)return rasterCache155;
@@ -2109,8 +2123,9 @@ function rasterPortrait155(){
 function setConcept150(enabled){
  if(s)return;concept150=!!enabled;try{localStorage.setItem(CONCEPT_KEY150,concept150?'on':'off')}catch{}render();
 }
-function conceptSettings150(){return `<section class="audio-settings63 concept-settings150"><h3>${t18('Character art preview','キャラクター作画プレビュー')}</h3><div><span>${t18('Experimental art · 3 fighters','試験作画 · 3体')}</span><button id="conceptSetting150" onclick="setConcept150(!concept150)" aria-pressed="${concept150}">${concept150?t18('On','オン'):t18('Off','オフ')}</button></div><p>${t18('Verdant Titan, Cinder Jackal and Petal Wisp only. Visual change on this device; no impact on stats, rewards or opponents.','対象はVerdant Titan、Cinder Jackal、Petal Wispの3体のみ。この端末の見た目だけが変わり、能力・報酬・対戦相手には影響しません。')}</p><div><span>${t18('Petal Wisp · raster pilot','Petal Wisp · ラスター試験')}</span><button id="rasterSetting155" onclick="setRaster155(!raster155)" aria-pressed="${concept150&&raster155}" ${concept150?'':'disabled'}>${concept150&&raster155?t18('On','オン'):t18('Off','オフ')}</button></div><p>${t18('Wisp uses layered raster joints for leaves, petals, face and lantern. Switch off to return to vector art.','ラスター版Wispは葉・花びら・顔・ランタンが個別に動きます。オフにするとSVG版へ戻ります。')}</p><a href="./raster-lab.html" target="_blank" rel="noopener">${t18('Compare art','作画を比較')} ›</a></section>`}
+function conceptSettings150(){return `<section class="audio-settings63 concept-settings150"><h3>${t18('Character art preview','キャラクター作画プレビュー')}</h3><div><span>${t18('Experimental art · 3 fighters','試験作画 · 3体')}</span><button id="conceptSetting150" onclick="setConcept150(!concept150)" aria-pressed="${concept150}">${concept150?t18('On','オン'):t18('Off','オフ')}</button></div><p>${t18('Verdant Titan, Cinder Jackal and Petal Wisp only. Visual change on this device; no impact on stats, rewards or opponents.','対象はVerdant Titan、Cinder Jackal、Petal Wispの3体のみ。この端末の見た目だけが変わり、能力・報酬・対戦相手には影響しません。')}</p><div><span>${t18('Petal Wisp · raster pilot','Petal Wisp · ラスター試験')}</span><button id="rasterSetting155" onclick="setRaster155(!raster155)" aria-pressed="${concept150&&raster155}" ${concept150?'':'disabled'}>${concept150&&raster155?t18('On','オン'):t18('Off','オフ')}</button></div><p>${t18('Wisp uses layered raster joints for leaves, petals, face and lantern. Switch off to return to vector art.','ラスター版Wispは葉・花びら・顔・ランタンが個別に動きます。オフにするとSVG版へ戻ります。')}</p><div><span>${t18('Cinder Jackal · quadruped pilot','Cinder Jackal · 四足動作試験')}</span><button id="jackalSetting157" onclick="setJackal157(!jackal157)" aria-pressed="${concept150&&jackal157}" ${concept150?'':'disabled'}>${concept150&&jackal157?t18('On','オン'):t18('Off','オフ')}</button></div><p>${t18('Revised raster art with four independent leg joints, tail and head. Experimental; turn off to return to vector art.','4本の脚・尻尾・頭が個別に動く新しいラスター試験作画。オフにするとSVG版に戻ります。')}</p><a href="./raster-lab.html" target="_blank" rel="noopener">${t18('Compare art','作画を比較')} ›</a></section>`}
 function portrait(u){
+ if(concept150&&jackal157&&u.id===1){const art=jackalPortrait157();if(art)return art}
  if(concept150&&raster155&&u.id===2){const art=rasterPortrait155();if(art)return art}
  if(concept150&&CONCEPT150[u.id])return CONCEPT150[u.id];
  if(INK110[u.id])return inkPortrait110(u);
@@ -2883,7 +2898,7 @@ function baseJointFrames147(name,id,plan){
 }
 // v14.7: retain authored joints, vary follow-through by anatomy and preserve the idle pose.
 function jointFrames90(name,id,plan){
- const preview=RASTER_ANGLES156[name]||CONCEPT_ANGLES150[name];
+ const preview=JACKAL_ANGLES157[name]||RASTER_ANGLES156[name]||CONCEPT_ANGLES150[name];
  if(preview){const pose=a=>'rotate('+a+'deg)';return [{transform:pose(0)},{transform:pose(preview[0]),offset:plan.attack[1].offset,easing:'ease-in'},{transform:pose(preview[1]),offset:plan.attack[2].offset,easing:'ease-out'},{transform:pose(preview[2]),offset:plan.attack[3].offset,easing:'ease-in-out'},{transform:pose(0)}]}
  const base=baseJointFrames147(name,id,plan);if(!base)return null;
  const follow=plan.attack[3].offset??.80,kind=species78(id);
