@@ -308,4 +308,27 @@ for(const width of [390,1280]){
  metrics.push({width,name:'roster-164',all,shape,guardians:guardians.rows.length,rasterIds:raster.ids});await page.close();
 }
 
+
+/* v16.5: three original avian pilots; default and preferences are isolated. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+ page.on('pageerror',e=>failures.push({width,name:'avian-error-165',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const base=await page.evaluate(()=>({save:JSON.stringify(p),art:units.map(u=>portrait(u)),pref:localStorage.getItem(AVIAN_KEY165)}));
+ await page.locator('header button').first().click();await page.locator('#avianSetting165').click();
+ const updated=await page.evaluate(()=>({save:JSON.stringify(p),art:units.map(u=>portrait(u)),pref:localStorage.getItem(AVIAN_KEY165)}));
+ if(updated.save!==base.save||updated.pref!=='on'||updated.art.map((a,i)=>a!==base.art[i]?i:-1).filter(i=>i>=0).join(',')!=='13,39,49')failures.push({width,name:'avian-isolation-165'});
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ if(!await page.evaluate(()=>avian165))failures.push({width,name:'avian-persistence-165'});
+ await page.evaluate(()=>{begin('local');for(const ids of [[13,39,49],[39,49,13],[49,13,39]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;render()});
+ const battle=await page.evaluate(()=>({state:JSON.stringify(s),rows:[...document.querySelectorAll('.field29 .fighter23')].map(e=>{const svg=e.querySelector('.avian165'),p=svg?.getBoundingClientRect(),hp=e.querySelector('.unit-hp23').getBoundingClientRect();return {valid:!!svg,joints:svg?[...svg.querySelectorAll('.rig61')].every(j=>!!jointMotion61(j.dataset.joint)):false,clear:!!p&&p.bottom<=hp.top+1,center:!!p&&Math.abs((p.left+p.right-hp.left-hp.right)/2)<=1.5}})}));
+ if(battle.rows.length!==6||battle.rows.some(x=>!x.valid||!x.joints||!x.clear||!x.center))failures.push({width,name:'avian-battle-165',rows:battle.rows});
+ await page.screenshot({path:'ui-results/'+width+'-avian165-new.png',fullPage:true});
+ await page.evaluate(()=>{avian165=false;paintKey28='';render()});await page.screenshot({path:'ui-results/'+width+'-avian165-original.png',fullPage:true});
+ if(!await page.evaluate(x=>JSON.stringify(s)===x&&!document.querySelector('.field29 .avian165'),battle.state))failures.push({width,name:'avian-state-165'});
+ await page.evaluate(()=>{stop();s=null;page='profile';avian165=true;render()});await page.locator('#avianSetting165').click();
+ if(!await page.evaluate(()=>!avian165&&localStorage.getItem(AVIAN_KEY165)==='off'))failures.push({width,name:'avian-off-165'});
+ metrics.push({width,name:'avian-165',rows:battle.rows});await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
