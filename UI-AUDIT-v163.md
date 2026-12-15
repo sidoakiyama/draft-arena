@@ -1,0 +1,3 @@
+# v16.3 — Battle view preference
+
+Add a native keyboard-accessible selector to Profile. Standard remains the default. The preference uses a separate local-storage key, not player or network state. Shared camera links override only the current URL; choosing a profile value clears the link parameter, and an explicit restore button returns to the saved view. No in-battle camera switching (to avoid moving targets during attack effects). v16.2 comparison and all previous tests remain. Added profile tests on 390 and 1280 widths for selection, reload, non-destructive link override, restore and reset. No claim of passed new checks or visual approval until the browser job completes.

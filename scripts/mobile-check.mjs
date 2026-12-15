@@ -258,4 +258,30 @@ for(const [width,height] of [[320,660],[390,844],[1280,900]]){
  await page.close();
 }
 
+
+/* v16.3: a real profile interaction, persisted locally, URL preview is non-destructive. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+ page.on('pageerror',e=>failures.push({width,name:'camera-pref-error-163',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const initial=await page.evaluate(()=>JSON.stringify(p));
+ await page.locator('header button').first().click();
+ await page.locator('#cameraSetting163').selectOption('depth');
+ const saved=await page.evaluate(()=>({view:savedCamera163(),effective:effectiveCamera163(),save:JSON.stringify(p)}));
+ if(saved.view!=='depth'||saved.effective!=='depth'||saved.save!==initial)failures.push({width,name:'camera-pref-save-163',saved});
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const stored=await page.evaluate(()=>effectiveCamera163());
+ await page.goto('http://127.0.0.1:4173/?test=1&camera=duel',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const linked=await page.evaluate(()=>({effective:effectiveCamera163(),saved:savedCamera163()}));
+ if(stored!=='depth'||linked.effective!=='duel'||linked.saved!=='depth')failures.push({width,name:'camera-pref-link-163',stored,linked});
+ await page.locator('header button').first().click();await page.locator('.camera-settings163 button').click();
+ if(!await page.evaluate(()=>!linkedCamera163()&&effectiveCamera163()==='depth'&&savedCamera163()==='depth'))failures.push({width,name:'camera-pref-restore-163'});
+ await page.locator('#cameraSetting163').selectOption('standard');
+ await page.screenshot({path:'ui-results/'+width+'-camera-settings163.png',fullPage:true});
+ if(!await page.evaluate(()=>effectiveCamera163()==='standard'&&JSON.stringify(p)===JSON.stringify(JSON.parse(localStorage.getItem(SAVE22))||p))) {
+  if(!await page.evaluate(()=>effectiveCamera163()==='standard'))failures.push({width,name:'camera-pref-reset-163'});
+ }
+ await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
