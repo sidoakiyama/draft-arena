@@ -40,6 +40,45 @@ function paint(canvas,id,layer=null){
   const mane=path('M35 44 46 26 57 34 69 54 83 64 71 67 78 79 64 76 56 96 47 87 36 101 26 83 23 65Z',['#b66c46','#814235','#5a3434'],[40,32,66,94],'#663b33');grain(mane,330,'fur');
   const head=path('M32 37 24 10Q38 17 47 34L59 13Q67 29 62 42 59 57 43 66L25 64 8 57 5 48 16 42Z',['#efbf82','#d88b50','#97513b'],[25,19,54,64],'#754638');grain(head,240,'fur');
   fill('M28 18 39 34 30 35ZM58 22 58 37 50 34Z','#814d44');path('M9 48Q25 42 38 43L49 51 39 62 25 60 15 56Z',['#ffe1a7','#d6a072'],[16,43,40,63]);fill('M7 47 16 47 20 53 13 58 6 54Z','#3e3332');fill('M25 39 39 38 34 46 26 45Z','#402d30');fill('M28 40 35 40 32 43 28 43Z','#fff0b4');mark('M17 57q7 4 13 0','#8b5944',.9);
+ }else if(id===4){
+  // G: massive stone sentinel. Broken planes, recessed joints, and moss localized to top edges.
+  const select=name=>{c.globalAlpha=layer===null||layer===name?1:0};
+  select('base');
+  const feet=path('M48 105 76 111 84 121 75 143 65 151 30 151 23 141 34 119ZM93 106 120 104 133 122 143 143 136 151 102 151 88 135Z',['#737c68','#384b43'],[55,105,118,151],'#35453e');grain(feet,250,'stone');
+  fill('M31 134 49 125 73 130 65 142 30 142ZM101 128 121 121 135 140 107 141Z','#858e75');
+  mark('M30 143 62 144M105 143 135 144','#293c36',2);
+  select('far-arm');
+  const far=path('M110 45 130 43 145 56 153 83 147 106 131 112 118 98 121 77 108 65Z',['#a7ae90','#657963','#364b43'],[117,47,151,108],'#3c5046');grain(far,190,'stone');
+  fill('M113 51 130 47 142 58 130 66 116 62Z','#b9bf9e');
+  fill('M132 69 146 59 152 83 144 94 130 88Z','#677d69');
+  mark('M134 68 130 82 140 91M129 103 141 101','#3c5249',1.5);
+  select('torso');
+  const trunk=path('M37 51 54 33 83 27 109 34 129 58 132 90 115 116 88 124 63 119 44 104 34 78Z',['#a7af8c','#74866d','#40564c'],[42,33,120,119],'#415448');grain(trunk,440,'stone');
+  fill('M43 54 57 38 80 32 100 39 108 55 80 66 58 64Z','#b5bd9a');
+  fill('M59 65 80 68 109 55 123 68 113 93 89 111 64 101 50 83Z','#788b72');
+  fill('M89 111 113 93 126 76 126 91 113 115 91 121Z','#4c6256');
+  mark('M58 65 71 77 67 89 83 99M106 56 99 69 109 82M55 100 70 106','#435b4d',2);
+  mark('M71 77 80 77M83 99 90 96M99 69 104 69','#c3c6a0',.8);
+  // Moss on top surfaces, not a uniform texture.
+  fill('M43 48 48 39 57 40 63 31 73 34 78 29 86 34 81 42 72 39 66 47 57 45 52 53Z','#729052');
+  fill('M46 42 57 40 63 34 71 36 68 40 58 43 52 48Z','#b5c77d');
+  select('near-arm');
+  const arm=path('M38 48 21 48 7 62 4 86 8 103 5 119 17 136 36 140 55 124 62 99 57 75 51 59Z',['#bbc29f','#859675','#41594f'],[15,48,55,138],'#40564a');grain(arm,380,'stone');
+  fill('M10 64 24 53 39 55 49 66 35 77 14 79Z','#c4c9a7');
+  fill('M14 80 35 78 49 67 56 87 43 103 15 98Z','#8f9e7e');
+  fill('M8 105 20 100 43 106 53 98 53 119 36 135 18 130 10 119Z','#667f6b');
+  fill('M8 118 18 130 36 135 44 129 36 140 17 136Z','#3b5148');
+  mark('M25 55 30 64 27 73M14 80 26 89 23 101M39 105 34 116 38 123','#42594d',2);
+  mark('M17 127 24 131M30 132 36 133','#b0b899',1.2);
+  fill('M11 63 19 55 27 55 23 61 17 62 14 70Z','#819c5f');
+  select('head');
+  const head=path('M70 27 79 12 103 8 121 17 128 33 120 48 106 57 83 54 70 42Z',['#c3c5a2','#899d7d','#4b6658'],[77,11,120,55],'#42594e');grain(head,170,'stone');
+  fill('M76 27 82 15 103 12 117 20 109 30 87 32Z','#cdd0ac');
+  fill('M85 33 110 29 122 36 115 47 100 52 86 47Z','#768d72');
+  fill('M85 35 98 32 101 40 87 42ZM107 31 118 29 116 38 108 40Z','#30463e');
+  fill('M89 36 96 35 97 39 89 40ZM110 33 115 32 114 36 110 37Z','#f4dea0');
+  mark('M96 48 104 49 111 45','#455f50',1.5);
+  fill('M79 15 88 10 94 12 91 17 82 19Z','#90ab60');
  }else if(id===3){
   // F: revised jackal. Bent joints, raised chest, low waist and canine paws.
   const select=name=>{c.globalAlpha=layer===null||layer===name?1:0};
@@ -100,6 +139,13 @@ const jackalLayers=[
  {name:'near-rear',pivot:[113,83],angles:[-20,24,-9]},
  {name:'head',pivot:[45,60],angles:[-7,12,-4]}
 ];
-function layers(canvasFactory,id=2){return (id===3?jackalLayers:wispLayers).map(layer=>{const canvas=canvasFactory();canvas.width=canvas.height=320;paint(canvas,id,layer.name);return {...layer,canvas}})}
+const titanLayers=[
+ {name:'base'},
+ {name:'far-arm',pivot:[118,58],angles:[-9,14,-4]},
+ {name:'torso',pivot:[85,113],angles:[-4,5,-2]},
+ {name:'near-arm',pivot:[43,63],angles:[-24,30,-10]},
+ {name:'head',pivot:[96,47],angles:[-6,8,-3]}
+];
+function layers(canvasFactory,id=2){return (id===4?titanLayers:id===3?jackalLayers:wispLayers).map(layer=>{const canvas=canvasFactory();canvas.width=canvas.height=320;paint(canvas,id,layer.name);return {...layer,canvas}})}
 window.PAINT154={paint,layers};
 })();
