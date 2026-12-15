@@ -1993,6 +1993,36 @@ body[data-phase="battle"] .power29.spent29 .spell-tile29{opacity:.62;border-bott
 body[data-phase="battle"] .control29 .turn29 b,body[data-phase="battle"] .round-crest23 b{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){body[data-phase="battle"] .power29 .spell-tile29:not(:disabled):active{transform:none}}
 
+
+/* v16.2: opt-in camera compositions. The default battle layout is unchanged. */
+body[data-phase="battle"][data-camera162="depth"] .field29 .formation29.rival29 .lanes29,
+body[data-phase="battle"][data-camera162="duel"] .field29 .formation29.rival29 .lanes29{width:86%;max-width:650px}
+body[data-phase="battle"][data-camera162="depth"] .field29 .formation29.rival29 .fighter23 .art,
+body[data-phase="battle"][data-camera162="duel"] .field29 .formation29.rival29 .fighter23 .art{height:clamp(68px,11dvh,118px)}
+body[data-phase="battle"][data-camera162="depth"] .field29 .formation29.allied29 .fighter23 .art,
+body[data-phase="battle"][data-camera162="duel"] .field29 .formation29.allied29 .fighter23 .art{height:clamp(76px,13dvh,150px)}
+body[data-phase="battle"][data-camera162="depth"] .field29 .formation29.allied29 .lanes29,
+body[data-phase="battle"][data-camera162="duel"] .field29 .formation29.allied29 .lanes29{width:96%;max-width:780px}
+@media(min-width:1000px) and (min-height:650px){
+ body[data-phase="battle"][data-camera162="duel"] .match18>.field29{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:0;min-height:480px;padding:28px 5% 10px;align-items:stretch}
+ body[data-phase="battle"][data-camera162="duel"] .match18:has(>.command83):not(:has(>.coach41))>.field29{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding:28px 5% 10px;min-height:480px}
+ body[data-phase="battle"][data-camera162="duel"] .match18>.field29>.formation29.allied29,
+ body[data-phase="battle"][data-camera162="duel"] .match18:has(>.command83):not(:has(>.coach41))>.field29>.formation29.allied29{grid-area:1/1;min-height:0;padding:0;align-content:center}
+ body[data-phase="battle"][data-camera162="duel"] .match18>.field29>.formation29.rival29,
+ body[data-phase="battle"][data-camera162="duel"] .match18:has(>.command83):not(:has(>.coach41))>.field29>.formation29.rival29{grid-area:1/2;min-height:0;padding:0;align-content:center}
+ body[data-phase="battle"][data-camera162="duel"] .field29 .formation29 .lanes29{display:grid;grid-template-columns:1fr;grid-auto-rows:auto;gap:4px;width:100%;max-width:100%;justify-items:center}
+ body[data-phase="battle"][data-camera162="duel"] .field29 .formation29 .lane29.vacant29{display:none}
+ body[data-phase="battle"][data-camera162="duel"] .field29 .formation29 .lane29 .fighter23{max-width:150px}
+ body[data-phase="battle"][data-camera162="duel"] .field29 .formation29.rival29 .fighter23 .art,
+ body[data-phase="battle"][data-camera162="duel"] .field29 .formation29.allied29 .fighter23 .art{height:clamp(68px,10dvh,94px)}
+}
+@media(max-height:740px){
+ body[data-phase="battle"][data-camera162="depth"] .field29 .formation29.rival29 .fighter23 .art,
+ body[data-phase="battle"][data-camera162="depth"] .field29 .formation29.allied29 .fighter23 .art,
+ body[data-phase="battle"][data-camera162="duel"] .field29 .formation29.rival29 .fighter23 .art,
+ body[data-phase="battle"][data-camera162="duel"] .field29 .formation29.allied29 .fighter23 .art{max-height:80px}
+}
+
 </style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V16.0</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script src="art-lab/paint154.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
@@ -2611,6 +2641,7 @@ function reportHistory130(local){
 
 function battle18(){
  document.body.dataset.scene='match';document.body.dataset.phase=s.phase;
+ const camera162=new URLSearchParams(location.search).get('camera');document.body.dataset.camera162=['depth','duel'].includes(camera162)?camera162:'standard';
  const localSide=s.mode==='online'&&guest?1:0,order=[1-localSide,localSide],pips=side=>`<div class="pips18">${[0,1].map(i=>`<i class="${i<s.score[side]?'won18':''}"></i>`).join('')}</div>`;
  let h=`<section class="match18"><div class="score23">${hud23(localSide,false)}<div class="round-crest23">${t18('ROUND','ラウンド')}<b>${s.round}/${s.tutorial41?1:3}</b></div>${hud23(1-localSide,true)}<button class="exit23" onclick="navigate('home')" aria-label="${t18('Leave match','試合を退出')}">${icon17('close')}</button></div>${s.phase==='draft'||s.phase==='ready'?draftRoster44():`<div class="arena battlefield field-match18 field23 field29 arena-${arena34().id}"><span class="arena-name97">${t18(arena34().en,arena34().ja)}</span>${order.map(side=>formation29(side,localSide)).join('')}</div>`}${tutorialHint41()}${['battle','ready'].includes(s.phase)?'':fairStrip37()+terrainCompact35()+(s.phase==='draft'?'':linksHUD32())+`<div class="battle-log18">${s.log}</div>`}`;
  if(s.phase==='draft'){
