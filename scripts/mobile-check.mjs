@@ -206,4 +206,18 @@ for(const width of [390,1280]){
  metrics.push({width,name:'mixed-raster-performance-159',initial,vectorMarkup:previous.markup,rasterTickMs:result.raster.durations,vectorTickMs:result.vector.durations});
  await page.evaluate(()=>{stop();s=null;page='profile';titan158=jackal157=raster155=true;render()});await page.locator('#allRaster159').click();if(!await page.evaluate(()=>concept150&&!titan158&&!jackal157&&!raster155&&[TITAN_KEY158,JACKAL_KEY157,RASTER_KEY155].every(k=>localStorage.getItem(k)==='off')))failures.push({width,name:'mixed-off-159'});await page.close();
 }
+for(const width of [320,390,768,1280]){
+ const page=await browser.newPage({viewport:{width,height:width<600?844:900},deviceScaleFactor:1,reducedMotion:'reduce'});page.on('pageerror',e=>failures.push({width,name:'alignment-error-160',message:e.message}));await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});
+ await page.evaluate(()=>{concept150=true;titan158=jackal157=raster155=true;begin('local');for(const ids of [[0,1,2],[0,2,1],[1,2,0]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;render()});
+ for(const variant of ['raster','vector','original']){
+  await page.evaluate(v=>{concept150=v!=='original';titan158=jackal157=raster155=v==='raster';paintKey28='';render()},variant);
+  const measure=await page.evaluate(()=>{const center=r=>(r.left+r.right)/2;return {scroll:document.documentElement.scrollWidth,rows:[...document.querySelectorAll('.field29 .fighter23')].map(e=>{const a=e.querySelector('.art'),p=a.querySelector('.portrait'),hp=e.querySelector('.unit-hp23'),label=e.querySelector('.fighter-label23'),ar=a.getBoundingClientRect(),pr=p.getBoundingClientRect(),hr=hp.getBoundingClientRect(),lr=label.getBoundingClientRect(),shadow=getComputedStyle(a,'::before');return {id:e.dataset.key,portrait:center(pr)-center(ar),hp:center(hr)-center(ar),label:center(lr)-center(ar),w:pr.width,h:pr.height,clear:pr.bottom<=hr.top+1,shadowLeft:shadow.left,shadowRight:shadow.right,shadowWidth:parseFloat(shadow.width),artWidth:ar.width}})}});
+  if(measure.scroll>width+1||measure.rows.length!==6||measure.rows.some(x=>Math.abs(x.portrait)>1.5||Math.abs(x.hp)>1.5||Math.abs(x.label)>1.5||!x.clear||x.w<30||x.h<30||x.shadowWidth>x.artWidth*.70||x.shadowLeft!==x.shadowRight))failures.push({width,name:'alignment-160',variant,measure});
+  metrics.push({width,name:'alignment-160',variant,measure});
+  if(width===390||width===1280)await page.screenshot({path:'ui-results/'+width+'-alignment160-'+variant+'.png',fullPage:true});
+ }
+ await page.evaluate(()=>{concept150=true;titan158=jackal157=raster155=true;paintKey28='';render();window.alignmentNodes160=[...document.querySelectorAll('.field29 .portrait')];tick(true)});
+ const stable=await page.evaluate(()=>[...document.querySelectorAll('.field29 .portrait')].every((e,i)=>e===window.alignmentNodes160[i]));if(!stable)failures.push({width,name:'alignment-live-160'});
+ await page.close();
+}
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
