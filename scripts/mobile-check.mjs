@@ -284,4 +284,28 @@ for(const width of [390,1280]){
  await page.close();
 }
 
+
+/* v16.4: review all live roster art, with common scale and isolated preference changes. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+ page.on('pageerror',e=>failures.push({width,name:'roster-error-164',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const before=await page.evaluate(()=>({p:JSON.stringify(p),prefs:[concept150,titan158,jackal157,raster155],storage:[CONCEPT_KEY150,TITAN_KEY158,JACKAL_KEY157,RASTER_KEY155].map(k=>localStorage.getItem(k))}));
+ await page.locator('header button').first().click();await page.locator('button[onclick="go17(\'roster164\')"]').click();
+ const measure=()=>page.evaluate(()=>({scroll:document.documentElement.scrollWidth,rows:[...document.querySelectorAll('.roster-cell164')].map(e=>{const svg=e.querySelector('.portrait'),r=svg.getBoundingClientRect(),b=svg.getBBox();return {id:Number(e.dataset.id),role:e.dataset.role,w:r.width,h:r.height,box:[b.x,b.y,b.width,b.height],viewBox:svg.getAttribute('viewBox'),joints:svg.querySelectorAll('.rig61').length}})}));
+ const all=await measure();
+ if(all.scroll>width+1||all.rows.length!==60||new Set(all.rows.map(x=>x.id)).size!==60||all.rows.some(x=>Math.abs(x.w-96)>1||Math.abs(x.h-96)>1||!x.viewBox||x.box[2]<=0||x.box[3]<=0||x.joints<1))failures.push({width,name:'roster-all-164',all});
+ await page.screenshot({path:'ui-results/'+width+'-roster164-color.png',fullPage:true});
+ await page.locator('#roster-view164').selectOption('shape');await page.locator('#roster-size164').selectOption('48');
+ const shape=await measure();if(shape.rows.some(x=>Math.abs(x.w-48)>1||Math.abs(x.h-48)>1)||shape.scroll>width+1||!await page.evaluate(()=>getComputedStyle(document.querySelector('.roster-stage164>.portrait')).filter.includes('brightness')))failures.push({width,name:'roster-shape-164'});
+ await page.screenshot({path:'ui-results/'+width+'-roster164-shape.png',fullPage:true});
+ await page.locator('#roster-role164').selectOption('Guardian');const guardians=await measure();
+ if(guardians.rows.some(x=>x.role!=='Guardian')||guardians.rows.length!==all.rows.filter(x=>x.role==='Guardian').length)failures.push({width,name:'roster-role-164'});
+ await page.locator('#roster-role164').selectOption('all');await page.locator('#roster-view164').selectOption('gray');await page.locator('#roster-bg164').selectOption('crystal');await page.locator('#roster-art164').selectOption('raster');
+ const raster=await page.evaluate(()=>({ids:[...document.querySelectorAll('.roster-cell164')].filter(e=>e.querySelector('.portrait image')).map(e=>Number(e.dataset.id)),p:JSON.stringify(p),prefs:[concept150,titan158,jackal157,raster155],storage:[CONCEPT_KEY150,TITAN_KEY158,JACKAL_KEY157,RASTER_KEY155].map(k=>localStorage.getItem(k))}));
+ if(raster.ids.join(',')!=='0,1,2'||raster.p!==before.p||JSON.stringify(raster.prefs)!==JSON.stringify(before.prefs)||JSON.stringify(raster.storage)!==JSON.stringify(before.storage))failures.push({width,name:'roster-isolation-164',raster});
+ await page.screenshot({path:'ui-results/'+width+'-roster164-gray-raster.png',fullPage:true});
+ metrics.push({width,name:'roster-164',all,shape,guardians:guardians.rows.length,rasterIds:raster.ids});await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
