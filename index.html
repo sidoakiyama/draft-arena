@@ -1924,11 +1924,11 @@ body[data-phase="draft"] .draft99 .detail-pick139:focus-visible{outline:2px soli
 /* v14.5: the final exchange stays on the existing stage while combat resolves. */
 .field29[data-settling="true"]{pointer-events:none}
 /* v15.2: depth study, opt-in comparison retains all previous background declarations. */
-body[data-phase="battle"] .field-match18.field23.field29.arena-royal:not(.arena-flat152){background-image:url("assets/arena-depth-royal.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
-body[data-phase="battle"] .field-match18.field23.field29.arena-grove:not(.arena-flat152){background-image:url("assets/arena-depth-grove.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
-body[data-phase="battle"] .field-match18.field23.field29.arena-forge:not(.arena-flat152){background-image:url("assets/arena-depth-forge.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
-body[data-phase="battle"] .field-match18.field23.field29.arena-crystal:not(.arena-flat152){background-image:url("assets/arena-depth-crystal.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
-body[data-phase="battle"] .field-match18.field23.field29.arena-veil:not(.arena-flat152){background-image:url("assets/arena-depth-veil.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+body[data-phase="battle"] .field-match18.field23.field29.arena-royal:not(.arena-flat152){background-image:linear-gradient(180deg,#20282e26 0%,#24282c08 42%,#26292c14 100%),url("assets/arena-depth-royal.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+body[data-phase="battle"] .field-match18.field23.field29.arena-grove:not(.arena-flat152){background-image:linear-gradient(180deg,#20282e26 0%,#24282c08 42%,#26292c14 100%),url("assets/arena-depth-grove.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+body[data-phase="battle"] .field-match18.field23.field29.arena-forge:not(.arena-flat152){background-image:linear-gradient(180deg,#20282e26 0%,#24282c08 42%,#26292c14 100%),url("assets/arena-depth-forge.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+body[data-phase="battle"] .field-match18.field23.field29.arena-crystal:not(.arena-flat152){background-image:linear-gradient(180deg,#20282e26 0%,#24282c08 42%,#26292c14 100%),url("assets/arena-depth-crystal.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+body[data-phase="battle"] .field-match18.field23.field29.arena-veil:not(.arena-flat152){background-image:linear-gradient(180deg,#20282e26 0%,#24282c08 42%,#26292c14 100%),url("assets/arena-depth-veil.svg");background-position:center;background-size:100% 100%;background-repeat:no-repeat}
 body[data-phase="battle"] .field29 .arena-name97{background:#292a2fe8;box-shadow:0 1px 2px #20242b66}
 /* v15.1: keep formation slots stable; center two-unit formations and improve combat readout. */
 body[data-phase="battle"] .field29 .formation29 .lanes29{width:100%;max-width:720px;margin-inline:auto}
@@ -1966,6 +1966,33 @@ body[data-phase="battle"] .field29 .fighter23.motion-frozen60 .art .ink110{filte
 /* v14.4: a defeated fighter remains visible until its delayed contact. */
 body[data-phase="battle"] .fighter23.pending-ko144 .art .portrait,body[data-phase="battle"] .fighter23.pending-ko144 .rig61,body[data-phase="battle"] .fighter23.pending-ko144 .blink90{animation-play-state:paused!important}
 body[data-phase="battle"] .fighter23.pending-ko144 .art{opacity:1}
+
+/* v16.1: a restrained, engraved command strip; combat geometry remains unchanged. */
+body[data-phase="battle"] .field-match18.field23.field29:not(.arena-flat152){background-blend-mode:normal}
+body[data-phase="battle"] .field29 .arena-name97{background:#272c30;color:#f0e1c6;box-shadow:none;border-bottom:2px solid #aa9574;letter-spacing:.04em}
+body[data-phase="battle"] .field29 .fighter-label23{background:#242a2e;border-left:0;border-bottom:2px solid #82bde1;border-radius:0}
+body[data-phase="battle"] .field29 .rival29 .fighter-label23{border-left:0;border-bottom-color:#ec9384}
+body[data-phase="battle"] .field29 .fighter-label23 b{color:#fff4de;font-weight:800;letter-spacing:0}
+body[data-phase="battle"] .field29 .fighter-label23 small{color:#ded8cb;font-variant-numeric:tabular-nums}
+body[data-phase="battle"] .spells-dock29{background:#292e31;border-top:1px solid #60594d}
+body[data-phase="battle"] .spell-status29 strong{color:#eee2ca;font-weight:800;letter-spacing:.04em}
+body[data-phase="battle"] .spell-status29 .available29{color:#f4d39b}
+body[data-phase="battle"] .power29 .spell-tile29{--spell-ink:#bee3b4;background:#20292b;color:#f7ecd9;border:1px solid #58605a;border-bottom:3px solid var(--spell-ink);border-radius:2px;box-shadow:none}
+body[data-phase="battle"] .power29 .spell-tile29.spell-color1{--spell-ink:#f0c77c}
+body[data-phase="battle"] .power29 .spell-tile29.spell-color2{--spell-ink:#a9d8f1}
+body[data-phase="battle"] .power29 .spell-tile29 svg{color:var(--spell-ink);flex-shrink:0}
+body[data-phase="battle"] .power29 .spell-tile29 b{color:#fff1da;font-weight:800}
+body[data-phase="battle"] .power29 .spell-tile29 small{color:#d0d3cf}
+body[data-phase="battle"] .power29 .spell-tile29 .spell-preview51{color:var(--spell-ink);font-weight:700}
+body[data-phase="battle"] .power29 .spell-waste51:not(:disabled){border-bottom-color:#68716b}
+body[data-phase="battle"] .power29 .spell-waste51 .spell-preview51{color:#b7c0bb}
+body[data-phase="battle"] .power29 .spell-tile29:not(:disabled):hover{background:#343d3d;border-color:var(--spell-ink)}
+body[data-phase="battle"] .power29 .spell-tile29:not(:disabled):active{background:#414743;transform:translateY(1px)}
+body[data-phase="battle"] .power29 .spell-tile29:focus-visible{outline:2px solid #fff0bd;outline-offset:-3px}
+body[data-phase="battle"] .power29.spent29 .spell-tile29{opacity:.62;border-bottom-color:#535d5d;background:#242a2c}
+body[data-phase="battle"] .control29 .turn29 b,body[data-phase="battle"] .round-crest23 b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){body[data-phase="battle"] .power29 .spell-tile29:not(:disabled):active{transform:none}}
+
 </style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V16.0</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script src="art-lab/paint154.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
@@ -3124,7 +3151,7 @@ function battleControls29(){
 }
 function speedBar29(){return `<div class="speed29" aria-label="${t18('Battle speed','戦闘速度')}">${[1,2,3].map(n=>`<button class="${speed===n?'speed-on29':''}" aria-pressed="${speed===n}" onclick="setSpeed(${n})" ${guest?'disabled':''}>${n}×</button>`).join('')}</div>`}
 function power29(side){
- const labels=[t18('Heal','回復'),t18('Boost','強化'),t18('Freeze','凍結')],effects=['+30% HP','+22% ATK',t18('16 base DMG','基本16ダメージ')],icons=[`<path fill="#f0d28b" stroke="#46382b" d="M17 5h14v8l7 10v16H10V23l7-10z"/><path fill="#7ac46b" d="M14 26h20v10H14z"/><path fill="#e6f4ca" d="M22 21h4v13h-4zM18 25h12v4H18z"/>`,`<path fill="#f6ce70" stroke="#533c25" d="M26 4 10 26h12l-3 18 20-27H26z"/><path fill="#fff2b5" d="m26 7-11 16h10z"/>`,`<path fill="#afdff5" stroke="#324f76" d="m24 3 7 14 13 7-13 7-7 14-7-14-13-7 13-7z"/><path fill="#e7f8ff" d="m24 8 3 14 12 2-12 3-3 12-3-12-12-3 12-2z"/>`];
+ const labels=[t18('Heal','回復'),t18('Boost','強化'),t18('Freeze','凍結')],effects=['+30% HP','+22% ATK',t18('16 base DMG','基本16ダメージ')],icons=[`<path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M24 42C18 35 5 27 5 17 5 6 18 4 24 14 30 4 43 6 43 17c0 10-13 18-19 25Z"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 19v12m-6-6h12"/>`,`<path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="m26 4-16 24h13l-2 16 17-26H25z"/>`,`<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4v40M7 14l34 20M7 34l34-20M18 9l6 6 6-6m-12 30 6-6 6 6M8 22l8-2-2-8m26 14-8 2 2 8M8 26l8 2-2 8m26-14-8-2 2-8"/></g>`];
  return `<div class="power29 ${s.used[side]?'spent29':''}"><div class="spell-status29"><strong>${s.mode==='local'?name(side)+' · ':''}${t18('SPELL','スキル')}</strong><span class="${s.used[side]?'':'available29'}">${s.used[side]?t18('USED','使用済み'):t18('1 AVAILABLE','残り1回')}</span></div><div class="spell-row29">${labels.map((label,i)=>`<button class="spell-tile29 spell-color${i} ${!s.used[side]&&spellPreview51(side,i).waste?'spell-waste51':''}" onclick="power(${side},${i})" ${s.used[side]||!controlled(side)?'disabled':''} aria-label="${label} ${effects[i]}${!s.used[side]?' · '+spellPreview51(side,i).label:''}"><svg viewBox="0 0 48 48" aria-hidden="true">${icons[i]}</svg><span><b>${label}</b><small>${effects[i]}</small>${!s.used[side]?`<small class="spell-preview51">${spellPreview51(side,i).label}</small>`:''} </span></button>`).join('')}</div></div>`;
 }
 let selectedDeck30=null,deckFilter30='ALL';

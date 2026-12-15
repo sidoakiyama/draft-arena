@@ -220,4 +220,21 @@ for(const width of [320,390,768,1280]){
  const stable=await page.evaluate(()=>[...document.querySelectorAll('.field29 .portrait')].every((e,i)=>e===window.alignmentNodes160[i]));if(!stable)failures.push({width,name:'alignment-live-160'});
  await page.close();
 }
+
+/* v16.1: command-strip geometry and real one-use spell interaction. */
+for(const [width,height] of [[320,660],[390,844],[768,900],[1280,900]]){
+ const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
+ page.on('pageerror',e=>failures.push({width,name:'spell-error-161',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});
+ await page.evaluate(()=>{begin('local');for(const ids of [[0,1,2],[0,2,1],[1,2,0]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;render()});
+ const measure=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,buttons:[...document.querySelectorAll('.spell-tile29')].map(b=>{const r=b.getBoundingClientRect(),c=getComputedStyle(b),icon=b.querySelector('svg');return {w:r.width,h:r.height,overflow:b.scrollWidth-b.clientWidth,disabled:b.disabled,ink:getComputedStyle(icon).color,border:c.borderBottomWidth,label:b.getAttribute('aria-label')}})}));
+ if(measure.scroll>width+1||measure.buttons.length!==6||measure.buttons.some(b=>b.w<44||b.h<44||b.overflow>2||b.disabled||b.border!=='3px'||!b.label)||new Set(measure.buttons.map(b=>b.ink)).size!==3)failures.push({width,name:'spell-layout-161',measure});
+ await page.screenshot({path:'ui-results/'+width+'-command161-ready.png',fullPage:true});
+ const before=await page.evaluate(()=>s.teams[0].map(u=>u.power));await page.locator('.spell-tile29.spell-color1').first().click();
+ const after=await page.evaluate(()=>({used:s.used.slice(),power:s.teams[0].map(u=>u.power),disabled:[...document.querySelectorAll('.power29')].map(e=>[...e.querySelectorAll('button')].every(b=>b.disabled))}));
+ if(!after.used[0]||after.used[1]||!after.disabled[0]||after.disabled[1]||after.power.some((n,i)=>n!==Math.round(before[i]*1.22)))failures.push({width,name:'spell-use-161',before,after});
+ await page.screenshot({path:'ui-results/'+width+'-command161-spent.png',fullPage:true});
+ metrics.push({width,height,name:'command-161',measure,before,after});await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
