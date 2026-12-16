@@ -511,4 +511,33 @@ for(const width of [390,1280]){
  metrics.push({width,name:'special-170',results,reduced});await page.close();
 }
 
+
+/* v17.1: last actual hit, KO readability and bounded result hold. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'no-preference'});
+ page.on('pageerror',e=>failures.push({width,name:'ko-error-171',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const plans=await page.evaluate(()=>[1,2,3].flatMap(rate=>[0,60,150,300].map(contact=>{const hold=resultDelay145(rate,contact),p=roundSettlePlan171(contact,hold,rate);return {rate,contact,hold,...p,valid:p.start>=contact&&p.start+p.duration===hold}})));
+ if(plans.some(x=>!x.valid))failures.push({width,name:'ko-hold-plans-171',plans});
+ const setup=()=>{begin('local');for(const ids of [[1,13,2],[7,8,0],[5,39,3]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;s.teams[1].forEach((u,i)=>u.hp=i===0?1:0);s.teams[0][0].power=100;render()};
+ const before=await page.evaluate(setup);
+ const hit=await page.evaluate(()=>{const victim=s.teams[1][0],key=String(victim.key);tick(true);const el=document.querySelector('[data-key="'+key+'"]'),banner=document.querySelector('.round-settle171'),contact=contactTimes79.get(victim.key)||0;return {key,phase:s.phase,held:!!resultHold145,hp:el?.querySelector('.unit-hp23 span')?.textContent,pending:el?.classList.contains('pending-ko144'),dead:el?.classList.contains('dead'),banner:banner?.textContent,delay:parseFloat(banner?.style.animationDelay),contact,locked:[...document.querySelectorAll('.match18 button:not(.exit23)')].every(b=>b.disabled)}});
+ if(!hit.held||hit.hp!=='1'||!hit.pending||hit.dead||!hit.banner||!(hit.delay>=hit.contact)||!hit.locked)failures.push({width,name:'ko-final-before-171',hit});
+ if(hit.held){
+  await page.waitForTimeout(Math.max(0,hit.delay||0)+65);
+  const settled=await page.evaluate(key=>{const el=document.querySelector('[data-key="'+key+'"]'),banner=document.querySelector('.round-settle171');return {dead:el?.classList.contains('dead'),hp:el?.querySelector('.unit-hp23 span')?.textContent,opacity:el?getComputedStyle(el).opacity:null,art:el?Number(getComputedStyle(el.querySelector('.art')).opacity):null,filter:el?getComputedStyle(el).filter:null,visible:banner?Number(getComputedStyle(banner).opacity)>0:false,ko:!!el?.querySelector('.finish114')}} ,hit.key);
+  if(!settled.dead||settled.hp!=='0'||settled.opacity!=='1'||settled.art>=.99||settled.filter!=='none'||!settled.visible||!settled.ko)failures.push({width,name:'ko-final-after-171',settled});
+  await page.screenshot({path:'ui-results/'+width+'-ko171-settle.png',fullPage:true});
+ }
+ await page.locator('.result-hero100').waitFor({timeout:3000});
+ const final=await page.evaluate(()=>({banner:document.querySelectorAll('.round-settle171').length,hold:!!resultHold145,phase:s.phase}));
+ if(final.banner||final.hold||!['result','end'].includes(final.phase))failures.push({width,name:'ko-final-cleanup-171',final});
+ await page.screenshot({path:'ui-results/'+width+'-ko171-result.png',fullPage:true});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.evaluate(()=>{stop();s=null;page='home';render()});await page.evaluate(setup);
+ const reduced=await page.evaluate(()=>{tick(true);return {hold:!!resultHold145,banner:document.querySelectorAll('.round-settle171').length,phase:s.phase}});
+ if(reduced.hold||reduced.banner||!['result','end'].includes(reduced.phase))failures.push({width,name:'ko-final-reduced-171',reduced});
+ metrics.push({width,name:'ko-171',plans,hit,final,reduced});await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
