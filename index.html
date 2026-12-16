@@ -3059,6 +3059,21 @@ function contactRecoil79(dx,dy,kind){
  const dist=Math.hypot(dx,dy)||1,force=kind==='guardian'?13:kind==='striker'?10:kind==='frost'?3:kind==='nature'?4:6,rx=dx/dist*force,ry=dy/dist*force,physical=kind==='guardian'||kind==='striker';
  return [{translate:'0px 0px',filter:'brightness(1)',easing:'ease-out'},{translate:rx+'px '+ry+'px',filter:'brightness(1.14)',offset:physical?.14:.24,easing:'ease-out'},{translate:(rx*.22)+'px '+(ry*.22)+'px',filter:'brightness(1)',offset:.52,easing:'ease-in-out'},{translate:'0px 0px',filter:'brightness(1)'}];
 }
+
+/* v16.9: target anatomy modifies visual recoil, never game knockback or damage. */
+function targetRecoil169(dx,dy,kind,id){
+ const base=contactRecoil79(dx,dy,kind);
+ if(!Number.isInteger(id)||!units[id])return base;
+ const type=species78(id),physical=kind==='guardian'||kind==='striker';
+ // [peak multiplier, recovery multiplier (negative = spring back), peak fraction, recovery fraction]
+ const style={heavy:[.56,.10,.13,.45],pounce:[1.10,-.14,.15,.56],wing:[1.18,.36,.21,.64],float:[.86,.42,.28,.72],coil:[.74,-.12,.18,.60]}[type];
+ if(!style)return base;
+ const [strength,follow,peak,recovery]=style;
+ const [rx,ry]=base[1].translate.split(' ').map(parseFloat);
+ const move=f=>Number((rx*f).toFixed(3))+'px '+Number((ry*f).toFixed(3))+'px';
+ return [base[0],{...base[1],translate:move(strength),offset:physical?peak:Math.max(.24,peak)},{...base[2],translate:move(strength*follow),offset:recovery},base[3]];
+}
+
 // v8.0: keep the visual HP counter and contact sound on the contact clock.
 const pendingHP80=new WeakMap();
 // v14.6: derive the aggregate HUD from the same displayed HP values as the fighters.
@@ -3203,7 +3218,7 @@ function animateCombat28(){
  const step167=heavyStep167(attacker?.id,plan,clock);
  if(step167){const el=document.createElement('i');el.className='heavy-step167';el.innerHTML=step167.markup;el.style.cssText='--duration:'+step167.duration+'ms;animation-delay:'+step167.delay+'ms';mountEffect54(el,aaArt,step167.duration+step167.delay)}
 
- if(typeof bbPortrait?.animate==='function')bbPortrait.animate(contactRecoil79(dx,dy,kind),{duration:clock.remaining,delay:clock.delay,fill:'none',easing:'linear'});
+ if(typeof bbPortrait?.animate==='function')bbPortrait.animate(targetRecoil169(dx,dy,kind,roster.find(u=>u.key===to)?.id),{duration:clock.remaining,delay:clock.delay,fill:'none',easing:'linear'});
  const melee=plan.kind==='melee';
  if(melee){const trail=document.createElement('i');const slash=strikeArt125(attacker?.id,attacker?.role);trail.className='strike-trail97 strike-'+slash.style+'125';trail.innerHTML=slash.svg;const duration=Math.max(75,Math.min(180,clock.remaining+40));trail.style.cssText='left:'+(cx+dx*.83)+'px;top:'+(cy+dy*.83)+'px;--angle:'+angle+'deg;--duration:'+duration+'ms;animation-delay:'+clock.delay+'ms';mountEffect54(trail,document.body,duration+clock.delay)}
 

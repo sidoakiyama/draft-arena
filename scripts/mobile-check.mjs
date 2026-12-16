@@ -416,4 +416,52 @@ for(const width of [390,1280]){
  metrics.push({width,name:'species-168',conditions:checks.length,variants,reduced});await page.close();
 }
 
+
+/* v16.9: target species recoil, same contact timing and no simulation mutation. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'no-preference'});
+ page.on('pageerror',e=>failures.push({width,name:'recoil-error-169',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const pure=await page.evaluate(()=>{
+  const types=['guardian','striker','frost','nature','arcane'],dirs=[[-60,-110],[60,110],[0,0]],bad=[],samples={};let count=0;
+  for(const u of units)for(const kind of types)for(const [dx,dy] of dirs){
+   count++;const old=contactRecoil79(dx,dy,kind),next=targetRecoil169(dx,dy,kind,u.id),species=species78(u.id);
+   const nums=f=>f.translate.split(' ').map(parseFloat),peak=nums(next[1]),base=nums(old[1]),follow=nums(next[2]),len=Math.hypot(...peak),previous=Math.hypot(...base),dot=peak[0]*dx+peak[1]*dy;
+   const valid=next.length===4&&JSON.stringify(next[0])===JSON.stringify(old[0])&&JSON.stringify(next[3])===JSON.stringify(old[3])&&next.every(f=>nums(f).every(Number.isFinite))&&next[1].offset>0&&next[2].offset>next[1].offset&&next[2].offset<1&&len<=16&&dot>=0&&Math.hypot(...follow)<len+0.001&&next[1].filter===old[1].filter&&(!previous||((species==='heavy'?len<previous:species==='wing'?len>previous:true)));
+   if(!valid)bad.push({id:u.id,kind,dx,dy,next});
+   if(kind==='guardian'&&dx===60&&dy===110)samples[species]={peak:len,offset:next[1].offset,recovery:next[2].offset};
+  }return {count,bad,samples};
+ });
+ if(pure.count!==900||pure.bad.length||Object.keys(pure.samples).length!==5)failures.push({width,name:'recoil-plans-169',pure});
+ await page.evaluate(()=>{begin('local');for(const ids of [[0,1,2],[13,2,1],[7,39,3]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;render()});
+ const initial=await page.evaluate(()=>JSON.stringify(s));
+ const variants=await page.evaluate(()=>['heavy','pounce','wing','float','coil'].map(k=>{const u=s.teams.flat().find(x=>species78(x.id)===k);return {kind:k,key:u?.key}}));
+ if(variants.some(v=>!v.key))failures.push({width,name:'recoil-fixture-169',variants});
+ for(const v of variants){
+  if(!v.key)continue;
+  const mounted=await page.evaluate(v=>{
+   const target=s.teams.flat().find(u=>u.key===v.key),attacker=s.teams.find(t=>!t.includes(target))[0],source=document.querySelector('[data-key="'+attacker.key+'"] .art'),dest=document.querySelector('[data-key="'+target.key+'"] .art'),portrait=dest.querySelector('.portrait'),a=source.getBoundingClientRect(),b=dest.getBoundingClientRect(),dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
+   const plan=speciesPresentation168(speciesAttack78(motionPlan60(attacker.role,dx,dy,speed,0,1),attacker.id,dx,dy),attacker.id),clock=contactPlan79(plan,speed),kind=visualKind54(attacker.role),expected=targetRecoil169(dx,dy,kind,target.id),prior=s.strikes;
+   try{s.strikes=[[attacker.key,target.key]];lastAnimation='';animateCombat28();
+    const anim=portrait.getAnimations().find(a=>{const f=a.effect.getKeyframes();return f.length===4&&f[1].translate!==undefined&&f[1].filter!==undefined});
+    if(anim){anim.pause();anim.currentTime=clock.delay+clock.remaining*expected[1].offset}
+    window.recoil169={anim,portrait,expected,clock,old:contactRecoil79(dx,dy,kind)};
+    const f=anim?.effect.getKeyframes(),timing=anim?.effect.getTiming();
+    return {found:!!anim,match:!!f&&f[1].offset===expected[1].offset&&f[2].offset===expected[2].offset,delay:timing?.delay,remaining:timing?.duration,expectedDelay:clock.delay,expectedRemaining:clock.remaining,contact:parseFloat(document.querySelector('.impact54.contact79')?.style.animationDelay),hp:document.querySelector('[data-key="'+target.key+'"] .unit-hp23 span').textContent};
+   }finally{s.strikes=prior}
+  },v);
+  if(!mounted.found||!mounted.match||mounted.delay!==mounted.expectedDelay||mounted.remaining!==mounted.expectedRemaining||mounted.contact!==mounted.expectedDelay)failures.push({width,name:'recoil-live-169',v,mounted});
+  await page.evaluate(()=>{const keep=window.recoil169.anim;document.querySelectorAll('.field29 .art,.field29 .portrait,.field29 .rig61').forEach(e=>e.getAnimations().forEach(a=>{if(a!==keep)a.cancel()}));clearBattleEffects134()});
+  await page.screenshot({path:'ui-results/'+width+'-recoil169-'+v.kind+'-new.png',fullPage:true});
+  await page.evaluate(()=>{const f=window.recoil169;f.anim?.cancel();f.anim=f.portrait.animate(f.old,{duration:f.clock.remaining,fill:'none',easing:'linear'});f.anim.pause();f.anim.currentTime=f.clock.remaining*f.old[1].offset});
+  await page.screenshot({path:'ui-results/'+width+'-recoil169-'+v.kind+'-old.png',fullPage:true});
+  await page.evaluate(()=>window.recoil169.anim?.cancel());
+ }
+ if(!await page.evaluate(x=>JSON.stringify(s)===x,initial))failures.push({width,name:'recoil-state-169'});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const reduced=await page.evaluate(()=>{const a=s.teams[0][0],b=s.teams[1][0],prior=s.strikes;try{s.strikes=[[a.key,b.key]];lastAnimation='';animateCombat28();return {fx:document.querySelectorAll('.impact54.contact79').length,recoil:document.querySelector('[data-key="'+b.key+'"] .portrait').getAnimations().filter(a=>a.effect.getKeyframes().some(f=>f.filter!==undefined&&f.translate!==undefined)).length}}finally{s.strikes=prior}});
+ if(reduced.fx||reduced.recoil)failures.push({width,name:'recoil-reduced-169',reduced});
+ metrics.push({width,name:'recoil-169',conditions:pure.count,samples:pure.samples,reduced});await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
