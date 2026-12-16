@@ -464,4 +464,51 @@ for(const width of [390,1280]){
  metrics.push({width,name:'recoil-169',conditions:pure.count,samples:pure.samples,reduced});await page.close();
 }
 
+
+/* v17.0: confirm real proc detection, no false positives or new battle/network fields. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'no-preference'});
+ page.on('pageerror',e=>failures.push({width,name:'special-error-170',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const results=await page.evaluate(()=>{
+  const previous=s,random=Math.random;
+  const unit=(id,key,hp=100)=>({...units[id],lv:1,key,hp,max:100,power:20,frozen:0});
+  const run=(id,chance,hp)=>{
+   const actor=unit(id,1),target=unit(13,2,hp);
+   s={mode:'local',fair37:false,tutorial41:true,arena34:'royal',phase:'battle',round:1,turn:1,teams:[[actor],[target]],last:[],strikes:[],procs:[]};
+   Math.random=()=>chance;act(0);
+   const state=JSON.parse(JSON.stringify(s)),before=JSON.stringify(state),kind=strikeSpecial170(state,1,2),wrongTarget=strikeSpecial170(state,1,3),noProc=strikeSpecial170({...state,procs:[]},1,2),wrongProc=strikeSpecial170({...state,procs:[{key:2,label:ability(actor)[0]}]},1,2),ambiguous=strikeSpecial170({...state,strikes:[[1,2],[1,2]]},1,2);
+   return {id,chance,hp,kind,wrongTarget,noProc,wrongProc,ambiguous,unchanged:JSON.stringify(state)===before,damage:hp-target.hp,proc:state.procs};
+  };
+  try{return [run(1,0,100),run(1,.9,100),run(8,0,100),run(8,.9,100),run(5,.5,30),run(5,.5,100),run(13,.5,100)]}finally{s=previous;Math.random=random}
+ });
+ if(results.map(x=>x.kind||'-').join(',')!=='crit,-,burst,-,execute,-,-'||results.some(x=>x.wrongTarget||x.noProc||x.wrongProc||x.ambiguous||!x.unchanged))failures.push({width,name:'special-procs-170',results});
+ await page.evaluate(()=>{begin('local');for(const ids of [[1,13,2],[7,8,0],[5,39,3]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;render()});
+ const original=await page.evaluate(()=>JSON.stringify(s));
+ for(const [turn,kind] of [[1,'crit'],[2,'burst'],[3,'execute']]){
+  const live=await page.evaluate(({original,turn,kind})=>{
+   stop();s=JSON.parse(original);lastAnimation='';paintKey28='';s.turn=turn;render();const target=s.teams[1][0];
+   if(kind==='execute')target.hp=Math.round(target.max*.25);
+   const rand=Math.random;try{Math.random=()=>0;act(0)}finally{Math.random=rand}
+   const before=JSON.stringify(s);animateCombat28();
+   const label=document.querySelector('.special-hit170'),contact=document.querySelector('.impact54.contact79');
+   return {actor:s.teams[0][turn-1].id,kind:label?.dataset.special,contact:contact?.dataset.special,delay:parseFloat(label?.style.animationDelay),expected:parseFloat(contact?.style.animationDelay),target:label?.closest('[data-key]')?.dataset.key===String(target.key),text:label?.textContent,unchanged:before===JSON.stringify(s),inert:label?.getAttribute('aria-hidden')==='true'&&getComputedStyle(label).pointerEvents==='none'};
+  },{original,turn,kind});
+  if(live.kind!==kind||live.contact!==kind||!live.target||!live.unchanged||!live.inert||live.delay!==live.expected)failures.push({width,name:'special-live-170',kind,live});
+  await page.waitForTimeout(Math.max(0,Number(live.delay)||0)+70);
+  await page.screenshot({path:'ui-results/'+width+'-special170-'+kind+'.png',fullPage:true});
+  await page.evaluate(()=>clearBattleEffects134());
+  if(await page.locator('.special-hit170').count())failures.push({width,name:'special-clear-170',kind});
+ }
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const reduced=await page.evaluate(original=>{
+  stop();s=JSON.parse(original);lastAnimation='';paintKey28='';s.turn=1;render();const rand=Math.random;try{Math.random=()=>0;act(0)}finally{Math.random=rand}
+  animateCombat28();const el=document.querySelector('.special-hit170');return {kind:el?.dataset.special,delay:el?.style.animationDelay,animation:el?getComputedStyle(el).animationName:null,fx:document.querySelectorAll('.impact54.contact79').length}
+ },original);
+ if(reduced.kind!=='crit'||reduced.delay!=='0ms'||reduced.animation!=='none'||reduced.fx)failures.push({width,name:'special-reduced-170',reduced});
+ await page.waitForTimeout(650);
+ if(await page.locator('.special-hit170').count())failures.push({width,name:'special-expiry-170'});
+ metrics.push({width,name:'special-170',results,reduced});await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
