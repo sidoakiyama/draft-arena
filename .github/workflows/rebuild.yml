@@ -1,0 +1,28 @@
+name: Rebuild prototype checks
+on:
+  push:
+    branches: [main]
+    paths: ['rebuild.html','scripts/rebuild-check.mjs','.github/workflows/rebuild.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install chromium
+      - run: |
+          python3 -m http.server 4173 &
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/rebuild-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rebuild-screenshots
+          path: rebuild-results/
