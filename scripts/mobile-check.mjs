@@ -380,4 +380,40 @@ for(const width of [390,1280]){
  metrics.push({width,name:'heavy-167',plans:plans.length,heavy:plans.filter(x=>x.heavy).length,mounted,reduced});await page.close();
 }
 
+
+/* v16.8: all species preserve contact; compare matched poses in the real stage. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'no-preference'});
+ page.on('pageerror',e=>failures.push({width,name:'species-error-168',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const checks=await page.evaluate(()=>units.flatMap(u=>[1,2,3].flatMap(rate=>[[-60,-110],[60,110]].map(([dx,dy])=>{
+  const raw=speciesAttack78(motionPlan60(u.role,dx,dy,rate,0,2),u.id,dx,dy),old=heavyWeight167(raw,u.id),next=speciesPresentation168(raw,u.id),heavy=species78(u.id)==='heavy';
+  const valid=JSON.stringify(contactPlan79(old,rate))===JSON.stringify(contactPlan79(next,rate))&&old.duration===next.duration&&old.delay===next.delay&&old.attack.length===next.attack.length&&old.attack.every((f,i)=>f.offset===next.attack[i].offset)&&next.attack.every(f=>!f.transform.includes('NaN')&&!f.transform.includes('Infinity'))&&old.attack[0].transform===next.attack[0].transform&&old.attack.at(-1).transform===next.attack.at(-1).transform&&JSON.stringify(old.impact)===JSON.stringify(next.impact)&&(JSON.stringify(old)===JSON.stringify(next))===heavy;
+  return {id:u.id,rate,dx,kind:species78(u.id),valid};
+ }))));
+ if(checks.length!==360||checks.some(x=>!x.valid))failures.push({width,name:'species-plans-168',bad:checks.filter(x=>!x.valid)});
+ await page.evaluate(()=>{begin('local');for(const ids of [[1,13,2],[7,2,1],[13,28,16]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;render()});
+ const initial=await page.evaluate(()=>JSON.stringify(s));
+ const variants=await page.evaluate(()=>['pounce','wing','float','coil'].map(k=>{const u=s.teams.flat().find(u=>species78(u.id)===k);return {id:u?.id,key:u?.key,kind:k}}));
+ if(variants.some(x=>!x.key))failures.push({width,name:'species-fixture-168',variants});
+ for(const v of variants){
+  if(!v.key)continue;
+  const actual=await page.evaluate(v=>{const a=s.teams.flat().find(u=>u.key===v.key),other=s.teams.find(t=>!t.includes(a))[0],el=document.querySelector('[data-key="'+a.key+'"] .art'),target=document.querySelector('[data-key="'+other.key+'"] .art'),x=el.getBoundingClientRect(),y=target.getBoundingClientRect(),dx=y.left+y.width/2-x.left-x.width/2,dy=y.top+y.height/2-x.top-x.height/2;
+   const base=speciesAttack78(motionPlan60(a.role,dx,dy,speed,0,1),a.id,dx,dy),plan=speciesPresentation168(base,a.id),prior=s.strikes;
+   try{s.strikes=[[a.key,other.key]];lastAnimation='';animateCombat28();const anim=el.getAnimations().find(a=>a.effect.getKeyframes().length===5);if(anim){anim.pause();anim.currentTime=plan.duration*plan.attack[2].offset}window.pose168={anim,el,base,plan};return {mounted:!!anim,contact:parseFloat(document.querySelector('.impact54.contact79')?.style.animationDelay),expected:contactPlan79(plan,speed).delay}}finally{s.strikes=prior}
+  },v);
+  if(!actual.mounted||actual.contact!==actual.expected)failures.push({width,name:'species-live-168',v,actual});
+  await page.evaluate(()=>{clearBattleEffects134();document.querySelectorAll('.field29 .portrait,.field29 .rig61').forEach(e=>e.getAnimations().forEach(a=>a.cancel()))});
+  await page.screenshot({path:'ui-results/'+width+'-species168-'+v.kind+'-new.png',fullPage:true});
+  await page.evaluate(()=>{const f=window.pose168;f.anim?.cancel();f.anim=f.el.animate(f.base.attack,{duration:f.base.duration,fill:'none',easing:'linear'});f.anim.pause();f.anim.currentTime=f.base.duration*f.base.attack[2].offset});
+  await page.screenshot({path:'ui-results/'+width+'-species168-'+v.kind+'-old.png',fullPage:true});
+  await page.evaluate(()=>{window.pose168.anim?.cancel();document.querySelectorAll('.field29 .art,.field29 .portrait,.field29 .rig61').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));clearBattleEffects134()});
+ }
+ if(!await page.evaluate(x=>JSON.stringify(s)===x,initial))failures.push({width,name:'species-state-168'});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const reduced=await page.evaluate(()=>{const a=s.teams[0][0],b=s.teams[1][0],prior=s.strikes;try{s.strikes=[[a.key,b.key]];lastAnimation='';animateCombat28();return {fx:document.querySelectorAll('.heavy-step167,.impact54.contact79').length,body:document.querySelector('[data-key="'+a.key+'"] .art').getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).length}}finally{s.strikes=prior}});
+ if(reduced.fx||reduced.body)failures.push({width,name:'species-reduced-168',reduced});
+ metrics.push({width,name:'species-168',conditions:checks.length,variants,reduced});await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;

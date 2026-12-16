@@ -2958,6 +2958,38 @@ function heavyStep167(id,plan,clock){
  return {delay:clock.delay,duration,markup:'<svg viewBox="0 0 100 30" aria-hidden="true"><path d="M12 18Q50 4 88 18" fill="none" stroke="#b6a68b" stroke-width="2" opacity=".8"/><path d="m8 20 7-7 8 4-6 5zm65-3 9-6 9 6-6 5zM33 24l4-5 6 4zm22-2 6-5 4 5z" fill="#b9aa91"/><path d="M22 21Q50 27 78 21" stroke="#766e62" stroke-width="1" fill="none" opacity=".7"/></svg>'};
 }
 
+
+/* v16.8: anatomy-specific presentation, preserving the existing contact clock. */
+function lightMotion168(plan,id){
+ const kind=species78(id);
+ if(kind==='heavy')return plan;
+ const frames=plan.attack.map(f=>({...f}));
+ const parse=f=>f.transform.match(/translate\(([-\d.e+]+)px,([-\d.e+]+)px\) rotate\(([-\d.e+]+)deg\) scale\(([-\d.e+]+),([-\d.e+]+)\)/);
+ const vals=frames.slice(1,4).map(parse);
+ if(vals.some(v=>!v))return plan;
+ const shapes={
+  pounce:[[1.13,2,1.05,1.065,.90],[1.06,-2,1.08,1.115,.97],[.60,2,.45,1.025,.96]],
+  wing:[[.90,-3,.85,1.015,1.035],[1.03,-4,1.18,1.055,.985],[.80,-3,.75,1.025,1.015]],
+  float:[[.55,-1,.55,.985,1.025],[.73,-2,.50,1.045,1.045],[.50,-1,.40,1.015,1.015]],
+  coil:[[1.06,1,.85,1.08,.89],[1.04,0,1.05,1.135,.92],[.50,1,.42,1.025,.97]]
+ }[kind];
+ const easing={
+  pounce:['cubic-bezier(.64,.02,.89,.36)','cubic-bezier(.10,.75,.22,1)','cubic-bezier(.20,.65,.45,1)'],
+  wing:['cubic-bezier(.38,.08,.73,.52)','cubic-bezier(.12,.58,.27,1)','ease-in-out'],
+  float:['ease-in-out','cubic-bezier(.24,.45,.38,1)','ease-in-out'],
+  coil:['cubic-bezier(.55,.05,.85,.45)','cubic-bezier(.12,.70,.25,1)','ease-out']
+ }[kind];
+ if(!shapes||!easing)return plan;
+ vals.forEach((m,i)=>{
+  const [,x,y,r]=m.map(Number),[travel,lift,turn,sx,sy]=shapes[i];
+  const v=n=>Number(n.toFixed(3));
+  frames[i+1].transform='translate('+v(x*travel)+'px,'+v(y*travel+lift)+'px) rotate('+v(r*turn)+'deg) scale('+sx+','+sy+')';
+  frames[i+1].easing=easing[i];
+ });
+ return {...plan,attack:frames};
+}
+function speciesPresentation168(plan,id){return lightMotion168(heavyWeight167(plan,id),id)}
+
 function motionPlan60(role,dx,dy,rate,index,count){
  const base=combatPlan28(role,dx,dy,rate),slot=550/Math.max(1,rate),stagger=count>1?Math.min(76/Math.max(1,rate),slot*.14):0;
  const delay=index*stagger,duration=Math.min(base.duration,Math.max(65,slot-delay-14/Math.max(1,rate)));
@@ -3161,7 +3193,7 @@ function animateCombat28(){
  const [from,to]=strikes[i],aa=document.querySelector('[data-key="'+from+'"]'),bb=document.querySelector('[data-key="'+to+'"]');if(!aa||!bb)continue;
  const aaArt=aa.querySelector('.art'),bbArt=bb.querySelector('.art'),bbPortrait=bbArt?.querySelector('.portrait');if(!aaArt||!bbArt)continue;
  const x=aaArt.getBoundingClientRect(),y=bbArt.getBoundingClientRect();if(!x.width||!x.height||!y.width||!y.height)continue;const cx=x.left+x.width/2,cy=x.top+x.height/2,dx=y.left+y.width/2-cx,dy=y.top+y.height/2-cy;
- const attacker=roster.find(u=>u.key===from),plan=heavyWeight167(speciesAttack78(motionPlan60(attacker?.role,dx,dy,speed,i,strikes.length),attacker?.id,dx,dy),attacker?.id),timing={duration:plan.duration,delay:plan.delay,fill:'none'};
+ const attacker=roster.find(u=>u.key===from),plan=speciesPresentation168(speciesAttack78(motionPlan60(attacker?.role,dx,dy,speed,i,strikes.length),attacker?.id,dx,dy),attacker?.id),timing={duration:plan.duration,delay:plan.delay,fill:'none'};
  const clock=contactPlan79(plan,speed),kind=visualKind54(attacker?.role),angle=Math.atan2(dy,dx)*180/Math.PI;
  if(reduced){playContact80(kind,0,s);continue}
  contactTimes79.set(to,Math.max(contactTimes79.get(to)||0,clock.delay));
