@@ -320,7 +320,7 @@ for(const width of [390,1280]){
  if(updated.save!==base.save||updated.pref!=='on'||updated.art.map((a,i)=>a!==base.art[i]?i:-1).filter(i=>i>=0).join(',')!=='13,39,49')failures.push({width,name:'avian-isolation-165'});
  await page.reload({waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
  if(!await page.evaluate(()=>avian165))failures.push({width,name:'avian-persistence-165'});
- await page.evaluate(()=>{begin('local');for(const ids of [[13,39,49],[39,49,13],[49,13,39]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;render()});
+ await page.evaluate(()=>{begin('local');for(const ids of [[13,39,49],[49,39,13],[49,13,39]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;render()});
  const battle=await page.evaluate(()=>({state:JSON.stringify(s),rows:[...document.querySelectorAll('.field29 .fighter23')].map(e=>{const svg=e.querySelector('.avian165'),p=svg?.getBoundingClientRect(),hp=e.querySelector('.unit-hp23').getBoundingClientRect();return {valid:!!svg,joints:svg?[...svg.querySelectorAll('.rig61')].every(j=>!!jointMotion61(j.dataset.joint)):false,clear:!!p&&p.bottom<=hp.top+1,center:!!p&&Math.abs((p.left+p.right-hp.left-hp.right)/2)<=1.5}})}));
  if(battle.rows.length!==6||battle.rows.some(x=>!x.valid||!x.joints||!x.clear||!x.center))failures.push({width,name:'avian-battle-165',rows:battle.rows});
  await page.screenshot({path:'ui-results/'+width+'-avian165-new.png',fullPage:true});
@@ -329,6 +329,31 @@ for(const width of [390,1280]){
  await page.evaluate(()=>{stop();s=null;page='profile';avian165=true;render()});await page.locator('#avianSetting165').click();
  if(!await page.evaluate(()=>!avian165&&localStorage.getItem(AVIAN_KEY165)==='off'))failures.push({width,name:'avian-off-165'});
  metrics.push({width,name:'avian-165',rows:battle.rows});await page.close();
+}
+
+
+/* v16.6: matched three-versus-three ground art, real draft with alternating first pick. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+ page.on('pageerror',e=>failures.push({width,name:'ground-error-166',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const base=await page.evaluate(()=>({save:JSON.stringify(p),art:units.map(u=>portrait(u)),avian:avian165}));
+ await page.locator('header button').first().click();await page.locator('#groundSetting166').click();
+ const changed=await page.evaluate(()=>({save:JSON.stringify(p),art:units.map(u=>portrait(u)),pref:localStorage.getItem(GROUND_KEY166),avian:avian165}));
+ if(changed.save!==base.save||changed.pref!=='on'||changed.avian!==base.avian||changed.art.map((a,i)=>a!==base.art[i]?i:-1).filter(i=>i>=0).join(',')!=='33,41,53')failures.push({width,name:'ground-isolation-166'});
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ if(!await page.evaluate(()=>ground166))failures.push({width,name:'ground-persistence-166'});
+ const draft=await page.evaluate(()=>{begin('local');for(const ids of [[33,41,53],[53,41,33],[53,33,41]]){s.offer=ids.slice();pick(0);pick(0)}return s.teams.map(t=>t.map(u=>u.id).sort((a,b)=>a-b).join(','))});
+ if(draft.join('|')!=='33,41,53|33,41,53')failures.push({width,name:'ground-draft-166',draft});
+ await page.evaluate(()=>{s.arena34='royal';start();stop();paused46=true;render()});
+ const measure=await page.evaluate(()=>({state:JSON.stringify(s),rows:[...document.querySelectorAll('.field29 .fighter23')].map(e=>{const svg=e.querySelector('.ground166'),p=svg?.getBoundingClientRect(),hp=e.querySelector('.unit-hp23').getBoundingClientRect(),bb=svg?.getBBox();return {valid:!!svg,joints:svg?[...svg.querySelectorAll('.rig61')].every(j=>!!jointMotion61(j.dataset.joint)):false,clear:!!p&&p.bottom<=hp.top+1,center:!!p&&Math.abs((p.left+p.right-hp.left-hp.right)/2)<=1.5,base:bb?bb.y+bb.height:0}})}));
+ if(measure.rows.length!==6||measure.rows.some(x=>!x.valid||!x.joints||!x.clear||!x.center||x.base<85||x.base>101))failures.push({width,name:'ground-battle-166',rows:measure.rows});
+ await page.screenshot({path:'ui-results/'+width+'-ground166-new.png',fullPage:true});
+ await page.evaluate(()=>{ground166=false;paintKey28='';render()});await page.screenshot({path:'ui-results/'+width+'-ground166-original.png',fullPage:true});
+ if(!await page.evaluate(x=>JSON.stringify(s)===x&&!document.querySelector('.field29 .ground166'),measure.state))failures.push({width,name:'ground-state-166'});
+ await page.evaluate(()=>{stop();s=null;page='profile';ground166=true;render()});await page.locator('#groundSetting166').click();
+ if(!await page.evaluate(()=>!ground166&&localStorage.getItem(GROUND_KEY166)==='off'))failures.push({width,name:'ground-off-166'});
+ metrics.push({width,name:'ground-166',draft,rows:measure.rows});await page.close();
 }
 
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
