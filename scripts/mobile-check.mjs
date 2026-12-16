@@ -540,4 +540,27 @@ for(const width of [390,1280]){
  metrics.push({width,name:'ko-171',plans,hit,final,reduced});await page.close();
 }
 
+
+/* v17.2: actual round result, match context, no state changes and navigation. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'reduce'});
+ page.on('pageerror',e=>failures.push({width,name:'result-error-172',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const pure=await page.evaluate(()=>{
+  const t=(hp)=>[{hp,max:100}];const v=(a,b,turn,winner)=>roundVerdict172({teams:[t(a),t(b)],turn,winner},0);
+  const contexts=[[1,0],[0,1],[1,1],[0,0]].map(score=>nextContext172({phase:'result',mode:'local',score},0));
+  return {reasons:[v(0,0,80,null).reason,v(1,0,80,0).reason,v(10,20,80,1).reason,v(30,10,20,0).reason],margin:v(30,10,20,0).margin,contexts,guest:nextContext172({phase:'result',mode:'online',score:[1,1]},1,true),end:nextContext172({phase:'end',mode:'local'},0)};
+ });
+ if(pure.reasons.join(',')!=='mutual,elimination,limit,health'||pure.margin!==20||pure.contexts.join(',')!=='ahead,behind,decider,next'||pure.guest!=='host'||pure.end!=='replay')failures.push({width,name:'result-context-172',pure});
+ await page.evaluate(()=>{begin('local');for(const ids of [[1,13,2],[7,8,0],[5,39,3]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;s.teams[1].forEach((u,i)=>u.hp=i===0?1:0);s.teams[0][0].power=100;render();tick(true)});
+ await page.locator('.result-hero100').waitFor({timeout:3000});
+ const actual=await page.evaluate(()=>{const before=JSON.stringify(s),v=roundVerdict172(s,0),e=document.querySelector('.decision172'),hint=document.querySelector('.next-hint172'),button=document.querySelector('.result-next135>.play-button18'),track=e?.querySelector('.decision-track172');return {phase:s.phase,score:s.score,winner:v.winner,reason:e?.dataset.reason,labels:e?.textContent,context:hint?.dataset.context,track:track?[...track.children].map(i=>parseFloat(i.style.width)):[],noOverflow:e&&e.scrollWidth<=e.clientWidth+2,button:!!button&&!button.disabled,unchanged:before===JSON.stringify(s)}});
+ if(actual.phase!=='result'||actual.winner!==0||actual.reason!=='elimination'||actual.context!=='ahead'||!actual.noOverflow||!actual.button||!actual.unchanged||actual.track[0]!==100||actual.track[1]!==0)failures.push({width,name:'result-live-172',actual});
+ await page.screenshot({path:'ui-results/'+width+'-result172-round.png',fullPage:true});
+ await page.locator('.result-next135>.play-button18').click();
+ const next=await page.evaluate(()=>({phase:s.phase,round:s.round,score:s.score}));
+ if(next.phase!=='draft'||next.round!==2||next.score.join(',')!=='1,0')failures.push({width,name:'result-next-172',next});
+ metrics.push({width,name:'result-172',pure,actual,next});await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;

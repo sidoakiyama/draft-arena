@@ -2082,6 +2082,21 @@ body[data-phase="battle"] .field29 .fighter23.dead .damage-number.finish114{opac
 @keyframes roundSettle171{0%{opacity:0}20%,100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){body[data-phase="battle"] .field29 .fighter23 .art{transition:none}body[data-phase="battle"] .field29 .fighter23.dead .art{scale:1}.round-settle171{display:none!important}}
 
+
+/* v17.2: compact scoreboard information; retain the existing result composition. */
+.result28 .decision172{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6px 16px;text-align:left;align-items:center}
+.decision-copy172{display:grid;gap:2px;min-width:0}
+.decision-copy172>b{font-size:14px;line-height:1.2;color:#fff0d7}
+.decision-copy172>span{font-size:11px;line-height:1.25}
+.decision-health172{min-width:0;display:grid;gap:4px}
+.decision-label172{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-variant-numeric:tabular-nums}
+.decision-label172 span:last-child{text-align:right}
+.decision-label172 b{color:#fff0d7}
+.decision-track172{height:5px;display:flex;overflow:hidden;background:#21292e;border-radius:2px}
+.decision-track172 i:first-child{background:#99b9c6}.decision-track172 i:last-child{background:#d3a192}
+.result-next135 .next-hint172{font-size:11px;line-height:1.3;margin:0;color:#e7ddca;text-align:left}
+@media(max-width:600px){.result28 .decision172{grid-template-columns:1fr;gap:5px}.decision-copy172{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.decision-copy172>span{text-align:right}}
+
 </style></head><body><main><header><div class="brand"><div class="mark crest25"><svg class="crest-glyph91" viewBox="0 0 40 44" aria-hidden="true"><path fill="#d3a875" stroke="#49372e" stroke-width="1.3" d="M4 2h32v25L20 42 4 27z"/><path fill="#b64b37" d="M8 6h24v19L20 37 8 25z"/><path fill="#f3dbac" d="m13 11 7 8 7-8-2 12-5 6-5-6z"/><path fill="#e5b67a" d="M18 14h4v18h-4z"/></svg></div><div>DRAFT ARENA<br><small>V16.0</small></div></div><div class="wallet"><span class="pill blue" id="gems"></span><span class="pill" style="color:var(--gold)" id="coins"></span><button onclick="navigate('profile')" aria-label="Profile" title="Profile"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2z"/></svg></button><button id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound" title="Toggle sound">♪</button><button class="home-shortcut" onclick="navigate('home')" aria-label="Home">⌂</button></div></header><div id="screen"></div></main><script src="art21.js"></script><script src="art-lab/paint154.js"></script><script>
 'use strict';const $=id=>document.getElementById(id),rand=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rarity={R:'#79c9ff',SR:'#b1a1ff',SSR:'#ffd277',EXR:'#ff9be9',LEXR:'#ffad63'},roles=['Guardian','Striker','Mystic','Healer','Controller'];
@@ -3391,16 +3406,41 @@ function resultSnapshot117(side){
  return '<section class="result-lineup117" aria-label="'+t18('Last round status','最終ラウンドの状況')+'"><h3>'+t18('Last round','最後のラウンド')+' <small>'+s.turn+' '+t18('turns','ターン')+'</small></h3><div class="result-sides117">'+resultLineup117(side)+resultLineup117(1-side)+'</div></section>'
 }
 
+
+/* v17.2: distinguish the last round verdict from the whole-match score. */
+function roundVerdict172(state,side){
+ const a=roundSnapshot117(state,side),b=roundSnapshot117(state,1-side),winner=state.winner;
+ const reason=!a.alive&&!b.alive?'mutual':!a.alive||!b.alive?'elimination':state.turn>=80?'limit':'health';
+ return {a,b,winner,reason,margin:Math.abs(a.hp-b.hp),leading:a.hp===b.hp?null:a.hp>b.hp?side:1-side};
+}
+function nextContext172(state,side,isGuest=false){
+ if(state.phase==='result'){
+  if(state.mode==='online'&&isGuest)return 'host';
+  if(state.score[0]===1&&state.score[1]===1)return 'decider';
+  if(state.score[side]===1&&state.score[1-side]===0)return 'ahead';
+  if(state.score[side]===0&&state.score[1-side]===1)return 'behind';
+  return 'next';
+ }
+ if(state.phase==='end')return state.tutorial41?'practice':state.mode==='online'?'home':'replay';
+ return '';
+}
 function roundDecision130(localSide){
- const a=roundSnapshot117(s,localSide),b=roundSnapshot117(s,1-localSide);
- const label=s.turn>=80?t18('Turn limit · remaining HP decides','ターン上限・残存HPで判定'):a.alive===0&&b.alive===0?t18('Both teams defeated','両チーム全滅'):a.alive===0||b.alive===0?t18('One team defeated','片方のチームが全滅'):t18('Remaining health','残存HP');
- return '<div class="round-decision130"><b>'+label+'</b><span>'+name(localSide)+' '+a.hp+' HP · '+name(1-localSide)+' '+b.hp+' HP</span></div>';
+ const v=roundVerdict172(s,localSide),{a,b}=v;
+ const label=({mutual:t18('Both teams defeated','両チーム全滅'),elimination:t18('Team eliminated','チーム全滅'),limit:t18('Turn limit · remaining HP decides','ターン上限・残存HPで判定'),health:t18('Remaining health','残存HP')})[v.reason];
+ const verdict=v.winner===null?t18('Round draw','引き分け'):name(v.winner)+' · '+t18('Round winner','ラウンド勝者');
+ const total=a.hp+b.hp,pct=total?100*a.hp/total:50;
+ return '<div class="round-decision130 decision172" data-reason="'+v.reason+'"><div class="decision-copy172"><b>'+verdict+'</b><span>'+label+'</span></div><div class="decision-health172" aria-label="'+t18('Remaining HP comparison','残存HPの比較')+'"><div class="decision-label172"><span>'+name(localSide)+' <b>'+a.hp+'</b> HP</span><span><b>'+b.hp+'</b> HP '+name(1-localSide)+'</span></div><div class="decision-track172" aria-hidden="true"><i style="width:'+pct+'%"></i><i style="width:'+(100-pct)+'%"></i></div></div></div>';
+}
+function nextHint172(side){
+ const kind=nextContext172(s,side,guest);
+ const label=({host:t18('Host starts the next round','ホストが次のラウンドを開始'),decider:t18('Deciding round · next win takes the match','決勝ラウンド・次の勝利で試合決着'),ahead:t18('One win away from victory','あと1勝で試合勝利'),behind:t18('Win the next round to stay in the match','次のラウンドで勝って試合をつなごう'),next:t18('Draft a new team next round','次のラウンドで再ドラフト'),practice:t18('Practice complete','練習完了'),home:t18('Match complete','試合終了'),replay:t18('Start a new match with the same mode','同じ対戦モードで再戦')})[kind];
+ return label?'<p class="next-hint172" data-context="'+kind+'">'+label+'</p>':'';
 }
 function result28(winner,localSide,title){
  const final=s.phase==='end',win=winner===localSide,draw=winner===null,kind=draw?'draw28':win?'win28':'loss28';
  const rewardG=!s.fair37&&final&&win&&s.mode==='ai'?reward(s.difficulty):!s.fair37&&final&&win&&s.mode==='online'?20:0;
  const rewardC=!s.fair37&&final&&win&&s.mode==='ai'?500:!s.fair37&&final&&win&&s.mode==='online'?1000:0;
- return `<div class="action18 result28 ${kind}">${resultHero100(winner,localSide,title,final)}${s.mode!=='online'?scoreTrail47(localSide):''}${rewardG?`<div class="reward28"><span>${icon17('gem')} +${rewardG}</span><span>${icon17('coin')} +${rewardC.toLocaleString()}</span></div>`:''}${roundDecision130(localSide)}<div class="result-body135"><div class="result-next135">${!final?counterPanel39():''}${matchActions47(final)}</div>${resultSnapshot117(localSide)}</div><details class="result-detail100"><summary>${t18('Battle recap & tactics','戦闘結果・戦術の詳細')}</summary>${recap39(localSide)}${masteryResult38()}${final?trialResult64():''}</details></div>`;
+ return `<div class="action18 result28 ${kind}">${resultHero100(winner,localSide,title,final)}${s.mode!=='online'?scoreTrail47(localSide):''}${rewardG?`<div class="reward28"><span>${icon17('gem')} +${rewardG}</span><span>${icon17('coin')} +${rewardC.toLocaleString()}</span></div>`:''}${roundDecision130(localSide)}<div class="result-body135"><div class="result-next135">${!final?counterPanel39():''}${nextHint172(localSide)}${matchActions47(final)}</div>${resultSnapshot117(localSide)}</div><details class="result-detail100"><summary>${t18('Battle recap & tactics','戦闘結果・戦術の詳細')}</summary>${recap39(localSide)}${masteryResult38()}${final?trialResult64():''}</details></div>`;
 }
 function formation29(side,localSide){
  const team=s.teams[side],draft=s.phase==='draft',positions=draft?[0,1,2]:team.length===1?[null,0,null]:team.length===2?[0,null,1]:[0,1,2];
