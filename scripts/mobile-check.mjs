@@ -356,4 +356,28 @@ for(const width of [390,1280]){
  metrics.push({width,name:'ground-166',draft,rows:measure.rows});await page.close();
 }
 
+
+/* v16.7: exact contact preservation, scoped footfall and reduced-motion cleanup. */
+for(const width of [390,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,reducedMotion:'no-preference'});
+ page.on('pageerror',e=>failures.push({width,name:'heavy-error-167',message:e.message}));
+ await page.goto('http://127.0.0.1:4173/?test=1',{waitUntil:'domcontentloaded'});await page.locator('.redhall85').waitFor();
+ const plans=await page.evaluate(()=>units.flatMap(u=>[1,2,3].map(rate=>{
+  const old=speciesAttack78(motionPlan60(u.role,60,-110,rate,0,1),u.id,60,-110),next=heavyWeight167(old,u.id),heavy=species78(u.id)==='heavy',clock=contactPlan79(next,rate);
+  return {id:u.id,rate,heavy,unchanged:JSON.stringify(old)===JSON.stringify(next),sameClock:JSON.stringify(contactPlan79(old,rate))===JSON.stringify(clock),offsets:old.attack.every((f,i)=>f.offset===next.attack[i].offset),rest:old.attack[0].transform===next.attack[0].transform&&old.attack.at(-1).transform===next.attack.at(-1).transform,finite:next.attack.every(f=>!f.transform.includes('NaN')),step:!!heavyStep167(u.id,next,clock),melee:next.kind==='melee'};
+ })));
+ if(plans.some(x=>x.unchanged===x.heavy||!x.sameClock||!x.offsets||!x.rest||!x.finite||x.step!==(x.heavy&&x.melee)))failures.push({width,name:'heavy-plan-167',bad:plans.filter(x=>x.unchanged===x.heavy||!x.sameClock||!x.offsets||!x.rest||!x.finite||x.step!==(x.heavy&&x.melee))});
+ await page.evaluate(()=>{ground166=true;begin('local');for(const ids of [[33,41,53],[53,41,33],[53,33,41]]){s.offer=ids.slice();pick(0);pick(0)}s.arena34='royal';start();stop();paused46=true;render()});
+ const mounted=await page.evaluate(()=>{const a=s.teams[0][0],b=s.teams[1][0],prior=s.strikes;try{s.strikes=[[a.key,b.key]];lastAnimation='';animateCombat28();const el=document.querySelector('.heavy-step167');return {count:document.querySelectorAll('.heavy-step167').length,source:el?.closest('[data-key]')?.dataset.key===String(a.key),delay:parseFloat(el?.style.animationDelay),contact:parseFloat(document.querySelector('.impact54.contact79')?.style.animationDelay),inert:el?.getAttribute('aria-hidden')==='true'&&getComputedStyle(el).pointerEvents==='none'}}finally{s.strikes=prior}});
+ if(mounted.count!==1||!mounted.source||mounted.delay!==mounted.contact||!mounted.inert)failures.push({width,name:'heavy-mount-167',mounted});
+ await page.waitForTimeout(700);
+ if(await page.locator('.heavy-step167').count())failures.push({width,name:'heavy-cleanup-167'});
+ await page.evaluate(()=>{s.strikes=[[s.teams[0][0].key,s.teams[1][0].key]];lastAnimation='';animateCombat28();clearBattleEffects134()});
+ if(await page.locator('.heavy-step167').count())failures.push({width,name:'heavy-clear-167'});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const reduced=await page.evaluate(()=>{lastAnimation='';animateCombat28();return document.querySelectorAll('.heavy-step167').length});
+ if(reduced)failures.push({width,name:'heavy-reduced-167'});
+ metrics.push({width,name:'heavy-167',plans:plans.length,heavy:plans.filter(x=>x.heavy).length,mounted,reduced});await page.close();
+}
+
 await browser.close();await fs.writeFile('ui-results/report.json',JSON.stringify({failures,metrics},null,2));console.log(JSON.stringify(failures));if(failures.length)process.exitCode=1;
